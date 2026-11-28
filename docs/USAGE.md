@@ -98,6 +98,8 @@ one to show; see [below](#the-november-2026-demos)):
 atari/demo_bzone.sh credits ~/roms     # Battlezone: genuine 1 -> 0, "ATARO" 1 -> 27 -> 53 (about 20 s)
 atari/demo_bzone.sh 100k ~/roms        # score poked to 99,000, the next kill natural: genuine plays on, ATARO stops (about 1 min)
 taito/demo_sdungeon.sh ~/roms          # Space Dungeon: counter poked to 63, the 64th event natural; edited sum 6B, penalty (about 30 s)
+taito/demo_elevator.sh ~/roms trap     # Elevator Action: running sum fails at boot frame 24,578, the MCU writes an "8"; BAD ROM, BAD HW (about 1 min)
+taito/demo_elevator.sh ~/roms replay   # elevatorb, seed 1796013157, nothing poked: 3,219 bytes wrong at frame 513,082, repaired 22 s later (about 30 min)
 universal/demo_mrdu.sh ~/roms          # Mr. Do! against Mr. Du!: credits 00 -> 01 against 00 -> 41 at frame 7491 (about 30 s)
 nintendo/demo_dkjr.sh ~/roms           # jrking climbs, genuine with #37FC changed drops back, unedited genuine climbs (about 20 s)
 nintendo/demo_popeye.sh ~/roms         # Popeye: lives setting 3 against 4 after the high-score sum fails (about 1 min)
@@ -313,7 +315,7 @@ each ROM file.
 
 ## The November 2026 demos
 
-Ten demos, one or two per game, each reproducing the effect its section of the README shows (Defender's logo-table
+Eleven demos, one or two per game, each reproducing the effect its section of the README shows (Defender's logo-table
 still and Stargate's ROM-test still exactly; the Mayday GIF with different inputs, see
 [williams-defender.md](williams-defender.md#rerun)):
 
@@ -321,6 +323,7 @@ still and Stargate's ROM-test still exactly; the Mayday GIF with different input
 |---|---|---|---|
 | `atari/demo_bzone.sh credits\|100k` | `atari/bzone_credits.lua`, `atari/bzone_100k.lua` | `bzone` | `036411-01.k1` +`0x734` `26` -> `32` ("ATARI" to "ATARO") |
 | `taito/demo_sdungeon.sh` | `taito/sdungeon_delayed.lua` (uses MAME's debugger) | `sdungeon`, `m68705p3` | `sd15.u15` +`0xDDA` `40` -> `41` |
+| `taito/demo_elevator.sh trap\|replay` | `taito/elevator_trap.lua`, `taito/elevatorb_replay.lua` (both use `taito/elevator_lib.lua`) | `elevator` (with `elevatorb`), `m68705p5` | trap: CPU `$34F0` := `00` and `$7C70` := `2A` (running sum), `$7F50` := `00` (BAD ROM), `$77B3` := `18` and `$7F51` := `BE` (BAD HW), given as offsets and new values only, after `mame -verifyroms`; replay: none |
 | `universal/demo_mrdu.sh` | `universal/mrdu_diamond.lua` | `mrdo` (with `mrdu`) | none: Mr. Du! is a real dump |
 | `nintendo/demo_dkjr.sh` | `nintendo/dkjr_vine.lua` | `dkongjr` (with `jrking`) | `djr1-c_5b_f-2.5b` +`0x17FC` `C6` -> `C7` |
 | `nintendo/demo_popeye.sh` | `nintendo/popeye_lives.lua` | `popeye` | none on disk: one byte in MAME's decrypted copy, from Lua |
@@ -337,7 +340,9 @@ How they run:
   than one folder. Snapshots still work from Lua.
 - An edited set is built by `scripts/patchzip.py ROM_FOLDER SET MEMBER:OFFSET:OLD:NEW [--with ZIP]` into a fresh folder
   under `tmp/`, which is then the **only** folder on the ROM path. If the byte at OFFSET is not OLD, it stops: your set
-  is a different version. `--with` copies another zip unchanged (Space Dungeon needs the 68705 device ROM). The folder
+  is a different version. `MEMBER:OFFSET:NEW` (no OLD) skips that check, for a demo that holds no ROM bytes; such a
+  demo checks the set with `mame -verifyroms` first (Elevator Action). `--with` copies another zip unchanged (Space
+  Dungeon needs the 68705 device ROM). The folder
   is deleted when the demo ends; `tmp/` is not committed.
 - Why one folder: with the real ROM folder as a second path, MAME rejects the edited file on its checksum and silently
   loads the genuine one, so the run looks like "no effect". Every Lua script therefore also logs the bytes MAME loaded.
@@ -371,6 +376,7 @@ atari/verify_atari.py      check the Atari listings against the real ROMs
 atari/slamscan.py          scan Atari 6502 games for a slam-switch credit trap
 atari/demo_bzone.sh        Battlezone demo (credits, 100k); Lua: atari/bzone_credits.lua, atari/bzone_100k.lua
 taito/demo_sdungeon.sh     Space Dungeon demo; Lua: taito/sdungeon_delayed.lua
+taito/demo_elevator.sh     Elevator Action demo (trap, replay); Lua: taito/elevator_trap.lua, taito/elevatorb_replay.lua, taito/elevator_lib.lua
 universal/demo_mrdu.sh     Mr. Do! against Mr. Du!; Lua: universal/mrdu_diamond.lua
 nintendo/demo_dkjr.sh      Donkey Kong Jr. demo; Lua: nintendo/dkjr_vine.lua
 nintendo/demo_popeye.sh    Popeye demo; Lua: nintendo/popeye_lives.lua

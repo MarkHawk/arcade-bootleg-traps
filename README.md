@@ -2,7 +2,7 @@
 
 Some 1979–84 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers fourteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers fifteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -21,13 +21,14 @@ It covers fourteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworke
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) |
 | [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) |
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) |
+| [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
 `scripts/verify.py` (Taito) and `atari/verify_atari.py` (Atari), and every free-credit trap is shown working in an
 emulator, with the genuine board alongside (Part II's with an input line forced high, Asteroids Deluxe's on a simulated
-bootleg). The seven later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey
-Kong Jr. and Popeye) were checked in MAME 0.285 with Lua scripts and MAME's debugger: any edited ROM is a copy built from your own set and alone on the ROM path,
+bootleg). The eight later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey
+Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua scripts and MAME's debugger: any edited ROM is a copy built from your own set and alone on the ROM path,
 and every run logs the bytes MAME actually loaded.
 
 Which of these were published before, and which weren't found in the sources checked: see [Prior art](#prior-art). Limits: see [Caveats](#caveats).
@@ -36,9 +37,13 @@ Which of these were published before, and which weren't found in the sources che
 
 ## The makers in brief
 
-**Taito (1979).** Lunar Rescue's trap is armed by an altered copyright line: in the emulator, a genuine Taito set
+**Taito (1979–83).** Lunar Rescue's trap is armed by an altered copyright line: in the emulator, a genuine Taito set
 switches the trap off a few seconds after power-up, and a set with the copyright changed leaves it live. Part II's is armed by a missing
 ground link on the board. Interpretation: both look designed to work only on copied boards.
+By 1983 **Elevator Action** moves the check into a microcontroller. It answers a heartbeat and supplies code, and a
+failed ROM sum earns a visible mark (the "8"), not free play. Interpretation: the "8" reads like a fault code for
+whoever services the board, not a punishment for the player. The alternative, a marker that only the maker would know
+to look for, fits too.
 
 **Atari (1980).** **Asteroids Deluxe** (the first two revisions) quietly gives away 2 credits at random game overs once
 its copyright line has been changed, and **Centipede** adds credits at every game start on a board without a genuine
@@ -87,10 +92,12 @@ alternate frames, takes your lives, or prints an accusation.
 - **PAL:** a small programmable logic chip; in Mr. Do! it answers four fixed codes, as a protection chip.
 - **POKEY:** Atari's sound chip, which also has a random-number register.
 - **Watchdog:** a timer that resets the board if the game stops reporting in.
+- **Heartbeat:** a message one chip sends another at a fixed rate so that the other can tell it is still running.
+- **Running sum:** a ROM checksum worked out a little at a time during play, not all at once.
 - **Label colours (Defender):** Williams' Defender ROM sets are named by the colour of their chip labels: Red, Blue,
   Green and White. MAME has one set for each, plus "T.T Defender" (`defenderj`), 36 bytes from Red.
 - **CPUs:** the **8080** (Taito and Midway Space Invaders hardware), the **6502** (Atari), the **6809** (Konami, Williams'
-  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
+  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
   encrypted opcodes).
 
 ---
@@ -394,6 +401,43 @@ read 99. Genuine: attract mode, CREDIT 00, Start ignored. Nothing poked. Made wi
 
 Full details, including every check, Venus's missing sound and the other sets: [docs/konami-gyruss.md](docs/konami-gyruss.md).
 
+## Elevator Action (Taito, 1983)
+
+Elevator Action's board pairs its Z80 with a 68705 microcontroller ([MCU](#terms-used)) whose dump is in MAME, confirmed by
+[David Haywood's 2017 MCU work](https://mamedev.emulab.it/haze/2017/06/22/fall-of-the-m68705/). MAME's driver already
+calls the bootleg's extra ROM a "protection crack". What this repo adds, read in the code and run in MAME: the MCU
+supplies three short pieces of **Z80 program** that the game copies to RAM and runs. It also answers a power-on
+check ("BAD HW" if it is wrong) and expects a coded [heartbeat](#terms-used) every frame. The Z80 sums its own ROM three ways. A
+failed power-on sum stops the game on "BAD ROM 0000H-7FFFH". A failed [running sum](#terms-used), **6 min 55 s after switch-on**,
+sends the MCU a bad command on purpose. From then on the MCU writes an **"8" at the bottom of the screen every frame**.
+The MCU also has a routine that damages RAM and video at random. In MAME it never fired: its random number settles
+into a short cycle that allows it to fire at only 2 of 256 key values, and neither appeared in MAME; a real board's
+timing could differ.
+
+The bootleg, `elevatorb`, has no MCU. It stores the MCU's code bytes in an extra ROM, reads them the same way, and
+switches every check off. In MAME it plays exactly like the original: same credits in 13 coin tests, same game frame
+for frame. One side effect: with its running sum's end check removed, the sum never restarts and, about 15 minutes
+after switch-on, it starts reading the graphics port. If that lands during a character-RAM copy, **the picture is
+garbled** until the next copy. Seen once in natural play in MAME (2.4 hours in, nothing poked) and reproduced on
+replay: about 22 seconds of damage, with the player and the enemy agents visibly garbled for about 9 seconds of it,
+cleared by the next copy.
+
+<img src="docs/img/elevatorb-natural-garble-pair.gif" width="720" alt="The bootleg Elevator Action in play, two copies side by side: on the left the player and the enemy agents are drawn as broken, scrambled shapes; on the right, the same moment with the graphics repaired, they look normal">
+
+*Left: the natural run in MAME (`elevatorb`, nothing poked, ROMs unedited, seed 1796013157), frames 513,850-514,150,
+about 2.4 hours after switch-on. Right: the same replay, repaired by poke for comparison (the 3,219 wrongly copied
+character-RAM bytes rewritten from the graphics ROM at the hit). The next copy, 22 seconds after the hit, cleared it.
+Made with `taito/demo_elevator.sh`.*
+
+<img src="docs/img/elevator-runsum-pair.gif" width="720" alt="Elevator Action in play, genuine on the left and two ROM bytes changed on the right: 6 minutes 55 seconds after switch-on a digit 8 appears at the bottom of the right-hand screen and stays">
+
+*Left: genuine `elevator`. Right: two ROM bytes changed (one in an error message, one in unread filler, so that the
+power-on sum still adds up). Same inputs, play natural. At boot frame 24,578 the right-hand board's running sum fails,
+the Z80 sends the MCU a bad command, and the MCU writes the tile "8" to the screen from then on. Nothing else changes.
+Made with `taito/demo_elevator.sh`.*
+
+Full details, including the bootleg's graphics glitch (seen once in natural play in MAME): [docs/taito-elevator-action.md](docs/taito-elevator-action.md).
+
 ## Time Pilot '84 (Konami, 1984)
 
 Time Pilot '84 checksums its copyright, "© KONAMI", and a stored message, "THIS IS AN ILLEGAL DUPLICATE OF KONAMI'S
@@ -435,7 +479,7 @@ the other Moon Lander set ignores the controls while the game is idle, which blo
 Part II sets carry their trap too. Details, including the Moon Base Zeta near miss:
 [docs/bootleg-results.md](docs/bootleg-results.md).
 
-The other makers' bootlegs, each run in MAME 0.285:
+The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAME 0.285:
 
 | Set | Copy of | What it did with the protection | Result |
 |---|---|---|---|
@@ -457,6 +501,7 @@ The other makers' bootlegs, each run in MAME 0.285:
 | **Atlant Olimpic** (`atlantol`, Italy, 1996) | Konami's Hyper Olympic | moved the copyright line off screen | **tripped: Track & Field's check 6 fails and the board freezes** ([details](docs/konami-track-and-field.md#atlant-olimpic-a-real-bootlegs-roms-trip-check-6)) |
 | Venus (`venus`) | Gyruss | removed the branch after 20 ROM checks, set the state checks to constants, matched the screen checks to its own "1983"; missed a sound number taken from the "9" of "1983" | protection removed: no check acts; mid-distance kills are silent ([details](docs/konami-gyruss.md#venus-every-check-handled-except-a-sound-number)) |
 | `gyrussb` (MAME: "bootleg?") | Gyruss | kept every check; a 17-byte patch, balanced so the ROM test passes, makes the difficulty rise by 3 per stage instead of 1 | nothing tripped |
+| `elevatorb` | Elevator Action (`elevator`) | MCU answers stored in an added ROM, all checks patched out | protection removed (one side effect: garbled graphics, seen once in natural play in MAME) |
 
 So two bootlegs outside Taito's family tripped a check in MAME: Mr. Du!, which pays out, and Atlant Olimpic, which freezes. The
 rest dodged the checks, removed them, or never touched what they guard. None of Defender's thirteen bootlegs in MAME
@@ -479,9 +524,10 @@ free play, on an edited copy (see Konami below).
   **add-on ROM at `$4000`** and tie it to an anti-copy check. Through the 1980s Taito moved to **hardware
   protection**: custom microcontrollers ([MCUs](#terms-used)) the game can't run without. Since checked: Balloon Bomber, Lupin III,
   Polaris, Space Chaser, Indian Battle and Steel Worker (no trap), and the Z80 games that followed: Crazy Balloon,
-  Space Cruiser, Space Seeker, Alpine Ski, Wild Western, Jungle King, Front Line, Elevator Action (no trap). The
-  Elevator Action bootleg had to patch nine places to run without Taito's 68705 protection chip: by 1983 the
-  protection lived in hardware. Taito America's Space Dungeon (1981) has silent checksums over parts of its program that
+  Space Cruiser, Space Seeker, Alpine Ski, Wild Western, Jungle King, Front Line, Elevator Action (no free-credit
+  trap). Elevator Action's 68705 supplies part of the game's own code, and a failed ROM sum makes it write an "8" on
+  screen; its bootleg stores that code in an added ROM and patches nine places: by 1983 the protection lived in
+  hardware. Taito America's Space Dungeon (1981) has silent checksums over parts of its program that
   make objects draw wrongly, one of them delayed to the 64th event; its "STOLEN" message is never shown.
 - **Atari:** Centipede (the check is in every revision checked: 1, 2, 3 and 4, and the Japanese set) and the first two revisions of Asteroids Deluxe pay out on copies; Asteroids
   Deluxe revision 3 drops it. Atari's other tricks of the time were evidence and sabotage rather than payouts:
@@ -574,12 +620,13 @@ ROMs are not included: you need your own MAME sets.
   `scripts/mame.sh`, which needs bash and the standard `timeout` and `nice`.
 - **A ROM folder** (the examples use `~/roms`), holding one zip per game named by its MAME short name, such as
   `lrescue.zip` or `bzone.zip`. Keep each clone's parent zip beside it, and add device zips where a demo needs one
-  (Space Dungeon needs `m68705p3.zip`). Merged sets work with the Taito scanner, which expands the clones inside them
+  (Space Dungeon needs `m68705p3.zip`, Elevator Action `m68705p5.zip`). Merged sets work with the Taito scanner, which expands the clones inside them
   itself. For the MAME demos, `mame -verifyroms <set>` passing on your folder is the test. The sets each demo needs are
   listed in [docs/USAGE.md](docs/USAGE.md#the-november-2026-demos) and [docs/ROMLIST.md](docs/ROMLIST.md).
 
-**Versions used.** The Taito and earlier Atari results are from MAME 0.277 ROM sets. The Konami results and the seven
-later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr. and Popeye) were
+**Versions used.** The Taito and earlier Atari results are from MAME 0.277 ROM sets. The Konami results and the eight
+later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye and
+Elevator Action) were
 run in MAME 0.285, with ROM sets from
 0.277. Other versions are untested; ROM names and checksums change between MAME releases.
 
@@ -608,8 +655,8 @@ konami/demo_tp84.sh sumkept ~/roms           # genuine against the edit with the
 konami/demo_gyruss.sh ~/roms                 # Gyruss: genuine against "KNNAMI" with the ROM sums kept: no coin, Start gives a game and 99 credits
 ```
 
-**Universal, Nintendo and Taito America** (MAME's Lua scripting; each script runs both sides, prints the logs and
-writes the GIF. Space Dungeon's and Donkey Kong Jr.'s edits are built from your own zip into a temporary folder; Popeye's
+**Universal, Nintendo, Taito and Taito America** (MAME's Lua scripting; each script runs both sides, prints the logs and
+writes the GIF. Space Dungeon's, Elevator Action's and Donkey Kong Jr.'s edits are built from your own zip into a temporary folder; Popeye's
 ROM files are encrypted, so its one-byte edit is made in MAME's decrypted copy in memory, from Lua, and no zip is
 changed; Mr. Do! needs no edit, as Mr. Du! is a real dump):
 
@@ -618,6 +665,8 @@ universal/demo_mrdu.sh ~/roms                # Mr. Do! against the bootleg Mr. D
 nintendo/demo_dkjr.sh ~/roms                 # Junior King climbs; genuine Donkey Kong Jr. with one checked tile changed falls
 nintendo/demo_popeye.sh ~/roms               # Popeye: 3 lives against 4 after the high-score sum fails
 taito/demo_sdungeon.sh ~/roms                # Space Dungeon: the delayed check fires on the 64th event
+taito/demo_elevator.sh ~/roms trap           # Elevator Action: running sum fails at boot frame 24,578, the MCU writes an "8"
+taito/demo_elevator.sh ~/roms replay         # elevatorb, seed 1796013157: 3,219 bytes wrong at frame 513,082 (about 30 min)
 ```
 
 **Williams and Hoei** (MAME's Lua scripting and debugger; the Defender and Stargate edits are built from your own zip
@@ -677,6 +726,11 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   with nothing written found three diamonds in about 155 emulated hours, none usable). "With chip" means MAME's chip.
   One of the two sums (check A) is from the code only.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
+- Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
+  sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its
+  effect is read in code only. The bootleg's garbled picture was seen in natural play once, in one MAME run of 2.4
+  hours (seed logged, reproduced on replay); how often it happens is not measured, and its comparison side is repaired
+  by poke. `elevator` takes one watchdog reset at start-up in MAME (MT 07399); inputs are timed from the last reset.
 - Popeye: the high-score and copyright triggers were poked (the score; the copyright sum's sequence state), and the
   edit was made in MAME's decrypted copy of the program, because the ROM files are encrypted.
 - Defender: the control is a one-byte ROM edit (the logo colour); nothing is poked. One scripted player, about 80 s of
@@ -692,13 +746,13 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   The power-up hit on a genuine board was seen only with a blank NVRAM. Whether the hidden copyright shows on a real
   monitor was not tested.
 - TCRF: TCRF does not allow automated or AI access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
-  Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss or the seven later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye), so "not found in the sources
+  Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss or the eight later games
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action), so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the
-  arcade history databases, and, except for Time Pilot '84, Gyruss and the seven later games (see the TCRF
-  note above), in TCRF. For Gyruss and those seven, each doc lists the sources it checked: MAME's driver sources and change
+  arcade history databases, and, except for Time Pilot '84, Gyruss and the eight later games (see the TCRF
+  note above), in TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change
   history, MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. If you know otherwise, open an issue; I'd love to hear it.
 
 ## Prior art
@@ -780,6 +834,13 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
 - **Millipede (Atari, 1982)**: per TCRF, a failed copyright checksum makes the game run arbitrary code every 128
   frames until it is unplayable ([TCRF](https://tcrf.net/Millipede_(Arcade))). Again the game is wrecked rather than
   stopped.
+- **Elevator Action (Taito, 1983)**: David Haywood's
+  ["Fall of the M68705"](https://mamedev.emulab.it/haze/2017/06/22/fall-of-the-m68705/) (2017) lists it among the games
+  whose new MCU dumps confirmed the ones MAME uses (his note on bootleggers who misunderstood a protection is about
+  Tokio). MAME's [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp) documents
+  the Z80 side of the MCU link and calls the bootleg's extra ROM a "protection crack";
+  [MAME Testers 07399](https://mametesters.org/view.php?id=7399) documents the start-up watchdog reset and its cause, a
+  Z80 and MCU deadlock (AJR). TCRF was not checked: TCRF does not allow automated or AI access.
 - **Space Invaders Part II's board check:** its reset was identified by repairers in 2022, as a guard against
   ROM-swap upgrades, with the patch to remove it
   ([Arcade Museum forum](https://forums.arcade-museum.com/threads/taito-3-board-space-invaders-part-2-bad-shifter-causes-resets.504475/),
@@ -816,6 +877,8 @@ sum-fixed copyright edit, the sound number in the copyright year and Venus's mis
 compensation bytes, and `gyrussb`'s faster difficulty climb. Wrecking the game on failure, as Time Pilot '84 does, was already in Atari's
 Tempest and Millipede; only the accusation and its particular effects (lives, screen flip, control swap) are Konami's.
 For Atari's Gravitar and Black Widow: that neither has a copy check, and Black Widow's unused `ZATLIS`/`ZATLIC`.
+For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire,
+the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
 
 ## References
 
@@ -833,7 +896,8 @@ For Atari's Gravitar and Black Widow: that neither has a copy check, and Black W
   [`qix.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/qix.cpp),
   [`williams.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midway/williams.cpp),
   [`williams_m.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midway/williams_m.cpp),
-  [`gyruss.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/konami/gyruss.cpp)), for memory maps, inputs,
+  [`gyruss.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/konami/gyruss.cpp),
+  [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp)), for memory maps, inputs,
   POKEY behaviour and the protection hardware; MAME commit
   [16a0695af](https://github.com/mamedev/mame/commit/16a0695afe88108dc69edcde75f39aa2057d7de4), which swapped the names
   `popeyebl` and `popeyeb2` in 2018
@@ -866,6 +930,8 @@ For Atari's Gravitar and Black Widow: that neither has a copy check, and Black W
   [jammarcade.net: Gyruss test ROM](https://jammarcade.net/gyruss-test-rom/); UKVAC,
   ["Gyruss bootleg but it's not Venus"](https://www.ukvac.com/forum/threads/gyruss-bootleg-but-its-not-venus.10715/) and
   ["The Konami-1 crypto engine on a Gyruss bootleg"](https://www.ukvac.com/forum/threads/the-konami-1-crypto-engine-on-a-gyruss-bootleg.25360/)
+- David Haywood, ["Fall of the M68705"](https://mamedev.emulab.it/haze/2017/06/22/fall-of-the-m68705/) (2017), and
+  [MAME Testers 07399](https://mametesters.org/view.php?id=7399), for Elevator Action's MCU and its start-up reset
 - [List of Taito games (Wikipedia)](https://en.wikipedia.org/wiki/List_of_Taito_games)
 - Taito's Space Invaders Part II schematics (CPU AA017757, ROM AA017756A, I/O and sound PV070010) and board photos,
   from robotron-2084.co.uk (Dave2084); thanks for making them available

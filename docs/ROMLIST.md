@@ -208,6 +208,7 @@ Not on the 8080 board; each has its own doc and demo. MAME 0.285 with 0.277 sets
 | Mr. Do! (Universal, 1982) | `mrdo`, `mrdoy`, `mrdot`, `mrdofix`; bootlegs `mrdobl`, `mrdofabr`, ★ `mrdu`, `mrlo`; hack `yankeedo` | [universal-mr-do.md](universal-mr-do.md) |
 | Donkey Kong Jr. (Nintendo, 1982) | `dkongjr`, `dkongjrj`, `dkongjnrj`, `dkongjre`, `dkongjr2`; bootlegs `dkongjrpb`, `dkingjr`, `dkongjrb`, ★ `jrking`, `maguila`, `dkongjrm`, `dkongjrmc` (`dkingjrv` not in 0.277); control: `dkong` | [nintendo-donkey-kong-jr.md](nintendo-donkey-kong-jr.md) |
 | Gyruss (Konami, 1983) | ★ `gyruss` (the demo needs only this); `gyrussce` (Centuri); bootlegs `venus`, `gyrussb` (MAME: "bootleg?"); all in `gyruss.zip` in a merged set | [konami-gyruss.md](konami-gyruss.md) |
+| Elevator Action (Taito, 1983) | ★ `elevator` and ★ `elevatorb` (the demo needs both; in a merged set `elevatorb` is inside `elevator.zip`), `elevatora`; needs the device ROM `m68705p5` | [taito-elevator-action.md](taito-elevator-action.md) |
 | Popeye (Nintendo, 1982) | `popeye`, `popeyeu`, `popeyef`, `popeyej`, `popeyejo`; bootlegs ★ `popeyebl`, ★ `popeyeb2`, `popeyeb3`; kit `popeyehs` | [nintendo-popeye.md](nintendo-popeye.md) |
 
 ---
