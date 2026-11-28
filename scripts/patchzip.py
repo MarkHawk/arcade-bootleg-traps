@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Build a one-folder rompath holding an edited copy of one of your own MAME zips, for the demos.
 
-Usage: python3 scripts/patchzip.py ROM_FOLDER SET MEMBER:OFFSET:OLD:NEW[,...]|- [--with ZIP ...] [--out DIR]
+Usage: python3 scripts/patchzip.py ROM_FOLDER SET MEMBER:OFFSET:[OLD:]NEW[,...]|- [--with ZIP ...] [--out DIR]
 
   ROM_FOLDER  your MAME ROM folder (it is only read, never written)
   SET         the set to edit; ROM_FOLDER/SET.zip is copied with the changes
   MEMBER:OFFSET:OLD:NEW  file inside the zip, hex offset in that file, the byte it must hold now, the byte to write.
               If the byte is not OLD the script stops: your set is a different version from the one the demo expects.
+              MEMBER:OFFSET:NEW (no OLD) writes without that check, for a demo that holds no ROM bytes at all; such
+              a demo checks the set's version first (`mame -verifyroms SET` on ROM_FOLDER, taito/demo_elevator.sh).
               "-" makes an unchanged copy (a genuine set loaded the same way, alone on the rompath).
   --with ZIP  also copy ROM_FOLDER/ZIP.zip unchanged (a parent set or a device ROM the set needs; e.g. m68705p3)
   --out DIR   build in DIR (emptied first; it must be inside the repo's gitignored konami/roms/ or tmp/) instead of
@@ -60,18 +62,21 @@ def main():
 def build(roms, name, spec, extra, src, work):
     want = {}
     for p in ([] if spec == '-' else spec.split(',')):
-        member, off, old, new = p.rsplit(':', 3)
-        want.setdefault(member, []).append((int(off, 16), int(old, 16), int(new, 16)))
+        f = p.split(':')
+        if len(f) not in (3, 4):
+            sys.exit('bad change %r: want MEMBER:OFFSET:[OLD:]NEW' % p)
+        member, off, old, new = (f[0], f[1], None, f[2]) if len(f) == 3 else f
+        want.setdefault(member, []).append((int(off, 16), None if old is None else int(old, 16), int(new, 16)))
     done = 0
     with zipfile.ZipFile(src) as zi, zipfile.ZipFile(os.path.join(work, name + '.zip'), 'w') as zo:
         for n in zi.namelist():
             d = bytearray(zi.read(n))
             for off, old, new in want.get(n, []):
-                if d[off] != old:
+                if old is not None and d[off] != old:
                     sys.exit('%s +%X holds %02X, expected %02X: a different version of %s' % (n, off, d[off], old, name))
                 d[off] = new
                 done += 1
-                print('patched %s +%04X: %02X -> %02X' % (n, off, old, new), file=sys.stderr)
+                print('patched %s +%04X: %s -> %02X' % (n, off, '%02X' % old if old is not None else 'unchecked', new), file=sys.stderr)
             zo.writestr(n, bytes(d))
     if done != sum(len(v) for v in want.values()):
         sys.exit('not every change was applied: is each MEMBER named as in %s?' % src)
