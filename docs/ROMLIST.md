@@ -200,6 +200,7 @@ Not on the 8080 board; each has its own doc and demo. MAME 0.285 with 0.277 sets
 
 | Game | Sets | Doc |
 |---|---|---|
+| Draw Poker HI-LO / HI-LO Double Up Joker Poker (Kramer, 1980) | ★ `dphl` for the demo. Also tested: `smshilo` and bootleg `krampcb5` (inside `krampcb2.zip` in merged sets). Their link to historical Joker Poker 54 is unestablished | [kramer-draw-poker.md](kramer-draw-poker.md) |
 | Battlezone (Atari, 1980) | `bzone`, `bzonea`, `bzonec`; bootleg `dsrtwars` | [atari-battlezone.md](atari-battlezone.md) |
 | Defender (Williams, 1980) | `defender`, `defenderb`, `defenderg`, `defenderw`, `defenderj`; bootlegs ★ `defenseb`, ★ `defenderom`, ★ `attackf`, ★ `defence`, ★ `galwars2`, `defcmnd`, `startrkd`, `tornado1`, `tornado2`, `zero`, `zero2`, `defndjeu`, `nextcent` (the 0.277 `nextcent` lacks one PROM; it was run from a newer dump) | [williams-defender.md](williams-defender.md) |
 | Mayday (Hoei, 1980) | `mayday`, ★ `maydaya`, `maydayb`; bootleg `batlzone` (all in `mayday.zip`) | [williams-defender.md](williams-defender.md#mayday-hoei-1980) |

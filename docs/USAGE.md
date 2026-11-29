@@ -315,12 +315,13 @@ each ROM file.
 
 ## The November 2026 demos
 
-Eleven demos, one or two per game, each reproducing the effect its section of the README shows (Defender's logo-table
+Twelve demos, one or two per game, each reproducing the effect its section of the README shows (Defender's logo-table
 still and Stargate's ROM-test still exactly; the Mayday GIF with different inputs, see
 [williams-defender.md](williams-defender.md#rerun)):
 
 | Script | Lua | Sets needed | Edited ROM |
 |---|---|---|---|
+| `kramer/demo_kramer.sh` | `kramer/kramer_legend.lua`, `kramer/kramer_pair.lua` | `dphl` | none. Pair blocks Cancel on the left at the input read |
 | `atari/demo_bzone.sh credits\|100k` | `atari/bzone_credits.lua`, `atari/bzone_100k.lua` | `bzone` | `036411-01.k1` +`0x734` `26` -> `32` ("ATARI" to "ATARO") |
 | `taito/demo_sdungeon.sh` | `taito/sdungeon_delayed.lua` (uses MAME's debugger) | `sdungeon`, `m68705p3` | `sd15.u15` +`0xDDA` `40` -> `41` |
 | `taito/demo_elevator.sh trap\|replay` | `taito/elevator_trap.lua`, `taito/elevatorb_replay.lua` (both use `taito/elevator_lib.lua`) | `elevator` (with `elevatorb`), `m68705p5` | trap: CPU `$34F0` := `00` and `$7C70` := `2A` (running sum), `$7F50` := `00` (BAD ROM), `$77B3` := `18` and `$7F51` := `BE` (BAD HW), given as offsets and new values only, after `mame -verifyroms`; replay: none |
@@ -332,6 +333,14 @@ still and Stargate's ROM-test still exactly; the Mayday GIF with different input
 | `williams/demo_stargate.sh` | `williams/stargate_sums.lua` (uses MAME's debugger) | `stargate` | `stargate_rom_9-a_3002-9.a6` +`0xC40` `00` -> `01` |
 | `williams/demo_mayday.sh` | `williams/mayday_nochip.lua` (uses MAME's debugger) | `mayday` (with `maydaya`) | none: "no chip" is a Lua read tap |
 | `konami/demo_gyruss.sh` | `konami/gyruss_free.lua` | `gyruss` | `gyrussk.2` +`0x17AE` `B1` -> `47` ("KONAMI" to "KNNAMI"), +`0x17BD` `6F` -> `99` and +`0x188A` `FF` -> `3F` (keep the ROM sums); the genuine side is an unchanged copy, loaded the same way |
+
+For Kramer Draw Poker HI-LO, run `kramer/demo_kramer.sh ROM_FOLDER` to record from
+fresh NVRAM, verify the still on playback and make the paired GIF. Run
+`kramer/demo_kramer.sh ROM_FOLDER --gif` to replay the existing local recording only.
+Both sides use that recording, with Cancel blocked on the left (Stand only) and
+Stand + Cancel on the right. All game state natural, nothing poked. Outputs and the
+local `.inp` stay in `kramer/out/`, with image copies in `docs/img/`.
+[Full write-up](kramer-draw-poker.md).
 
 How they run:
 
@@ -385,6 +394,7 @@ williams/demo_logotab.sh   Defender's WILLIAMS handwriting tables; Lua: williams
 williams/demo_stargate.sh  Stargate hidden sums and ROM-test still; Lua: williams/stargate_sums.lua
 williams/demo_mayday.sh    Mayday with and without the protection answer; Lua: williams/mayday_nochip.lua
 konami/demo_gyruss.sh      Gyruss: genuine against KNNAMI with the ROM sums kept (free play); Lua: konami/gyruss_free.lua
+kramer/demo_kramer.sh      Draw Poker HI-LO still and paired GIF; Lua: kramer/kramer_legend.lua, kramer/kramer_pair.lua
 scripts/mame.sh            the MAME wrapper every MAME demo above uses (Konami's included)
 scripts/patchzip.py        an edited copy of one of your zips, in a one-folder rompath under tmp/
 scripts/gif_pair.py        side-by-side captioned GIF from two runs' snapshots

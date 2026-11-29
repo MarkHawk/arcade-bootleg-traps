@@ -2,7 +2,7 @@
 
 Some 1979–84 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers fifteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers sixteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -15,6 +15,7 @@ It covers fifteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked
 | [**Centipede**](docs/centipede.md) | Atari | 1980 | no genuine [POKEY](#terms-used) sound chip: extra credits at every game start | six bootlegs without a POKEY: three removed or neutralised the check, three left it in | [still](#centipede-atari-1980) |
 | [**Battlezone**](docs/atari-battlezone.md) | Atari | 1980 | a sum over the drawn copyright is the price of a game; altered, each Start adds 26 credits, and the second bonus tank stops the game (checks published by McFadden) | Desert Wars kept the copyright: unaffected | [GIF](#battlezone-atari-1980) |
 | [**Defender**](docs/williams-defender.md), with Hoei's Mayday | Williams | 1980 | if the WILLIAMS logo ends somewhere else or loses its red, random bytes of the game's variables get overwritten in play (published); Mayday (Hoei): a read-back the board must answer | five bootlegs kept the logo's last 10 bytes and pass in MAME; the eight built on the White label never had the trap; without the answer, Mayday freezes in MAME | [still](#defender-williams-1980) |
+| [**Draw Poker HI-LO / HI-LO Double Up Joker Poker**](docs/kramer-draw-poker.md) | M. Kramer | 1980 | hidden notice appears when Stand + Cancel are held as two pair or better is scored | `krampcb5` retains the notice and trigger in MAME. Joker Poker 54 identity unestablished | [GIF](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980) |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) |
@@ -30,6 +31,8 @@ emulator, with the genuine board alongside (Part II's with an input line forced 
 bootleg). The eight later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey
 Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua scripts and MAME's debugger: any edited ROM is a copy built from your own set and alone on the ROM path,
 and every run logs the bytes MAME actually loaded.
+
+Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
 
 Which of these were published before, and which weren't found in the sources checked: see [Prior art](#prior-art). Limits: see [Caveats](#caveats).
 
@@ -58,6 +61,10 @@ never had it. **Stargate** (1981) hides two ROM sums whose failure corrupts a ra
 once at power-up. Hoei's **Mayday** (1980), a reworked White-label Defender, has a protection read-back of its own;
 without an answer to it, the game freezes in MAME. Interpretation: Williams' traps spoil a copied game quietly rather
 than stopping it.
+
+**M. Kramer (1980).** A hidden notice survives in the bootleg `krampcb5` in MAME.
+The 1986 Andrews opinion records the notice in the defendants' game as conclusive
+proof of copying. Interpretation: a copied hidden notice can identify a programme's origin.
 
 **Taito America (1981).** The "STOLEN FROM ... TAITO" message in **Space Dungeon** is never shown: the real protection is
 silent code [checksums](#terms-used).
@@ -227,6 +234,45 @@ side freezes. Nothing is poked. `williams/demo_mayday.sh` makes an equivalent pa
 3000 (see the doc).*
 
 Full details, including every bootleg and the Mayday sets: [docs/williams-defender.md](docs/williams-defender.md).
+
+## Draw Poker HI-LO / HI-LO Double Up Joker Poker (M. Kramer, 1980)
+
+The hidden Kramer notice is already published. In M. Kramer Manufacturing Co. v. Andrews,
+783 F.2d 421 (4th Cir. 1986), the court says Robert Battaglia encoded it in autumn 1981,
+that it appeared only after an abnormal button sequence, and that its survival in the
+defendants' game was conclusive proof of copying. MAME's historical notes cite the case.
+Atari Compendium lists the legend in its Easter egg contest. What this repo adds is the
+exact trigger, read in the 8080 code and reproduced in MAME. Hold **Stand and Cancel together
+while a final hand of two pair or better is scored**. The notice reads
+**M. KRAMER INC. 9-24-80**. The hand check at **$0423 to $042e** leads to the button read
+at **$0450**. Both switches must be down before scoring reaches that read. Releasing either
+lets scoring continue. The exact trigger was not found in the sources checked.
+[Court opinion](https://law.justia.com/cases/federal/appellate-courts/F2/783/421/41759/),
+[MAME historical notes](https://github.com/mamedev/mame/blob/master/src/mame/misc/norautp.cpp#L78-L90),
+[Atari Compendium contest](https://www.ataricompendium.com/game_library/easter_eggs/eastereggcontest.html).
+
+The same inputs reveal the notice in genuine `dphl`, SMS's `smshilo` and the bootleg
+`krampcb5` in MAME 0.285. Each local `.inp` recording reproduces its message snapshot
+byte for byte on independent playback. **The link between `krampcb5` and the historical
+Joker Poker 54 is not established.** Interpretation: this fits the repo as a hidden
+copyright notice whose survival in a copy supplied evidence of copying.
+
+<img src="docs/img/dphl-kramer-legend-pair.gif" width="720" alt="The same genuine dphl hand in MAME. Stand alone shows the ordinary two-pair win on the left. Stand plus Cancel reveals the Kramer legend on the right. Both continue to the Hi-Lo offer after release.">
+
+*Genuine `dphl` in MAME 0.285. Left: the same input recording with Cancel blocked at
+the input port read (Stand only). Right: Stand + Cancel. All other inputs match.
+Frames 300–702, from just before scoring to about two seconds after release.
+All game state natural, nothing poked. Made with `kramer/demo_kramer.sh ROM_FOLDER --gif`
+and `scripts/gif_pair.py`.*
+
+<img src="docs/img/dphl-kramer-legend.png" width="464" alt="Genuine dphl in MAME, showing a two-pair hand with M. KRAMER INC. 9-24-80 beneath the cards">
+
+*Genuine `dphl`, frame 545 in MAME 0.285. Coin, Deal, select the middle card with Hold 3,
+then Draw, with Stand and Cancel held together during scoring. All game state natural,
+nothing poked. Made with `kramer/demo_kramer.sh`. Independent input playback gives the
+same image.*
+
+Full details, code trace and evidence: [docs/kramer-draw-poker.md](docs/kramer-draw-poker.md).
 
 ## Space Dungeon (Taito America, 1981)
 
@@ -483,6 +529,7 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 
 | Set | Copy of | What it did with the protection | Result |
 |---|---|---|---|
+| `krampcb5` | Draw Poker HI-LO (Kramer) | retained the hidden notice and trigger | unaffected in MAME, notice still appears |
 | **Mr. Du!** (`mrdu`) | Mr. Do! (Taito-licensed code) | put back a branch after a checksum that fails in that code, and kept the self-test's ROM sum | **tripped: the diamond gives 41 credits instead of 1** |
 | Mr. Lo! (`mrlo`) | Mr. Do! | NOPped both protection-chip branches and both checksum branches | protection removed: runs with no chip |
 | `mrdobl`, `mrdofabr` (Fabremar), Yankee DO! (`yankeedo`, a hack) | Mr. Do! | kept the chip reads and the checks | nothing tripped; the boards needed the chip or a copy |
@@ -519,6 +566,8 @@ Interpretation: on the evidence so far, the deliberate free-credit traps were a 
 Later games punished edited boards quietly or stopped them. The later payouts found come from failed checks, and
 whether anyone meant them as payouts can't be told: Mr. Du!'s, on a real bootleg (see Universal below), and Gyruss's
 free play, on an edited copy (see Konami below).
+
+- **Kramer:** the hidden notice survived in a copy and later supplied evidence of copying in court.
 
 - **Taito:** the original 1978 Space Invaders has no trap, only an easter egg. Both 1979 games put the trap in the
   **add-on ROM at `$4000`** and tie it to an anti-copy check. Through the 1980s Taito moved to **hardware
@@ -669,6 +718,12 @@ taito/demo_elevator.sh ~/roms trap           # Elevator Action: running sum fail
 taito/demo_elevator.sh ~/roms replay         # elevatorb, seed 1796013157: 3,219 bytes wrong at frame 513,082 (about 30 min)
 ```
 
+**Kramer Draw Poker HI-LO** (still and paired GIF from fresh NVRAM):
+
+```bash
+kramer/demo_kramer.sh ~/roms
+```
+
 **Williams and Hoei** (MAME's Lua scripting and debugger; the Defender and Stargate edits are built from your own zip
 into a temporary folder; Mayday needs no edit, as the no-chip case is a Lua read tap):
 
@@ -686,6 +741,12 @@ Sets worth collecting: [docs/ROMLIST.md](docs/ROMLIST.md).
 How new games are added: [docs/STYLE.md](docs/STYLE.md).
 
 ## Caveats
+
+- **Kramer.** All game state natural, nothing poked, MAME 0.285. The notice was reproduced
+  in `dphl`, `smshilo` and `krampcb5`, with exact snapshot matches on input playback.
+  Emulation is not hardware. The link between `krampcb5` and historical Joker Poker 54
+  is not established. The pair blocks Cancel on the left input read (Stand only),
+  with Stand + Cancel on the right and all other inputs matching.
 
 - Confirmed by disassembly and emulation, **not yet on real hardware**.
 - The Taito Z80 games are scanned statically (no Z80 emulator here); the Z80 games added later (Mr. Do!, Donkey Kong
@@ -759,6 +820,14 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 
 Other anti-copying tricks from the same era that are documented. The Time Pilot, Tempest and Millipede entries rest on
 TCRF pages consulted earlier, before TCRF's policy on automated access was known, and not rechecked:
+
+- **Kramer.** The Andrews opinion credits Robert Battaglia and records the hidden notice,
+  the abnormal button sequence and its use as evidence of copying.
+  [Court opinion](https://law.justia.com/cases/federal/appellate-courts/F2/783/421/41759/).
+- MAME's `norautp.cpp` historical notes cite the case.
+  [Driver notes](https://github.com/mamedev/mame/blob/master/src/mame/misc/norautp.cpp#L78-L90).
+- Atari Compendium lists the hidden legend and says Joker Poker 54 contains it too.
+  [Easter egg contest](https://www.ataricompendium.com/game_library/easter_eggs/eastereggcontest.html).
 
 - **Centipede (Atari, 1980)** adds credits when its POKEY isn't genuine (above), and hid a data pattern that spells
   "COPYRIGHT 1980 ATARI" in Morse code once decoded. The Morse pattern does nothing at run time; Atari used it as
@@ -880,7 +949,14 @@ For Atari's Gravitar and Black Widow: that neither has a copy check, and Black W
 For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire,
 the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
 
+Not found in the sources checked for Kramer was the exact trigger, Stand and Cancel
+held together as a final hand of two pair or better is scored.
+
 ## References
+
+- [MAME 0.285: Kramer / DPHL driver](https://github.com/mamedev/mame/blob/mame0285/src/mame/misc/norautp.cpp), memory maps and inputs.
+- [Kramer v. Andrews, 783 F.2d 421 (4th Cir. 1986)](https://law.justia.com/cases/federal/appellate-courts/F2/783/421/41759/), Battaglia's hidden notice and evidence of copying.
+- [Atari Compendium Easter egg contest](https://www.ataricompendium.com/game_library/easter_eggs/eastereggcontest.html), the Kramer legend and Joker Poker 54.
 
 - [The Cutting Room Floor: Space Invaders (Arcade)](https://tcrf.net/Space_Invaders_(Arcade)), the "TAITO COP" easter egg
 - [Computer Archeology: Space Invaders](https://www.computerarcheology.com/Arcade/SpaceInvaders/), hardware and original
