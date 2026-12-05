@@ -1,0 +1,1 @@
+In MAME. Left: natural. Right: the three data replies of the start-of-game MCU round trip forced to value XOR 1 by a read tap (FORCED, not a ROM edit); nothing else poked. 1UP blinks on the left and stays solid on the right.
