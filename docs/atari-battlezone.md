@@ -2,19 +2,18 @@
 
 [Back to the README](../README.md)
 
-> [!NOTE]
-> **Both checks below are published.** Andy McFadden's commented disassembly of Battlezone, at
-> [6502disassembly.com/va-battlezone](https://6502disassembly.com/va-battlezone/), documents the two sums over the
-> copyright's display list, that the second one is used when credits are deducted, and that the first stops the
-> saucer sounds after 100,000 points and is never cleared. All the credit for finding them is his. What this page adds
-> is only what they do when run: the measured effects on a board with one copyright letter changed, and the one
-> bootleg in MAME, which is unaffected.
-
 MAME sets `bzone` (revision 2), `bzonea` (revision 1), `bzonec` (cocktail) and `dsrtwars` (Desert Wars, a bootleg by
 Andra with an AY-3-8910 for sound; MAME marks it "not working", but it boots and plays). One 6502 and a vector display.
 Addresses are `bzone`'s. MAME 0.285, ROMs from 0.277 sets.
 
 ## In short
+
+**Both checks below are published.** Andy McFadden's commented disassembly of Battlezone, at
+[6502disassembly.com/va-battlezone](https://6502disassembly.com/va-battlezone/), documents the two sums over the
+copyright's display list, that the second one is used when credits are deducted, and that the first stops the
+saucer sounds after 100,000 points and is never cleared. All the credit for finding them is his. What this page adds
+is only what they do when run: the measured effects on a board with one copyright letter changed, and the one
+bootleg in MAME, which is unaffected.
 
 Battlezone draws "© ATARI 1980" at the bottom of the screen and checks the drawing, not the text: it reads the first
 54 bytes of the frame's vector display list, which hold the calls that draw the copyright. Two checks read them:
@@ -46,7 +45,19 @@ both results.
 | XOR | `$5118` | `$02ED` | `$01` | `$7C` | the stop at the second bonus tank (`$51C2`) |
 | sum | `$527B` (0 minus each byte, minus ROM byte `$7493`) | `$0370` | `$01` | `$E6` | Start (`$563C-$5650`): credits := credits − `$0370` |
 
-## Credits
+## The bootlegs
+
+**Desert Wars** (`dsrtwars`, Andra): the XOR check, the stop at `$51C2`, the sum check, Start's subtraction, the ROM byte `$7493`, the
+bonus-tank code, the text routine and the copyright text "ATARI 1980" are byte-identical to `bzone` revision 2. Its
+roughly 2,100 changed bytes are almost all in the vector ROM. In MAME the 54 checked bytes are identical to genuine,
+`$0370` = 01, `$02ED` = 01, and Start takes 1 credit: **unaffected**, because the copyright line was left alone.
+
+## In MAME
+
+The edited side of each run is a copy built from your own `bzone.zip`, alone on the ROM path, and each log starts
+with the loaded copyright bytes (see [Rerun](#rerun)).
+
+### Credits
 
 Measured with one coin and two Starts (above), and in an earlier run with default coinage (2 coins per credit): one
 credit and Start, then after that game two more credits and Start again:
@@ -58,7 +69,7 @@ credit and Start, then after that game two more credits and Start again:
 
 Play was otherwise normal on both: the lives went 3, 2, 1, 0 at similar times.
 
-## The stop at 100,000
+### The stop at 100,000
 
 The bonus-tank code at `$615F` reads the bonus-life DIP switch. The first bonus tank only adds a life. The second
 (`$6188`, at 100,000 points with the default settings, when the hundred-thousands digit `$B9` becomes non-zero) adds a
@@ -79,13 +90,6 @@ that sits still and fires. Nothing else written. Both sides got a kill past 100,
 game start; the kill that passes 100,000 is the game's own. Genuine plays on (the cracked screen is the player being
 hit). ATARO stops. Made with `atari/demo_bzone.sh 100k`.*
 
-## Desert Wars
-
-`dsrtwars` (Andra): the XOR check, the stop at `$51C2`, the sum check, Start's subtraction, the ROM byte `$7493`, the
-bonus-tank code, the text routine and the copyright text "ATARI 1980" are byte-identical to `bzone` revision 2. Its
-roughly 2,100 changed bytes are almost all in the vector ROM. In MAME the 54 checked bytes are identical to genuine,
-`$0370` = 01, `$02ED` = 01, and Start takes 1 credit: **unaffected**, because the copyright line was left alone.
-
 ## Rerun
 
 From the repo root, with your MAME ROM folder (`bzone.zip`):
@@ -99,6 +103,14 @@ The edited set is built from your own `bzone.zip` by `scripts/patchzip.py` (file
 `26` to `32`) into a temporary folder that is the only rompath for that run; each log starts with the loaded copyright
 bytes. `atari/bzone_credits.lua` and `atari/bzone_100k.lua` hold the inputs and the logging.
 
+## Prior art and sources checked
+
+This list was written after the fact, from the sources the README names (its Prior art and Caveats) and the ones this doc already cites. It is not a log of searches made at the time.
+
+Published, and not claimed here: both copyright checks, in Andy McFadden's commented disassembly at [6502disassembly.com](https://6502disassembly.com/va-battlezone/), cited in this doc. What this doc adds is the measured effects in MAME and Desert Wars being unaffected.
+
+Sources: McFadden's listing, and MAME's `bzone.cpp` for memory maps and inputs (README, References). TCRF was not checked: TCRF does not allow automated or AI access, and the README lists Battlezone among the games it was not checked for.
+
 ## Caveats
 
 - MAME 0.285, emulation only, not real hardware.
@@ -108,11 +120,3 @@ bytes. `atari/bzone_credits.lua` and `atari/bzone_100k.lua` hold the inputs and 
 - McFadden's listing also shows `$0370` copied into the vector display list at `$5588`, and a checksum-adjust byte at
   `$5340`; neither was tested here.
 - No bootleg in MAME has its copyright line changed, so the ATARO board is a simulation.
-
-## Prior art and sources checked
-
-This list was written after the fact, from the sources the README names (its Prior art and Caveats) and the ones this doc already cites. It is not a log of searches made at the time.
-
-Published, and not claimed here: both copyright checks, in Andy McFadden's commented disassembly at [6502disassembly.com](https://6502disassembly.com/va-battlezone/), cited in this doc. What this doc adds is the measured effects in MAME and Desert Wars being unaffected.
-
-Sources: McFadden's listing, and MAME's `bzone.cpp` for memory maps and inputs (README, References). TCRF was not checked: TCRF does not allow automated or AI access, and the README lists Battlezone among the games it was not checked for.

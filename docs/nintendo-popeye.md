@@ -48,7 +48,7 @@ Without it (every read of `E000`/`E001` forced to `FF` or `00` with a Lua read t
 decoder writes nonsense, wipes RAM, and the CPU ends up at `0000` at frame 738; the game restarts and returns to attract
 mode. This is the published symptom.
 
-<img src="img/popeye-nodevice-pair.gif" width="600" alt="Popeye with the device on the left; without it on the right, the first level start draws the playfield upside down and the game returns to the high-score table">
+<img src="img/popeye-nodevice-pair.gif" width="720" alt="Popeye with the device on the left; without it on the right, the first level start draws the playfield upside down and the game returns to the high-score table">
 
 *The published symptom (jammarcade.net, 2017), reproduced: left, the device as MAME emulates it; right, reads forced to
 `FF`. At the first level start the right-hand board crashes, draws the playfield upside down and goes back to attract
@@ -114,10 +114,7 @@ checks.
   shifts like the device; its results equal the device's at all 58 addresses it decodes. The power-on sum is replaced
   by `XOR A` (the real sums are `57` and `D3`), and the high-score sum by `XOR A; RET`.
 - What they missed: the per-chip sum table used by the **service-mode ROM test**, which they never updated. In service
-  mode both stop at "ROM TEST" with chips 2B to 2F "NG". Normal play is not affected.
-
-  ![popeyebl's service-mode ROM test: 2A OK, 2B to 2F NG](img/popeyebl-romtest.png)
-
+  mode both stop at "ROM TEST" with chips 2B to 2F "NG". Normal play is not affected (the still below).
 - **`popeyeb2`** differs from `popeyebl` only in 12 bytes: four calls that draw the copyright lines, NOPped. The records
   the copyright sum reads are untouched, so it passes. Only "©1982" is text; "Nintendo" and "King Features Syndicate,
   Inc." are sprites.
@@ -125,11 +122,22 @@ checks.
   NOPs the device code, and has a consistent sum table. `popeyeb3` is `popeyeu`'s code with one Japanese table and the
   sum table recalculated.
 
+<img src="img/popeyebl-romtest.png" width="360" alt="popeyebl's service-mode ROM test: 2A OK, 2B to 2F NG">
+
+*`popeyebl` in service mode: the ROM test stops with 2A OK and chips 2B to 2F "NG", because the bootleg never
+updated the per-chip sum table.*
+
 Interpretation: `popeyeu` looks like Nintendo's own unprotected build rather than a bootleg (its tables and sums are
 consistent, and revision F is also device-free), which fits MAME's description of it, but the evidence can't rule out a
 skilled bootlegger. The `popeyebl`/`popeyeb2` maker understood the device well enough to imitate it in 32 bytes and found
 both in-game uses of the ROM sum; they either missed the service-mode test or didn't care. Like the Donkey Kong Jr.
 bootlegs, `popeyeb2` removed the copyright from the screen without touching the bytes that are checked.
+
+## In MAME
+
+The program ROMs are encrypted, so the edit is made in MAME's decrypted copy of the program, from Lua at frame 30,
+and the byte is logged as the CPU reads it before and after; no ROM file or zip is changed. The device runs change
+nothing either: a Lua read tap forces what the CPU reads at `E000`/`E001` (see [The device](#the-device)).
 
 ## Rerun
 
@@ -139,9 +147,8 @@ From the repo root, with your MAME ROM folder (`popeye.zip`):
 nintendo/demo_popeye.sh ~/roms     # about a minute; writes nintendo/out/popeye_lives_pair.gif
 ```
 
-The program ROMs are encrypted, so the edit is made in MAME's decrypted copy of the program, from Lua at frame 30,
-and the byte is logged as the CPU reads it before and after; no ROM file or zip is changed. `nintendo/popeye_lives.lua`
-holds the inputs, the score poke and the logging (every write to the lives setting and the lives count).
+`nintendo/popeye_lives.lua` holds the inputs, the score poke and the logging (every write to the lives setting and the
+lives count). The edit is made in memory, as described under [In MAME](#in-mame).
 
 ## Prior art and sources checked
 

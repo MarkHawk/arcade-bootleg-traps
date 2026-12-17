@@ -276,7 +276,10 @@ it, since that state is normally reached only with credits on the board; from 00
 Start (`$108A`) subtracts 2 the same way. After the game the board goes back to "PUSH START" with 99 credits. C16 and
 C19 failing do the same (both fail at the title into `$07FF`). Nothing is poked in this demo.
 
-![Genuine (left) and KNNAMI (right) at frames 780, 800, 1996 and 2040](img/gyruss-knnami-credits.png)
+<img src="img/gyruss-knnami-credits.png" width="720" alt="Genuine (left) and KNNAMI (right) at frames 780, 800, 1996 and 2040">
+
+*Genuine (left) and KNNAMI (right) at frames 780, 800, 1996 and 2040, from the same runs as the GIF. Nothing poked.
+Made with `konami/demo_gyruss.sh`.*
 
 Interpretation: a copyright edit that fixes the sums leaves the board giving away games, the pattern of the Taito and
 Atari traps rather than Konami's usual sabotage. Whether Konami meant it as a payout can't be told from the code: 00

@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 MAME sets `tp84`, `tp84a` and `tp84b`. Two 6809s (main CPU tag `cpu1`, unencrypted) and a Z80 for sound. No
-battery-backed RAM. Program ROMs at `$8000–$FFFF`. Addresses below are `tp84`'s.
+battery-backed RAM. Program ROMs at `$8000–$FFFF`. Addresses below are `tp84`'s. MAME 0.285, ROMs from 0.277 sets.
 
 **No bootleg of Time Pilot '84 is known in MAME.** All three sets are Konami's own: `tp84a` differs from `tp84` in 9
 bytes, none of them read by a check, and `tp84b` is a rebuild with the same checks at other addresses. So, as with
@@ -69,7 +69,12 @@ and up for a bonus ship).
 - `$A99E` and `$A8EF` fail: **`$57C8` := 1 and `$57D0` := 0**: player 2, no lives.
 - `$9504`, `$8354` fail: the two message lines are drawn.
 
-## Demonstration (MAME 0.285)
+## Default high scores
+
+The ranking screen shows **GSX 20000, XJS 17500, CBR 15000, RGB 12500 and CRT 10000**, stored in ROM as plain text at
+`$BC2F`. No check reads them, and I couldn't tie them to anything else.
+
+## In MAME
 
 Three sides, the same script, a fresh empty NVRAM folder for each. DIP "Coin A" is set to Free Play and 1P Start is
 pressed at frame 480 (a coin press did not register in MAME; not investigated). P1 holds Left from frame 700. At
@@ -84,7 +89,7 @@ compares it with a table at `$FD6B-$FD73`. The block `$A000-$BFFF` no longer add
 shows "ROM2 BAD" and the CPU sits in a branch to itself at `$B774`. The watchdog resets the board every 372 frames
 (frames 371, 743, 1,115, 1,487, 1,859). **The game never starts**, so no hidden check ever runs.
 
-<img src="img/timepilot84-rom-test.png" width="300" alt="Time Pilot '84 power-on test: MAIN RAM OK, ROM1 OK, ROM2 BAD, ROM3 OK, ROM4 OK; SUB RAM OK, ROM OK">
+<img src="img/timepilot84-rom-test.png" width="360" alt="Time Pilot '84 power-on test: MAIN RAM OK, ROM1 OK, ROM2 BAD, ROM3 OK, ROM4 OK; SUB RAM OK, ROM OK">
 
 *The edited board at frame 300. Made with `konami/demo_tp84.sh onebyte`.*
 
@@ -102,7 +107,7 @@ reads "KNNAMI 1985", the 8 KB block sum is unchanged, and the ROM test passes. T
 | 1,000 (poke) | `$9504`, `$A8EF`, `$8354` run once and pass | `$9504` and `$8354` **fail** and queue the message lines; `$A8EF` passes (the message was not edited) |
 | 1,001 | normal | **the message appears** |
 
-![Genuine (left) against the edit (right), frames 999 to 1,002](img/timepilot84-stills.png)
+<img src="img/timepilot84-stills.png" width="720" alt="Genuine (left) against the edit (right), frames 999 to 1,002">
 
 *Frames 999 to 1,002. Genuine: upright, one reserve-ship icon. Edited: upside down on frames 999 and 1,001, upright on
 1,000 and 1,002; a row of 14 reserve-ship icons (no lives); from 1,001 the message, upside down and then the right way up.*
@@ -121,14 +126,43 @@ Held Left therefore reaches the game about half the time. The message stays up: 
 to 1,035 and still there at frame 2,000, partly over the stage text. Sound was not recorded (MAME ran with sound off),
 and the code queues no sound command on failure.
 
-<img src="img/timepilot84-f2000.png" width="460" alt="Time Pilot '84 at frame 2,000: genuine on the left; the edited game on the right, upside down, with the message still across the top, partly over the stage text">
+<img src="img/timepilot84-f2000.png" width="720" alt="Time Pilot '84 at frame 2,000: genuine on the left; the edited game on the right, upside down, with the message still across the top, partly over the stage text">
 
 *Frame 2,000 (left genuine, right edited): the message is still up, upside down at the top and partly over the stage text.*
 
 An earlier run, in attract mode (the coin had not registered, so the demo was playing; not kept), showed the same
 flipping and the message, so an edited board shows it from its first demo.
 
-## Compared with the original Time Pilot (1982)
+## Rerun
+
+From the repo root, with your MAME ROM folder (`tp84.zip`):
+
+```bash
+python3 konami/build_tp84.py ~/roms         # checks the genuine CRC, writes konami/roms/tp84_onebyte and tp84_sumkept
+konami/demo_tp84.sh onebyte ~/roms          # "ROM2 BAD" at frame 192, board resets every 372 frames
+konami/demo_tp84.sh sumkept ~/roms          # hidden checks: logs konami/out/tp84_sumkept_{genuine,edited}.log
+python3 konami/gif_pair.py konami/out/tp84_sumkept_genuine.log konami/out/tp84_sumkept_genuine/tp84 "genuine f{f}" \
+    konami/out/tp84_sumkept_edited.log konami/out/tp84_sumkept_edited/tp84 "KNNAMI 1985 f{f}" pair.gif 990-1012
+```
+
+Each run goes through `scripts/mame.sh` with one folder on the ROM path: your own folder for the genuine side,
+`konami/roms/tp84_VARIANT` alone (a copy of your `tp84.zip` with the chip changed) for the edit; the log starts with
+the copyright bytes the checks read, as loaded. Each run takes a few seconds with `-nothrottle`. `konami/demo_tp84.lua` holds the inputs, the poke and the
+breakpoints on each check; the logs list every change of `$57C8`, which input byte was read, the message commands and
+each check's run and fail. The GIF tool needs Pillow (`pip install pillow`).
+
+## Prior art and sources checked
+
+Published, and not claimed here: the copyright checks of Konami's original Time Pilot (1982), as TCRF lists them,
+and sabotage on a failed check in Atari's Tempest and Millipede, also per TCRF. Both are set against Time Pilot '84
+below.
+
+Not found in the sources checked: the on-screen accusation. The sources are those named in the main README's
+[Caveats](../README.md#caveats). TCRF's Time Pilot (Arcade) page was consulted earlier, before TCRF's policy on
+automated access was known. TCRF does not allow automated or AI access. TCRF was not checked for Time Pilot '84, so
+"not found in the sources checked" for the accusation rests on other sources only.
+
+### Compared with the original Time Pilot (1982)
 
 The original Time Pilot already had a dense set of copyright checks. [TCRF](https://tcrf.net/Time_Pilot_(Arcade)) lists them: two copies of the copyright
 string drawn on alternate frames, plus two more in the sprite ROM; checksums of the copyright and of many code ranges
@@ -157,29 +191,6 @@ are Konami's own. The two
 layers are not a claim: TCRF lists a boot phase for the original, and I can't tell whether it is the same kind of
 test as this board's power-on ROM test. Nothing about Time Pilot '84 itself was found in the sources checked.
 
-## Default high scores
-
-The ranking screen shows **GSX 20000, XJS 17500, CBR 15000, RGB 12500 and CRT 10000**, stored in ROM as plain text at
-`$BC2F`. No check reads them, and I couldn't tie them to anything else.
-
-## Rerun
-
-From the repo root, with your MAME ROM folder (`tp84.zip`):
-
-```bash
-python3 konami/build_tp84.py ~/roms         # checks the genuine CRC, writes konami/roms/tp84_onebyte and tp84_sumkept
-konami/demo_tp84.sh onebyte ~/roms          # "ROM2 BAD" at frame 192, board resets every 372 frames
-konami/demo_tp84.sh sumkept ~/roms          # hidden checks: logs konami/out/tp84_sumkept_{genuine,edited}.log
-python3 konami/gif_pair.py konami/out/tp84_sumkept_genuine.log konami/out/tp84_sumkept_genuine/tp84 "genuine f{f}" \
-    konami/out/tp84_sumkept_edited.log konami/out/tp84_sumkept_edited/tp84 "KNNAMI 1985 f{f}" pair.gif 990-1012
-```
-
-Each run goes through `scripts/mame.sh` with one folder on the ROM path: your own folder for the genuine side,
-`konami/roms/tp84_VARIANT` alone (a copy of your `tp84.zip` with the chip changed) for the edit; the log starts with
-the copyright bytes the checks read, as loaded. Each run takes a few seconds with `-nothrottle`. `konami/demo_tp84.lua` holds the inputs, the poke and the
-breakpoints on each check; the logs list every change of `$57C8`, which input byte was read, the message commands and
-each check's run and fail. The GIF tool needs Pillow (`pip install pillow`).
-
 ## Caveats
 
 - MAME 0.285, emulation only, not real hardware.
@@ -190,9 +201,6 @@ each check's run and fail. The GIF tool needs Pillow (`pip install pillow`).
 - The fifth copy of the copyright check (`$B555`) was not reached; `tp84a` and `tp84b` were compared statically and
   not run.
 - The comparison with the original Time Pilot is from TCRF's Time Pilot page, not from running that game.
-- TCRF's Time Pilot (Arcade) page was consulted earlier, before TCRF's policy on automated
-  access was known. TCRF does not allow automated or AI access.
-  TCRF was not checked for Time Pilot '84, so "not found in the sources checked" for the accusation rests on other sources only.
 - I also looked at two other Konami 6809 games, Hyper Sports and Road Fighter. Hyper Sports has no copy check, only
   the already known initials egg. Road Fighter has a coin counter and key checks in battery-backed RAM, but they only
   act if an input line that is low on every board in MAME is wired high; on a normal board they never run.

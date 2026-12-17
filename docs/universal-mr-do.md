@@ -44,7 +44,7 @@ Measured in MAME by forcing every read of `0x9803` to `0xFF` (open bus) or `0x00
 `0xFF` and `0x00` gave the same result. Play and scoring are not affected: with the force switched on only after the
 start, the first game is identical to a normal one.
 
-<img src="img/mrdo-nochip-pair.gif" width="600" alt="Mr. Do! with the chip on the left and without it on the right: the coin screen is drawn over the uncleared playfield on the right">
+<img src="img/mrdo-nochip-pair.gif" width="720" alt="Mr. Do! with the chip on the left and without it on the right: the coin screen is drawn over the uncleared playfield on the right">
 
 *Left: `mrdo` with the chip as MAME supplies it. Right: reads of the chip forced to `0xFF`. Around the coin: the
 "PRESS / 1 PLAYER BUTTON ONLY" page is drawn over a playfield that was never cleared.*
@@ -80,7 +80,9 @@ Interpretation: Universal protected the game twice over. The chip stops a board 
 and the sums make patching the code that asks the chip change the game quietly (credits, scene counters) rather than
 fail visibly.
 
-## Mr. Du!: a real bootleg trips check B
+## The bootlegs
+
+### Mr. Du!: a real bootleg trips check B
 
 `mrdu` was built on the Taito-licensed code (`mrdot`), not on Universal's. In the Taito code check B sums to `0x40`
 against a constant of `0x6C`, so it would always fail, and the branch after it is `00 00` (two NOPs): the check runs
@@ -98,30 +100,13 @@ its random number (`0x50C9`, state at `0xE07B`) and spawns a diamond 1 time in 5
 setting). Picking it up starts the SPECIAL cut-scene ("CONGRATULATIONS / YOU WIN SPECIAL / ONE MORE GAME"), and check B
 runs as the credit is given.
 
-**The run.** The demonstration (the GIF above) is at what I call rung B: the random roll set, everything else natural.
-
-- Rung A, nothing written at all, was tried for about 155 emulated hours on 20 seeds: about 1,870 natural rolls and 3
-  natural diamonds, none usable, because each came from an apple that had just crushed or caught the player, and the
-  game removes the diamond then.
-- Rung B, seed 64: at frame 6895 an apple broke naturally with the player alive and normal; the script wrote only the
-  random state (`0xE07B`: `0x3D21` to `0x0ED4`, whose next step is a winning roll). The game spawned the diamond where
-  the apple broke, the scripted player walked into it at frame 6939, and check B ran at frame 7491.
-- The same seed and the same single write on genuine `mrdo` give a frame-identical game.
-
-| Credits (`0xE006`) at frame | 7490 | 7491 | 7492 |
-|---|---|---|---|
-| `mrdo` (genuine) | 00 | 01 | 01 |
-| `mrdu` (bootleg) | 00 | **41** | 41 |
-
-The 41 credits are real: in a longer run they were spent game by game (41, 40, 39, ...).
-
 Interpretation: Mr. Du!'s maker knew the self-test's ROM sum (they kept it passing) but put back a branch whose sum
 does not match in the Taito code. Whether the branch was copied from a Universal build by mistake or put back on
 purpose, as a free-credit "feature", cannot be told from the bytes.
 
-## The other bootlegs
+### The other bootlegs
 
-The same rung B test, seed 64:
+The same rung B test as under [In MAME](#in-mame), seed 64:
 
 | Set | Built on | Check B | Credits at the diamond | Chip reads | Needs the chip? |
 |---|---|---|---|---|---|
@@ -140,6 +125,26 @@ The same rung B test, seed 64:
   `mrdofix` did not. Only the test-mode ROM test reads them.
 
 Nothing else was found: no read-back of the copyright or logo, no check on high-score initials, no other sums.
+
+## In MAME
+
+**The run.** The demonstration (the GIF under [In short](#in-short)) is at what I call rung B: the random roll set,
+everything else natural.
+
+- Rung A, nothing written at all, was tried for about 155 emulated hours on 20 seeds: about 1,870 natural rolls and 3
+  natural diamonds, none usable, because each came from an apple that had just crushed or caught the player, and the
+  game removes the diamond then.
+- Rung B, seed 64: at frame 6895 an apple broke naturally with the player alive and normal; the script wrote only the
+  random state (`0xE07B`: `0x3D21` to `0x0ED4`, whose next step is a winning roll). The game spawned the diamond where
+  the apple broke, the scripted player walked into it at frame 6939, and check B ran at frame 7491.
+- The same seed and the same single write on genuine `mrdo` give a frame-identical game.
+
+| Credits (`0xE006`) at frame | 7490 | 7491 | 7492 |
+|---|---|---|---|
+| `mrdo` (genuine) | 00 | 01 | 01 |
+| `mrdu` (bootleg) | 00 | **41** | 41 |
+
+The 41 credits are real: in a longer run they were spent game by game (41, 40, 39, ...).
 
 ## Rerun
 

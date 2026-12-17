@@ -3,7 +3,7 @@
 [Back to the README](../README.md)
 
 MAME sets `dphl`, `smshilo` and the bootleg `krampcb5`. Intel 8080 at 2 MHz.
-Addresses are 8080 programme addresses in these sets. MAME 0.285, ROMs from 0.277 sets.
+Addresses are 8080 program addresses in these sets. MAME 0.285, ROMs from 0.277 sets.
 The 1980 identification in the heading and the court's autumn 1981 date for encoding
 the notice describe different dates.
 
@@ -51,7 +51,33 @@ Independent playback reproduced the still byte for byte.*
 3. Press **Draw**. As soon as the replacement starts, press and hold **Stand and Cancel together**. Have both down before the game finishes scoring the hand.
 4. Keep both held to read the legend beneath the cards. Release either to let scoring continue. If the opportunity passes, play another qualifying hand.
 
-**Read in code.** The choice of card is specific to this deal. The recurring condition is the final hand rank and the two switches held at the scoring check. There is no sequence counter or minimum hold timer in that check. In attract mode the programme does not execute it. Waiting for the Hi-Lo offer is too late.
+**Read in code.** The choice of card is specific to this deal. The recurring condition is the final hand rank and the two switches held at the scoring check. There is no sequence counter or minimum hold timer in that check. In attract mode the program does not execute it. Waiting for the Hi-Lo offer is too late.
+
+## Code trace
+
+**Read in code.** Addresses below are 8080 program addresses. The verified SMS set loads U12 at $0000 and U18 at $1000. The same score check and message records are present at the same addresses in the two other replayed sets. All three share the upper ROM with CRC32 06cf6789.
+
+| Address | What the program does |
+|---|---|
+| $0295 to $02a7 | Reads the panel at $bd, inverts the active-low bits and masks against enabled buttons at $7d. Draw dispatches to $0408. An enabled Stand dispatches directly to $041f. |
+| $0408 to $041f | The Draw path updates the card selection and calls $1326. The hand evaluator stores the rank at $d032 at $143d. Both paths converge at $041f. |
+| $0423 to $042e | Reads the low four bits of $d032. Zero takes the losing path. Rank one has its own pair rules. Ranks two and above jump to $0450. |
+| $0450 to $045d | Reads raw $bd, masks with $81, loads $1fad into HL and conditionally calls $0018 when the result is zero. Both active-low switches must be down. The zero result after printing takes the loop back to $0450. Releasing either switch allows the game to continue. |
+| $0018, $1456, $16e8, $150d | The record reader takes the starting screen position and length, then sends successive glyphs to the video writer. The writer waits on $de, writes the position to $dd and the glyph to $dc. |
+
+**Read in code and ran in MAME.** The visible POINTS and BET captions anchor the character encoding. Their records at $1fd5 and $1fdd use individual tile numbers. For example, the T at the end of BET is the same tile as the T in POINTS. O uses the zero glyph. The message record at $1fad specifies screen position $c5 and 22 glyphs beginning at $1faf. Aligning the glyphs with the independent screen capture gives the transcription above. The only literal pointer to the start of this record in the 8 KiB smshilo program occurs in the instruction at $0454. The adjacent reference at $12ad points one byte earlier and participates in arithmetic.
+
+## Machines and provenance
+
+**Ran in MAME.** The local full title inventory lists the 116 machine descriptions matching Joker Poker, including the spelling without a space, with individual ROM audits against the merged 0.277 folder. The closely related dphl and krampcb5 also pass individual audits. The latter loads from krampcb2.zip. MAME lists a second SMS set, smshiloa, whose required ROMs were not found in the two local ROM folders. The separately catalogued 1985 smsjoker passes audit and uses an Intel 8088 with a Z80 sound CPU. The Southern Systems set ssjkrpkr has a graphics ROM marked as needing a redump.
+
+**Read in code.** The three replayed machines use the 2 MHz Intel 8080 and the dphl input layout. IN0 at $bc maps bits 0 through 7 to Deal, Bet / Collect, Coin 1, Coin 2, IN0-5, Hi, Lo and Payout. IN1 at $bd maps those bits to Stand, Draw, Hold 1 through Hold 5 and Cancel. Both ports are active low. DSW1 is read at $7c. The field names and masks were cross-checked against the running 0.285 machines. [MAME driver source](https://github.com/mamedev/mame/blob/master/src/mame/misc/norautp.cpp).
+
+**Read in code.** Searching the accessible main CPU ROMs for this driver found the encoded Kramer surname and company text in dphl, smshilo, krampcb5, dphljp, bjpoker, pkii_dm and pma. A shared record supports investigating a set but cannot establish its cabinet identity. The full machine XML yielded no machine entitled Joker Poker 54.
+
+## The bootlegs
+
+**Interpretation.** The bootleg comparison establishes the same trigger in krampcb5. A link between that set and the historical Joker Poker 54 was not found in the sources checked. The court describes Lynch Enterprises branding in attract mode and LE on the card backs. The Compendium's title alone cannot identify this ROM. The trigger on a positively identified Joker Poker 54 remains unverified.
 
 ## In MAME
 
@@ -64,30 +90,6 @@ Independent playback reproduced the still byte for byte.*
 | Draw Poker HI-LO, bootleg set 2 | `proof/krampcb5.inp` | `proof/krampcb5/record-0000.png` | `proof/krampcb5/playback-0000.png` |
 
 **Ran in MAME.** Counting callbacks from one, [kramer_legend.lua](../kramer/kramer_legend.lua) holds Coin 1 on frames 30 to 34, Deal on 45 to 55, Hold 3 on 260 to 270, Draw on 300 to 309, and Stand plus Cancel on 312 to 580, inclusive. The demo playback mode only takes a snapshot. On two further fresh runs of smshilo, omitting either switch preserved the winning hand and suppressed the legend. `proof/negative-Stand-0000.png` and `proof/negative-Cancel-0000.png`.
-
-## Code trace
-
-**Read in code.** Addresses below are 8080 programme addresses. The verified SMS set loads U12 at $0000 and U18 at $1000. The same score check and message records are present at the same addresses in the two other replayed sets. All three share the upper ROM with CRC32 06cf6789.
-
-| Address | What the programme does |
-|---|---|
-| $0295 to $02a7 | Reads the panel at $bd, inverts the active-low bits and masks against enabled buttons at $7d. Draw dispatches to $0408. An enabled Stand dispatches directly to $041f. |
-| $0408 to $041f | The Draw path updates the card selection and calls $1326. The hand evaluator stores the rank at $d032 at $143d. Both paths converge at $041f. |
-| $0423 to $042e | Reads the low four bits of $d032. Zero takes the losing path. Rank one has its own pair rules. Ranks two and above jump to $0450. |
-| $0450 to $045d | Reads raw $bd, masks with $81, loads $1fad into HL and conditionally calls $0018 when the result is zero. Both active-low switches must be down. The zero result after printing takes the loop back to $0450. Releasing either switch allows the game to continue. |
-| $0018, $1456, $16e8, $150d | The record reader takes the starting screen position and length, then sends successive glyphs to the video writer. The writer waits on $de, writes the position to $dd and the glyph to $dc. |
-
-**Read in code and ran in MAME.** The visible POINTS and BET captions anchor the character encoding. Their records at $1fd5 and $1fdd use individual tile numbers. For example, the T at the end of BET is the same tile as the T in POINTS. O uses the zero glyph. The message record at $1fad specifies screen position $c5 and 22 glyphs beginning at $1faf. Aligning the glyphs with the independent screen capture gives the transcription above. The only literal pointer to the start of this record in the 8 KiB smshilo programme occurs in the instruction at $0454. The adjacent reference at $12ad points one byte earlier and participates in arithmetic.
-
-## Machines and provenance
-
-**Ran in MAME.** The local full title inventory lists the 116 machine descriptions matching Joker Poker, including the spelling without a space, with individual ROM audits against the merged 0.277 folder. The closely related dphl and krampcb5 also pass individual audits. The latter loads from krampcb2.zip. MAME lists a second SMS set, smshiloa, whose required ROMs were not found in the two local ROM folders. The separately catalogued 1985 smsjoker passes audit and uses an Intel 8088 with a Z80 sound CPU. The Southern Systems set ssjkrpkr has a graphics ROM marked as needing a redump.
-
-**Read in code.** The three replayed machines use the 2 MHz Intel 8080 and the dphl input layout. IN0 at $bc maps bits 0 through 7 to Deal, Bet / Collect, Coin 1, Coin 2, IN0-5, Hi, Lo and Payout. IN1 at $bd maps those bits to Stand, Draw, Hold 1 through Hold 5 and Cancel. Both ports are active low. DSW1 is read at $7c. The field names and masks were cross-checked against the running 0.285 machines. [MAME driver source](https://github.com/mamedev/mame/blob/master/src/mame/misc/norautp.cpp).
-
-**Read in code.** Searching the accessible main CPU ROMs for this driver found the encoded Kramer surname and company text in dphl, smshilo, krampcb5, dphljp, bjpoker, pkii_dm and pma. A shared record supports investigating a set but cannot establish its cabinet identity. The full machine XML yielded no machine entitled Joker Poker 54.
-
-**Interpretation.** The bootleg comparison establishes the same trigger in krampcb5. A link between that set and the historical Joker Poker 54 was not found in the sources checked. The court describes Lynch Enterprises branding in attract mode and LE on the card backs. The Compendium's title alone cannot identify this ROM. The trigger on a positively identified Joker Poker 54 remains unverified.
 
 ## Rerun
 
@@ -113,16 +115,6 @@ The original local recordings were `proof/dphl.inp`, `proof/smshilo.inp` and
 `proof/krampcb5.inp`, with frame-545 PNGs under `proof/SET/`. They are retained
 privately. The repository demo rebuilds the genuine `dphl` evidence.
 
-## Caveats
-
-MAME 0.285, emulation is not hardware. All game state natural, nothing poked.
-The paired demo changes one input on the left, blocking Cancel, and uses the same
-recording otherwise. It reaches the ordinary Hi-Lo offer after release.
-The historical Joker Poker 54 has not been positively identified with `krampcb5`.
-The second SMS set `smshiloa` could not be run with the available ROMs.
-The 0.285 driver is linked for reproducibility. The prior-art search of driver comments
-used upstream master because the tagged source could not be retrieved.
-
 ## Prior art and sources checked
 
 Published, and not claimed here, are the notice, its author and the court evidence.
@@ -141,3 +133,13 @@ Published, and not claimed here, are the notice, its author and the court eviden
 | KLOV / Museum of the Game | The catalogue identifies the Kramer and Drew Industries machines. A forum discussion links the Kramer game while explaining ordinary Hi-Lo play. [Kramer entry](https://www.arcade-museum.com/Videogame/hi-lo-double-up-joker-poker), [Joker Poker 54 entry](https://www.arcade-museum.com/Videogame/joker-poker-54), [forum discussion](https://forums.arcade-museum.com/threads/someone-explain-this-card-game-to-me-please.533232/) |
 | Other arcade forums | The MAACA thread requests a Kramer operating or service manual. A MAMEWorld post lists the Kramer alternate set among artwork projects. [MAACA thread](https://www.maaca.org/viewtopic.php?t=25574), [MAMEWorld post](https://www.mameworld.info/ubbthreads/showflat.php?Number=400452) |
 | AtariAge | A matching post was not found in the publicly indexed results. The forum's own search results could not be retrieved. [AtariAge forums](https://forums.atariage.com/) |
+
+## Caveats
+
+- MAME 0.285, emulation is not hardware. All game state natural, nothing poked.
+- The paired demo changes one input on the left, blocking Cancel, and uses the same
+  recording otherwise. It reaches the ordinary Hi-Lo offer after release.
+- The historical Joker Poker 54 has not been positively identified with `krampcb5`.
+- The second SMS set `smshiloa` could not be run with the available ROMs.
+- The 0.285 driver is linked for reproducibility. The prior-art search of driver comments
+  used upstream master because the tagged source could not be retrieved.

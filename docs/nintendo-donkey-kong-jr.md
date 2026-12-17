@@ -57,13 +57,18 @@ address (2 bytes), tile codes `C0` to `D5`, and `3F` to end. The glyphs are tile
 - Donkey Kong's check is also `#2441` called from `#0D62`, with `LD HL,#3F0C`, A = `#5E`, B = 6, and `INC IY` on
   failure.
 
-Confirmed in MAME (the edited zip alone on the rompath, the loaded bytes logged): `#37FC` C6 to C7 and `#3801` CB to CC
-(inside the range) left `#6300` empty; `#37F6` and `#3802` (outside) and the genuine set built it normally. With
-scripted play for 300 s on three seeds, the edited board's Jr. never rose above the top of a jump from the ground,
-while every genuine run held a vine, and no run froze.
-
 Interpretation: the check is a deliberate trap modelled on Donkey Kong's: the same addresses, the same style of
 breaking a table, and an effect that makes the game unwinnable rather than visibly broken.
+
+## The E kit's own copy of the check is broken
+
+`dkongjre` calls the check too, but its version is Donkey Kong's constants pointed at Donkey Kong Jr.'s tiles: it sums
+six tiles (`#37FA`, `C4`-`C9`) with Donkey Kong's constant `#5E`, which gives `05` on the genuine E kit, so the check
+always fails. Its only failure action is `INC IY`, and the table builder always writes through IX at `#6300`, so nothing
+happens: in MAME the E kit builds the same vine table as the US set and Jr. holds vines.
+
+Interpretation: a leftover copy of Donkey Kong's routine, re-pointed without the constant being updated, in a version
+where the IY table no longer exists.
 
 ## The bootlegs
 
@@ -91,21 +96,18 @@ Interpretation: the bootleggers may have avoided the checked bytes on purpose. E
 ROM, or zeroing one address, was simply the easiest way to remove the line, and needs no knowledge of the program. The
 evidence can't tell these apart.
 
-<img src="img/dkjr-vine-pair.gif" width="600" alt="Donkey Kong Jr., genuine on the left holding a vine, one checked tile changed on the right falling back after the same random inputs">
+## In MAME
+
+Confirmed in MAME (the edited zip alone on the rompath, the loaded bytes logged): `#37FC` C6 to C7 and `#3801` CB to CC
+(inside the range) left `#6300` empty; `#37F6` and `#3802` (outside) and the genuine set built it normally. With
+scripted play for 300 s on three seeds, the edited board's Jr. never rose above the top of a jump from the ground,
+while every genuine run held a vine, and no run froze.
+
+<img src="img/dkjr-vine-pair.gif" width="720" alt="Donkey Kong Jr., genuine on the left holding a vine, one checked tile changed on the right falling back after the same random inputs">
 
 *The first demonstration: genuine `dkongjr` against one checked tile changed, the same fixed-seed random inputs.
 Genuine: Jr. jumps and hangs on the vine from frame 1153. Edited: Jr. falls back and walks on; the snapjaws, which also
 use the vine table, stay on the platforms.*
-
-## The E kit's own copy of the check is broken
-
-`dkongjre` calls the check too, but its version is Donkey Kong's constants pointed at Donkey Kong Jr.'s tiles: it sums
-six tiles (`#37FA`, `C4`-`C9`) with Donkey Kong's constant `#5E`, which gives `05` on the genuine E kit, so the check
-always fails. Its only failure action is `INC IY`, and the table builder always writes through IX at `#6300`, so nothing
-happens: in MAME the E kit builds the same vine table as the US set and Jr. holds vines.
-
-Interpretation: a leftover copy of Donkey Kong's routine, re-pointed without the constant being updated, in a version
-where the IY table no longer exists.
 
 ## Rerun
 

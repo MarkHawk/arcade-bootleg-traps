@@ -1,8 +1,17 @@
-# Lunar Lander (Atari, 1979) – fuel/credit path notes
+# Lunar Lander (Atari, 1979) – a control: notes on the fuel and credit paths, and no hidden credit
 
 [Back to the README](../README.md)
 
-Program ROM image: 0x6000–0x7FFF (f1, de1, c1, b1). RESET/IRQ $7B84, NMI $7AA8 (rev 2).
+Program ROM image: 0x6000–0x7FFF (f1, de1, c1, b1). One 6502. RESET/IRQ $7B84, NMI $7AA8 (rev 2). Addresses are
+rev 2's unless rev 1 (`llander1`) is named.
+
+## In short
+
+Lunar Lander was checked first, as a control: an unrelated 1979 Atari game on a 6502, and it is clean. In it, fuel is the credit: coins
+buy fuel. Only two routines write the fuel count, one adding and one subtracting, and the only callers of the add are
+the coins, the free-play DIP switch and a 50-unit top-up inside the in-play state that is not tied to any input.
+So there is no hidden credit path. One input, `$2402`, is never read by the game code, and rev 1 has a coding slip in its Select
+Game routine. The one anti-tamper check found makes the NMI spin until the watchdog resets the board.
 
 ## Inputs actually read by game code
 | Address | Meaning (from code use) | Where read |
@@ -49,3 +58,8 @@ Program ROM image: 0x6000–0x7FFF (f1, de1, c1, b1). RESET/IRQ $7B84, NMI $7AA8
 This list was written after the fact, from the sources the README names (its Prior art and Caveats) and the ones this doc already cites. It is not a log of searches made at the time.
 
 Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. No other source is cited in this doc. TCRF: TCRF does not allow automated or AI access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
+
+## Caveats
+
+- Notes from reading the program ROMs of rev 2 and rev 1; this page records no emulator or MAME run, and nothing was
+  tested on real hardware.

@@ -45,25 +45,6 @@ with `taito/demo_sdungeon.sh`.*
 - The delayed check's counter is the low byte of a pointer (`$87D0`), set to `$C0` at the start of each game; when it
   wraps from `$FF` to `$00` the sum is compared and reset.
 
-## Tests in MAME
-
-Each test used an edited copy of the zip, alone on the rompath, with the loaded byte logged; 40,000 frames of
-scripted play from one coin.
-
-| Edit | Result |
-|---|---|
-| copyright text, `$C460` "P" to "Q" | the even-byte sum becomes `$1E`, and is ignored: nothing happens |
-| copyright-printing code, `$BDDA` `$40` to `$41` | the same: the delayed check was not reached in play (the scripted player never left the first level), so nothing happens; with the counter poked to 63 in the attract demo, the penalty runs (the GIF above) |
-| genuine, loaded the same way | every sum as wanted |
-| `$BD75`, an unexecuted byte inside an every-frame range | the penalty runs on every frame from frame 1670: enemies are not drawn, while play and the score go on |
-
-<img src="img/sdungeon-unexecuted-byte.gif" width="600" alt="Space Dungeon, genuine on the left and with one unexecuted code byte changed on the right: the same rooms and score, but no enemies on the right">
-
-*Genuine against `$BD75` changed (`FE` to `FF`), the same scripted play from the coin, 30 s of emulated time: on the
-right the enemies are not drawn.*
-
-No run printed the STOLEN text.
-
 ## Why the message is unused
 
 - A decode of every byte offset of the data CPU's ROM, in every addressing mode, finds one instruction naming the text:
@@ -83,6 +64,25 @@ the bytes that follow, could suggest a display that was planned and never wired 
 The protection that is wired in punishes quietly, and the one check that would catch an edited copyright text is
 switched off with `BRN`. Interpretation: whether that was done deliberately or by accident can't be told from the code.
 
+## In MAME
+
+Each test used an edited copy of the zip, alone on the rompath, with the loaded byte logged; 40,000 frames of
+scripted play from one coin.
+
+| Edit | Result |
+|---|---|
+| copyright text, `$C460` "P" to "Q" | the even-byte sum becomes `$1E`, and is ignored: nothing happens |
+| copyright-printing code, `$BDDA` `$40` to `$41` | the same: the delayed check was not reached in play (the scripted player never left the first level), so nothing happens; with the counter poked to 63 in the attract demo, the penalty runs (the GIF above) |
+| genuine, loaded the same way | every sum as wanted |
+| `$BD75`, an unexecuted byte inside an every-frame range | the penalty runs on every frame from frame 1670: enemies are not drawn, while play and the score go on |
+
+<img src="img/sdungeon-unexecuted-byte.gif" width="720" alt="Space Dungeon, genuine on the left and with one unexecuted code byte changed on the right: the same rooms and score, but no enemies on the right">
+
+*Genuine against `$BD75` changed (`FE` to `FF`), the same scripted play from the coin, 30 s of emulated time: on the
+right the enemies are not drawn.*
+
+No run printed the STOLEN text.
+
 ## Rerun
 
 From the repo root, with your MAME ROM folder (`sdungeon.zip` and the 68705 device ROM `m68705p3.zip`):
@@ -97,7 +97,7 @@ Both sides are built by `scripts/patchzip.py` (an unchanged copy for genuine, so
 
 ## Prior art and sources checked
 
-The message is quoted in [Arcade Database](https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=sdungeon&lang=en)
+Published, and not claimed here: the message is quoted in [Arcade Database](https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=sdungeon&lang=en)
 and [Arcade History](https://www.arcade-history.com/?id=2526&n=space-dungeon&page=detail) ("Developer messages are
 hidden in the ROM chip sd19"), and [pronama.jp](https://pronama.jp/2024/05/31/space-dungeon/) (2024) says no command
 displays it and reads it as possibly aimed at unauthorised copies (pronama.jp's interpretation; the alternative, a leftover developer note, can't be excluded). The finding here agrees only that it is unused.
