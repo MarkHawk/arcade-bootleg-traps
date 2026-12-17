@@ -12,3 +12,14 @@ Don't link to or fetch robotron-2084.co.uk (the owner's request, to save bandwid
 scripts/linkcheck.py fails on any link or URL to it.
 
 Before adding or changing a game section, read docs/STYLE.md and follow it, including the checklist.
+
+## Documentation changes
+
+Any change to README.md or a page in docs/ must follow docs/STYLE.md (section order, names, images, captions, the
+page types and the legitimate exceptions), and must pass both checks before it is committed:
+
+    python3 scripts/docstyle.py
+    python3 scripts/linkcheck.py
+
+A new page gets a row under "Page types" in docs/STYLE.md; a game page starts from docs/TEMPLATE-game.md. A section
+left out goes under "Legitimate exceptions" with its reason.
