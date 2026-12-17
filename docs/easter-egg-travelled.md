@@ -13,7 +13,7 @@ message changed to **"HOEI COP"**. It still works: hold P2 Start + Fire + Left d
 |---|---|
 | <img src="img/invaders-taito-cop.gif" width="360" alt="Space Invaders: the TAITO COP combination, then the message"> | <img src="img/sstrangr-hoei-cop.gif" width="360" alt="Space Stranger: the same combination, then HOEI COP"> |
 
-*The two button combinations as the emulator runs them. Made with `scripts/eggdemo.py --gif`.*
+*The two button combinations as this repo's emulator runs them, not MAME. Made with `scripts/eggdemo.py --gif`.*
 
 ## The egg and where it went
 
@@ -34,12 +34,12 @@ Taito's program and kept the egg routine, and each did something different with 
 About 70% of the first 8 KB of both Space Stranger and Rolling Crash is byte-for-byte identical to Space
 Invaders.
 
-![Space Invaders: TAITO COP](img/invaders-taito-cop.png) ![Space Stranger: HOEI COP](img/sstrangr-hoei-cop.png)
+| Space Invaders | Space Stranger |
+|---|---|
+| <img src="img/invaders-taito-cop.png" width="360" alt="Space Invaders: TAITO COP"> | <img src="img/sstrangr-hoei-cop.png" width="360" alt="Space Stranger: HOEI COP"> |
 
-![Space Invaders: the combinations held, then TAITO COP](img/invaders-taito-cop.gif) ![Space Stranger: the combinations held, then HOEI COP](img/sstrangr-hoei-cop.gif)
-
-*Left: Space Invaders. Right: Space Stranger. The screenshots and the GIFs underneath (the held buttons are
-named in the caption strip) are from this repo's emulator (`scripts/eggdemo.py`).*
+*Left: Space Invaders. Right: Space Stranger. The screenshots, like the GIFs under [In short](#in-short) (the held
+buttons are named in their caption strip), are from this repo's emulator (`scripts/eggdemo.py`).*
 
 ## Space Stranger: rebranded, and still working
 
@@ -74,7 +74,7 @@ MAME's Space Battle set (`sbhoei`) also matched the search, but only because it 
 that is byte-for-byte Space Stranger 2's program ROM (`4764.4k` = `sstrangr2/4764.09`). Space Battle's own
 program runs on a different processor and has no egg.
 
-## Try it
+## Rerun
 
 ```bash
 python3 scripts/eggdemo.py invaders.zip     # -> taito-cop.png (add --gif for taito-cop.gif)
@@ -83,6 +83,12 @@ python3 scripts/eggdemo.py sstrangr.zip     # -> hoei-cop.png (add --gif for hoe
 
 In MAME: start Space Stranger, wait for the demo game, hold P2 Start + Fire + Left until it's taken (a second
 or two), then switch to P1 Start + Fire.
+
+## Prior art and sources checked
+
+Published, and not claimed here: Space Invaders' own "TAITO COP" egg, in The Cutting Room Floor and Computer
+Archeology (cited above). TCRF's Space Invaders page was consulted earlier, before TCRF's policy on automated access
+was known, and was not rechecked; TCRF does not allow automated or AI access.
 
 Neither the HOEI COP egg nor the blanked one in Rolling Crash was found written up in the sources checked (listed
 under the main README's [Caveats](../README.md#caveats)); corrections welcome.

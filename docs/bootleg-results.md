@@ -4,22 +4,16 @@
 
 Scanned with `batch.py` (merged zips expanded; clone ROMs placed by matching the parent's code).
 
-## Summary: it worked on real bootlegs
+## In short
 
-Scanning the 149 Taito-family sets in a MAME 0.277 collection and running each Lunar Rescue copy in the emulator:
-
-| Set | Made by | Trap as shipped |
-|---|---|---|
-| **Destination Earth** (`desterth`) | bootleg | **live: the combo gives 3 credits** |
-| **Escape from Mars** (`escmars`) | bootleg | **live: the combo gives 3 credits** |
-| **Moon Lander, set 2** (`mlandera`) | Leisure Time Electronics (UK) | **live: the combo gives 3 credits** |
-| Moon Lander, set 1 (`mlander`) | Leisure Time Electronics (UK) | armed but blocked: patched so the controls read nothing while idle |
-| Rescate Lunar (`resclunar`) | Niemer S.A. (Spain) | disabled: `RZ`→`RET` at `$47E6`, plus its own ROM checksum |
-| Lunar Rescue Model Racing / Artic copies, Galaxy Rescue | various | switched off: Taito copyright left intact |
+Scanning the 149 Taito-family sets in a MAME 0.277 collection and running each Lunar Rescue copy in this repo's 8080
+emulator: three pirate copies pay out free games (Destination Earth, Escape from Mars and Moon Lander set 2; the
+README's [summary table](../README.md#it-worked-on-real-bootlegs) lists them, and the full table is
+[below](#lunar-rescue-family-trap-at-47d8-armed-unless--taito-corporation-is-intact)).
 
 <img src="img/lrescue-mlandera.gif" width="360" alt="Moon Lander set 2, buttons held then released: the credit counter goes to 3">
 
-*`mlandera` as shipped, P1 Start + Fire + Right held in the attract demo and then released: 3 credits. Made with `scripts/trapdemo.py --gif`.*
+*In this repo's 8080 emulator, not MAME. `mlandera` as shipped, P1 Start + Fire + Right held in the attract demo and then released: 3 credits. Made with `scripts/trapdemo.py --gif`.*
 
 Three pirate copies pay out free games. Two others don't: Rescate Lunar patches the trap out directly, and
 the other Moon Lander set ignores the controls while the game is idle, which blocks it. The two Moon Lander sets
@@ -76,7 +70,8 @@ credit copy, the board check, the ROM check and both traps.
 - **Elevator Action bootleg** (`elevatorb`, runs without the 68705 MCU): 64 bytes patched in 9 places – checks
   NOPped or forced, a check routine made to return 0, a computed value hard-coded ($8648 = $59), two table lookups
   redirected to the bootleg's own ROM bank. These look like the places the game relies on the chip (not confirmed
-  by emulation – there's no Z80/68705 emulator here). Protection had moved into hardware.
+  by emulation at the time of this scan – there's no Z80/68705 emulator here). Protection had moved into hardware.
+  The bootleg was later run in MAME: see [Elevator Action](taito-elevator-action.md#the-bootleg).
 
 ## Not analysable here
 
