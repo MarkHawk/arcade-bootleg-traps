@@ -1,6 +1,9 @@
 # Style guide for adding a game
 
-How to add a new game to this repo so it matches the existing sections. Every new game gets: a README section, a row in each summary table it belongs in, a doc in `docs/`, a demo script, its GIFs, and an entry in `docs/USAGE.md` and `docs/ROMLIST.md`. Check each item against this guide before committing.
+[Back to the README](../README.md)
+
+How to add a new game to this repo so it matches the existing sections, and how every page in `docs/` is laid out
+(see [Page types](#page-types)). `python3 scripts/docstyle.py` checks the layout rules below. Every new game gets: a README section, a row in each summary table it belongs in, a doc in `docs/`, a demo script, its GIFs, and an entry in `docs/USAGE.md` and `docs/ROMLIST.md`. Check each item against this guide before committing.
 
 ## Language
 
@@ -66,30 +69,98 @@ Full details: [docs/<maker>-<game>.md](docs/<maker>-<game>.md).
 
 **References**: the driver source (a link pinned to the MAME version used, for example `.../blob/mame0285/src/mame/universal/mrdo.cpp`) and every external source cited.
 
-## Doc (`docs/<maker>-<game>.md`)
+## Page types
 
-Older docs omit the maker in the file name (`centipede.md`); new ones use it. The title line has a spaced en dash and a short tagline. The link back to the README comes under the title, then a paragraph naming the MAME sets, the CPU, how addresses are written and the MAME version.
+Every Markdown page in `docs/` is one of three types, and `scripts/docstyle.py` reads this table to know which rules
+apply. Add a row for each new page. `README.md` is the hub: it is checked as a general doc.
 
-```markdown
-# Game (Maker, Year) – what the check does, in a phrase
+| Page | Type |
+|---|---|
+| `docs/lunar-rescue.md` | game |
+| `docs/space-invaders-part-ii.md` | game |
+| `docs/lunar-lander-clean.md` | game |
+| `docs/asteroids-deluxe.md` | game |
+| `docs/centipede.md` | game |
+| `docs/atari-battlezone.md` | game |
+| `docs/williams-defender.md` | game |
+| `docs/kramer-draw-poker.md` | game |
+| `docs/taito-space-dungeon.md` | game |
+| `docs/williams-stargate.md` | game |
+| `docs/universal-mr-do.md` | game |
+| `docs/nintendo-donkey-kong-jr.md` | game |
+| `docs/nintendo-popeye.md` | game |
+| `docs/konami-track-and-field.md` | game |
+| `docs/konami-gyruss.md` | game |
+| `docs/taito-elevator-action.md` | game |
+| `docs/konami-time-pilot-84.md` | game |
+| `docs/bootleg-results.md` | research |
+| `docs/easter-egg-travelled.md` | research |
+| `docs/kick-me-hunt.md` | research |
+| `docs/STYLE.md` | general |
+| `docs/TEMPLATE-game.md` | general |
+| `docs/USAGE.md` | general |
+| `docs/ROMLIST.md` | general |
+| `README.md` | general |
 
-[Back to the README](../README.md)
+## Game page (`docs/<maker>-<game>.md`)
 
-MAME sets `x`, `y`. One Z80. Addresses are CPU addresses in `x`. MAME 0.285, ROMs from 0.277 sets.
+Older pages omit the maker in the file name (`centipede.md`); new ones use it. Start from
+[TEMPLATE-game.md](TEMPLATE-game.md). Elevator Action, Gyruss and Defender are the models.
 
-## In short
-## <the topic sections: the check, the device, the sums>
-## The bootlegs
-## In MAME
-## Rerun
-## Prior art and sources checked
-## Caveats
-```
+The parts come in this order:
 
-- **In short**: what is already published first (credited, linked), then what this repo adds, then the GIF with its caption.
-- **Topic sections**: name them for what they explain ("The check", "The protection chip"). Section names vary by game, and the in-MAME section is called "In MAME", "Tests in MAME" or "Demonstration (MAME 0.285)" in different docs; use "In MAME". Tables with genuine and edited (or bootleg) side by side, frame numbers, values read from RAM.
-- **Controls**: where a published check could be reproduced, or a known edit found, say so in the text (as Donkey Kong Jr. does with Donkey Kong's check). Where there is no control, say that too (as Mr. Do! does).
-- **Prior art and sources checked**: "Published, and not claimed here:" with one bullet per source, then "Not found in the sources checked:" and every source searched, including the ones that said nothing. Say "TCRF was not checked: TCRF does not allow automated or AI access" where that applies. This is what "not found in the sources checked" rests on.
+1. **Title line:** `# Game (Maker, Year) – what the check does, in a phrase`, with a spaced en dash before the tagline.
+2. **Back link:** `[Back to the README](../README.md)`, on its own line straight under the title.
+3. **Metadata:** one paragraph naming the MAME sets, the CPU, how addresses are written, and where the results come
+   from (MAME 0.285 with ROMs from 0.277 sets, or this repo's 8080 emulator). A second short paragraph may follow for a
+   note the whole page depends on (Popeye's set names, Mr. Do!'s missing control, Time Pilot '84's lack of a bootleg).
+4. `## In short`: written for a casual reader. What is already published first (credited, linked), then what this repo
+   adds, then the main GIF or still with its caption. The page's first image goes here.
+5. **Topic sections**, named for what they explain ("The check", "The protection chip").
+6. `## The bootlegs` (`## The bootleg` where there is only one): what each bootleg did with the check.
+7. `## In MAME`: how the MAME runs were made and what they showed: tables with genuine and edited (or bootleg) side
+   by side, frame numbers, values read from RAM.
+8. `## Rerun`: the commands that reproduce the page, and what their logs print.
+9. `## Prior art and sources checked`: "Published, and not claimed here:" with one bullet per source, then "Not found
+   in the sources checked:" and every source searched, including the ones that said nothing. Say "TCRF was not
+   checked: TCRF does not allow automated or AI access" where that applies. This is what "not found in the sources
+   checked" rests on.
+10. `## Caveats`: bullets: the MAME version and "emulation only, not real hardware"; everything poked or edited;
+    anything not reached or not tested.
+
+Rules for the sections:
+
+- Use these names exactly. Not "Tests in MAME", "Demonstration (MAME 0.285)", "Demonstrations", "Try it in MAME",
+  "Try it" or "Limits".
+- Topic sections go between In short and The bootlegs. A section that builds on The bootlegs or on In MAME may follow
+  it (Defender's "Mayday (Hoei, 1980)", Track & Field's "For repairers"). Nothing comes after Rerun except Prior art
+  and Caveats.
+- Leave a section out only when it genuinely does not apply, and add the page to
+  [Legitimate exceptions](#legitimate-exceptions) with the reason. Never write a section just to fill it.
+- Results from this repo's 8080 emulator are not MAME results. Give them their own topic section ("In this repo's 8080
+  emulator"), and keep In MAME for what was run in MAME.
+- A fact lives in one place. Where another section or page needs it, link to it.
+- **Controls**: where a published check could be reproduced, or a known edit found, say so in the text (as Donkey Kong
+  Jr. does with Donkey Kong's check). Where there is no control, say that too (as Mr. Do! does).
+
+## Cross-game research article
+
+`bootleg-results.md`, `easter-egg-travelled.md` and `kick-me-hunt.md` follow a story across many games, so they do not
+use the game template. Their parts:
+
+1. **Title line:** `# Title`, optionally with a spaced en dash and a tagline.
+2. **Back link**, as on a game page.
+3. `## In short`: the finding for a casual reader, with the main image if there is one.
+4. **Topic sections**, in the order the story needs.
+5. `## Rerun`, where the article has commands of its own.
+6. `## Prior art and sources checked`, as on a game page.
+7. `## Caveats`, where the article has limits of its own, after Prior art.
+
+## General doc
+
+`README.md`, `USAGE.md`, `ROMLIST.md`, `STYLE.md` and `TEMPLATE-game.md` explain the repo rather than a finding. In
+`docs/`, each has a title line and the back link; the sections are whatever the doc needs. The README's own order is
+set out under [README section](#readme-section) and [Tables](#tables).
 
 ## Demo script
 
@@ -101,17 +172,61 @@ MAME sets `x`, `y`. One Z80. Addresses are CPU addresses in `x`. MAME 0.285, ROM
 ## GIFs and images
 
 - `docs/img/<game>-<what>-pair.gif`, lower case, hyphens, starting with the MAME set or short game name (`mrdu-special-pair.gif`, `popeye-lives-pair.gif`). Single-side GIFs and stills drop `-pair` and use `.png` for stills.
-- In the README: `<img ... width="720">` for a pair, 360 for each half of a table. The GIF is built by `scripts/gif_pair.py`.
 - Pairs: genuine on the left. Same inputs on both sides. A caption bar names each side; a footer states anything poked.
+  The GIF is built by `scripts/gif_pair.py`.
 - If the game doesn't show the value that matters (credits, lives), add it to the caption bar, read from RAM, and say so.
 - Under about 1.5 MB each (the largest here is 1.2 MB). Alt text describes the outcome, not just the scene.
+
+**Placement.** On a game page or research article the first image sits in In short: the main GIF where there is one,
+otherwise the main still.
+
+**Markup and width.** Always `<img src="..." width="..." alt="...">`, never Markdown's `![...](...)`, so that the width
+is set. Two widths only:
+
+- `width="720"` for an image on its own line: a pair, a strip of frames, several screens side by side, and a page's
+  main GIF.
+- `width="360"` for each image in a two-column table, and for a single screen on its own line that is not the main GIF.
+
+Anything else is listed under [Legitimate exceptions](#legitimate-exceptions).
+
+**Captions.** Every image, or every table of images, is followed by one blank line and then a caption: one italic
+paragraph, starting and ending with `*`. Say what is on each side ("Left: genuine `set`. Right: ..."), the inputs,
+exactly what was poked or edited and what was natural, the outcome in numbers, and "Made with `<script>`." where a
+script made it. The caption, the doc and Caveats use the same wording for anything poked.
+
+```markdown
+<img src="img/<game>-<what>-pair.gif" width="720" alt="<what the reader sees on each side, and the outcome>">
+
+*Left: genuine `set`. Right: <the other side>. <Inputs, what was poked, what was natural>. <The outcome in numbers>. Made with `<maker>/demo_<game>.sh`.*
+```
+
+## Legitimate exceptions
+
+`scripts/docstyle.py` reads this table. Each row is one page and one rule it is allowed to break:
+`no-section: <name>` for a template section left out, `width: <image file> <width>` for an image at another width.
+
+| Page | Exception | Reason |
+|---|---|---|
+| `docs/lunar-lander-clean.md` | `no-section: The bootlegs` | a control page: the clean game the method was first tried on; no bootleg was examined |
+| `docs/lunar-lander-clean.md` | `no-section: In MAME` | the page records no MAME run: its notes come from reading the program ROMs |
+| `docs/lunar-lander-clean.md` | `no-section: Rerun` | no script or command reproduces these notes |
+| `docs/asteroids-deluxe.md` | `no-section: The bootlegs` | no dumped bootleg of revision 1 or 2 with its copyright changed is known; the simulated bootleg is under In MAME |
+| `docs/taito-space-dungeon.md` | `no-section: The bootlegs` | no bootleg of Space Dungeon is known in MAME (said in the metadata) |
+| `docs/williams-stargate.md` | `no-section: The bootlegs` | there is no Stargate bootleg in MAME (said in the metadata and In short) |
+| `docs/konami-time-pilot-84.md` | `no-section: The bootlegs` | no bootleg of Time Pilot '84 is known in MAME (said under the metadata) |
+| `docs/williams-defender.md` | `width: defender-logo-tables.png 560` | a tall diagram of six tables, 690 pixels wide; 720 would enlarge it |
+| `README.md` | `width: defender-logo-tables.png 560` | the same diagram in the README |
+| `docs/kramer-draw-poker.md` | `width: dphl-kramer-legend.png 464` | one screen at its own width; 360 would shrink the small text of the notice |
+| `README.md` | `width: dphl-kramer-legend.png 464` | the same still in the README |
 
 ## Before committing
 
 - [ ] Every figure matches the doc and the run logs.
 - [ ] "Not found in the sources checked" and the source list are up to date, in the doc and in Prior art.
 - [ ] Everything poked or edited is stated in the caption, the doc and Caveats.
-- [ ] `scripts/linkcheck.py` passes; every README anchor matches a heading.
+- [ ] `python3 scripts/docstyle.py` passes (sections, images, captions, spelling, links), or every remaining
+      failure is a row under [Legitimate exceptions](#legitimate-exceptions).
+- [ ] `python3 scripts/linkcheck.py` passes; every README anchor matches a heading.
 - [ ] New external links checked once each (not tcrf.net, not robotron-2084.co.uk).
 - [ ] `docs/USAGE.md` and `docs/ROMLIST.md` list the new demo, files and sets.
 - [ ] Gitleaks and Trivy clean; no ROM data tracked.
