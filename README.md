@@ -2,7 +2,7 @@
 
 Some 1979–84 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers sixteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers seventeen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -16,6 +16,7 @@ It covers sixteen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked
 | [**Battlezone**](docs/atari-battlezone.md) | Atari | 1980 | a sum over the drawn copyright is the price of a game; altered, each Start adds 26 credits, and the second bonus tank stops the game (checks published by McFadden) | Desert Wars kept the copyright: unaffected | [GIF](#battlezone-atari-1980) |
 | [**Defender**](docs/williams-defender.md), with Hoei's Mayday | Williams | 1980 | if the WILLIAMS logo ends somewhere else or loses its red, random bytes of the game's variables get overwritten in play (published); Mayday (Hoei): a read-back the board must answer | five bootlegs kept the logo's last 10 bytes and pass in MAME; the eight built on the White label never had the trap; without the answer, Mayday freezes in MAME | [still](#defender-williams-1980) |
 | [**Draw Poker HI-LO / HI-LO Double Up Joker Poker**](docs/kramer-draw-poker.md) | M. Kramer | 1980 | hidden notice appears when Stand + Cancel are held as two pair or better is scored | `krampcb5` retains the notice and trigger in MAME. Joker Poker 54 identity unestablished | [GIF](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980) |
+| [**Red Baron**](docs/atari-red-baron.md) | Atari | 1980 | two silent checks that arm only once the high-score table fills: a RANDOM that doesn't behave like a genuine POKEY's stalls the game until the watchdog reboots it; an altered copyright line breaks frames in play | no bootleg known in MAME (forced in MAME here) | [GIF](#red-baron-atari-1980) |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) |
@@ -33,6 +34,8 @@ Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua script
 and every run logs the bytes MAME actually loaded.
 
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
+Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
+memory, not in a file.
 
 Which of these were published before, and which weren't found in the sources checked: see [Prior art](#prior-art). Limits: see [Caveats](#caveats).
 
@@ -52,7 +55,8 @@ to look for, fits too.
 its copyright line has been changed, and **Centipede** adds credits at every game start on a board without a genuine
 [POKEY](#terms-used) sound chip. In **Battlezone**, whose checks Andy McFadden had already published, a changed copyright
 makes every Start *add* 26 credits. Mostly, instead of locking up a copied board, these games make it lose money for
-whoever is operating it.
+whoever is operating it. **Red Baron** is the exception: its POKEY check reboots the board, and its copyright sum
+breaks the picture, both only once the high-score table has filled since power-on.
 
 **Williams (1980–81).** **Defender**'s published logo trap writes random bytes into the game's variables if the
 WILLIAMS logo is changed. None of its bootlegs in MAME trips it: the five that carry it kept the last 10 bytes of the
@@ -274,6 +278,28 @@ nothing poked. Made with `kramer/demo_kramer.sh`. Independent input playback giv
 same image.*
 
 Full details, code trace and evidence: [docs/kramer-draw-poker.md](docs/kramer-draw-poker.md).
+
+## Red Baron (Atari, 1980)
+
+Red Baron has two silent checks, neither found in the sources checked, and both disarmed at every power-up because
+the game's EAROM keeps only the top three of its seven high-score entries. The first tests the [POKEY](#terms-used):
+its random-number register must be frozen while the chip is held in reset (attract) and changing in play. It arms once
+the 7th entry holds 1,000 points or more, four more such scores after power-on. A failure stalls the main loop, and
+the [watchdog](#terms-used) reboots the board, about 3.3 s later in MAME. The second sums the 54 bytes of the "(c)
+ATARI INC MCMLXXX" line every pass and XORs the result into the vector generator's first instruction, the display
+buffer swap. It arms once the 5th entry holds 1,000+.
+
+No Red Baron bootleg is known in MAME. With RANDOM held constant in play, as on a board without a real POKEY, the check
+fails on its own at every game end (3 of 3). With one letter of the copyright changed to ALARI, play shows broken
+frames: 15 of 615 in 10 s, against 0 in the control.
+
+<img src="docs/img/redbaron-forced-check-reset.gif" width="720" alt="Red Baron after a game, RANDOM forced constant in play: the check fails at 63.93 s, the picture freezes, and the board reboots to the attract screen at 67.19 s">
+
+*FORCED IN MAME: stock `redbaron`, RANDOM read as `$18` while a game is running; arming byte `$0174` poked to 01. The
+check's failing result is the game's own. The check fails at 63.93 s, the picture stops, and the watchdog resets the
+board at 67.19 s.*
+
+Full details, including the ALARI side by side: [docs/atari-red-baron.md](docs/atari-red-baron.md).
 
 ## Space Dungeon (Taito America, 1981)
 
@@ -582,7 +608,9 @@ free play, on an edited copy (see Konami below).
   Centipede's hidden Morse-code signature, used in court, and checksum failures that wreck the game: Tempest's
   cripple later rounds and Millipede's run arbitrary code until it is unplayable (see [Prior art](#prior-art)).
   Battlezone (1980) does both: its copyright sum is the price of a game, so a changed copyright gives credits away, and
-  a second check stops the game for good at the second bonus tank (both published by McFadden).
+  a second check stops the game for good at the second bonus tank (both published by McFadden). Red Baron (1980)
+  reboots a board whose RANDOM doesn't behave like a genuine POKEY's, and breaks the picture if its copyright line
+  is altered, both only once the high-score table has filled since power-on.
   Gravitar and Black Widow (1982) were checked against Atari's original source code, matched to the MAME sets
   (`gravitar`, `gravitar2`, `lunarbat`, `bwidow`) by the per-chip checksums on Atari's project sheets: neither has a
   copy check, only the self-test's ROM, RAM and POKEY tests, and MAME has no bootleg of either. A pattern, not proof: among Atari's
@@ -774,6 +802,11 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Battlezone: the board with "ATARO" is a simulation (no bootleg in MAME changed the copyright). The credit count is
   read from RAM, because the game doesn't show it; the 100,000-point run poked the score to 99,000, and the kill after
   it was the game's own.
+- Red Baron: no bootleg in MAME; both checks forced in MAME on the genuine set. The POKEY runs poked the arming byte
+  `$0174` to 01 and forced either the check's result or RANDOM (`$18` in play; that run's fail was the game's own).
+  The copyright run changed ROM byte `$32CA` (`$6E` to `$44`) in MAME's memory and poked the score to 5,000 in each
+  game; the 5th entry filled naturally. The watchdog timing is MAME's. Its sources checked were history.dat and MAME's
+  driver comments; no web sources were searched and TCRF was not checked.
 - Space Dungeon: one scripted-play seed; the delayed check was shown with its counter poked to 63, the 64th event
   natural (in the attract demo).
 - Mr. Do!: no known software check to test the method against. Mr. Du!'s 41 credits were shown with one RAM write,
@@ -947,7 +980,8 @@ For Atari's Gravitar and Black Widow: that neither has a copy check, and Black W
 For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire,
 the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
-better is scored.
+better is scored. For Red Baron: its POKEY check and reboot, and its copyright sum folded into the buffer swap, both
+armed from the high-score table.
 
 ## References
 
