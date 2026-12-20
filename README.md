@@ -28,6 +28,7 @@ It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a rework
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) |
 | [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) |
 | [**Tiger Heli**](docs/tiger-heli.md) | Toaplan / Taito | 1985 | three 68705 checks: a power-on test, a random check that arms a delayed sound-CPU reset, and a data round trip that stops "1UP" blinking | four bootlegs dealt with all three; `tigerhb1` added a copy check of its own that halts it at the 16th miss in MAME | [GIF](#tiger-heli-toaplan--taito-1985) |
+| [**Choplifter**](docs/choplifter.md) | Sega | 1985 | an 8751 microcontroller that halts the Z80 and checks its ROM in three layers: a sum (wrong: the game never starts), a CRC (wrong alone: one RAM byte incremented every 1,513 frames) and a data check (wrong: a random jump, then a crash) | Sega's own unprotected build moves the work into Z80 code; the bootleg rewrote it as a short Z80 routine and answers the checks | [GIF](#choplifter-sega-1985) |
 | [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
@@ -99,6 +100,10 @@ in normal play.
 **Spanish Amidar bootlegs (1982).** Konami's own Amidar and Video Hustler have no copy check that was found. The
 Mandinga bootlegs `mandingac` and `mandingarf` added one: a boot ROM that sums their own on-screen text. Interpretation:
 a bootleg protecting itself from re-badging; the alternative is a plain ROM test carried by the conversion's loader.
+
+**Sega (1985).** **Choplifter**'s microcontroller checks the Z80's ROM in three layers, from a hang to a slow, almost invisible
+drift. Sega's own unprotected build and the bootleg both moved the chip's work into Z80 code; the bootleg still answers the
+checks. Interpretation: the layers read as graded severity, but the lightest does almost nothing in practice.
 
 **Konami (1983–84).** Konami's checks catch edited boards, not straight copies. **Track & Field** locks up a board whose
 copyright line has been edited, and half of its checks wait for 50, 1,500 or 4,000 games first, long after the board has
@@ -636,6 +641,29 @@ scripted play; the only difference is that the 1UP label blinks on the left and 
 
 Full details: [docs/tiger-heli.md](docs/tiger-heli.md).
 
+## Choplifter (Sega, 1985)
+
+Choplifter's 8751 microcontroller is a **bus master**: it halts the Z80, reads and writes its memory, and checks its ROM in
+three layers. A wrong **sum** means the Z80 never starts. A wrong **CRC** on its own makes the 8751 increment one RAM byte every
+1,513 frames, at an address taken from a leftover data pointer: almost always a dead object field (`$CB1B`), rarely a two-frame
+tile change. A wrong **data check** (two bytes, `$C088` and `$C089`, that the Z80 reads) sends the Z80 to an address
+derived from its refresh register, and it eventually crashes. Interpretation: the CRC tier would catch a pirate who fixed the
+sum but not the CRC, but in practice it does almost nothing.
+
+Sega's own unprotected build (`chopliftu`) is relinked, with the 8751's work moved into Z80 code. The bootleg (`chopliftbl`)
+rewrote the MCU's per-frame work as a short Z80 routine at `$0688`, **answers the checks rather than removing them**, skips
+the cold-boot ROM test and removes the licence text from the title screen. It has no check of its own. MAME's `system1.cpp`
+and the libretro mame2003-plus pull request 2074 describe the hookup only; the Guru decapped the 315-5151 chip. Nothing was
+found in the sources checked on the checks.
+
+<img src="docs/img/choplift-wrong-check-pair.gif" width="720" alt="Choplifter, two copies side by side: on the left the genuine game is in play with the helicopter on the ground; on the right, a synthetic set whose protection answers are always wrong has stopped on the Sega title screen">
+
+*Left: genuine `choplift`, the 8751 answering. Right: a synthetic set (genuine Z80 ROM, no 8751, `$C088` and `$C089` always
+wrong). In MAME, same coin and Start, warm-start flag forced on both. **The two sides start in different states** (left already
+in play; right disturbed by earlier failed checks): only the freeze on the right comes from the wrong answers.*
+
+Full details: [docs/choplifter.md](docs/choplifter.md).
+
 ## Arkanoid (Taito, 1986)
 
 Arkanoid's Z80 streams its own ROM to a 68705 [MCU](#terms-used) at power-on and checks two replies ("BAD HARDWARE" if
@@ -725,6 +753,8 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | `tigerhb2`, `tigerhb3` | Tiger Heli | stubbed the three MCU exchanges (`ret`, or `ret z` changed to `ret`) and neutralised the delayed flag | protection removed; nothing tripped |
 | `tigerhb4` | Tiger Heli | carries its own 68705P5S, which MAME does not hook up | not working in MAME: hangs at power-on |
 | **`tigerhb1`** | Tiger Heli | dropped the MCU exchange and added **its own device check** (counter `$C1EA`, then Taito's RAM-error screen) | **its own check halts it at the 16th miss in MAME** (the device is not emulated); real-board behaviour unknown |
+| `chopliftu` (Sega, no MCU) | Choplifter | Sega's own relinked build: the 8751's work moved into Z80 code, the data check removed | no protection to trip |
+| `chopliftbl` | Choplifter | the 8751's per-frame work rewritten as a Z80 routine at `$0688`; the data checks kept and answered; cold-boot ROM test skipped; licence text removed | protection answered, not removed; no check of its own |
 | `arkanoidjbl`, `arkanoidjbl2` (Beta), `ark1ball` | Arkanoid (older Japan) | kept an MCU (a copy of Taito's firmware, or MAME's substitute); both copies of the duplicate block untouched | nothing tripped; the substitute MCU differs in boot check and ball speed |
 | `arkangc`, `arkblock`, `arkgcbl`, `arkangc2`, `arkbloc2`, `arkbloc3`, `arkgcbla`, `block2`, `paddle2` | Arkanoid | no MCU; first copy replaced with their own start-up code, comparison replaced | **dodged**: the credit and score writes are skipped |
 | `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
@@ -954,6 +984,9 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Tiger Heli: MAME 0.285. The wrong answers were forced by a read tap; the delayed flag's consumer was run with poked state
   (its natural trigger not found); the `tigerhb1` runs top up the lives by script, and the device tap is an inferred model.
   `tigerhb4` does not start in MAME. The UKVAC board description is second-hand and the thread's board was not identified.
+- Choplifter: MAME 0.285. The sum and CRC cases use a patched copy of the 8751 dump; the data-check GIF uses a synthetic set
+  (genuine Z80 ROM, no 8751) whose two sides start in different states; the warm-start flag was forced in most runs. No real
+  board or real bootleg board was tested.
 - Gyruss: MAME 0.285, no board tested. MAME ignores the watchdog (the `$C000` write is mapped to nothing), so a hang
   stays a hang there; on a board the watchdog would presumably reset it. The free play is shown on an edited copy of a
   genuine set (three bytes), with nothing poked; no set in MAME changes the copyright and keeps the sums. Most of
@@ -1141,6 +1174,11 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   and that `tigerhb1`'s MCU code "seems patched"; the MAME 0.126u1 notes (per a search summary) record a developer adding the
   MCU simulation for `tigerhb1`; a UKVAC thread and an Arcade-Museum thread discuss the board. None describes the check at
   `$0F9C`. TCRF was not checked: TCRF does not allow automated or AI access.
+- **Choplifter (Sega, 1985)**: MAME's
+  [`system1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/system1.cpp) and the libretro mame2003-plus
+  [pull request 2074](https://github.com/libretro/mame2003-plus-libretro/pull/2074) describe the 8751's hookup (bus master,
+  interrupts) and not the checks; [the Guru's decap page](https://gurudumps.otenko.com/decap/index.html) lists the 315-5151
+  chip as read. TCRF was not checked: TCRF does not allow automated or AI access.
 - **Space Invaders Part II's board check:** its reset was identified by repairers in 2022, as a guard against
   ROM-swap upgrades, with the patch to remove it
   ([Arcade Museum forum](https://forums.arcade-museum.com/threads/taito-3-board-space-invaders-part-2-bad-shifter-causes-resets.504475/),
@@ -1186,6 +1224,8 @@ For the Mandinga bootlegs: the boot ROM's sum of the on-screen text and its rest
 For Super Speed Race Junior: the bump-count trigger of its staff roll. For Fire One: the Button 2 condition and the TMI trigger.
 For Tiger Heli: the 257-byte challenge table, the data round trip, the delayed flag and its sound-reset consumer, and `tigerhb1`'s
 own device check and its 16-failure halt.
+For Choplifter: what the 8751's firmware checks (the sum, the CRC and the `$C088`/`$C089` data check), the delayed increment and
+how the bootleg reimplements the chip's work.
 For Arkanoid: the second 109-byte copy and its comparison, the refresh-register writes into the credits and score
 addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
@@ -1212,6 +1252,7 @@ armed from the high-score table.
   [`arkanoid.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/arkanoid.cpp),
   [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp),
   [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp),
+  [`system1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/system1.cpp),
   [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp)), for memory maps, inputs,
   POKEY behaviour and the protection hardware; MAME commit
   [16a0695af](https://github.com/mamedev/mame/commit/16a0695afe88108dc69edcde75f39aa2057d7de4), which swapped the names
