@@ -21,6 +21,7 @@ It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a rework
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) |
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) |
+| [**Mandinga**](docs/mandinga.md) (Spanish Amidar bootlegs) | bootleggers (Konami's Amidar) | 1982 | Konami's own Amidar and Video Hustler have no copy check; the bootleg boot ROM adds one | `mandingac` and `mandingarf` sum their own on-screen text: one changed title letter restarts the board about every 10 frames in MAME | [GIF](#mandinga-spanish-amidar-bootlegs-1982) |
 | [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) |
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) |
@@ -90,6 +91,10 @@ random roll for a diamond forced, **taking the diamond gives 41 credits instead 
 **Nintendo (1982).** In **Donkey Kong Jr.** a changed copyright means Jr. can't hold the vines; **Popeye** adds three
 software sums to its protection device, one of which gives a random number of lives. No bootleg of either trips a check
 in normal play.
+
+**Spanish Amidar bootlegs (1982).** Konami's own Amidar and Video Hustler have no copy check that was found. The
+Mandinga bootlegs `mandingac` and `mandingarf` added one: a boot ROM that sums their own on-screen text. Interpretation:
+a bootleg protecting itself from re-badging; the alternative is a plain ROM test carried by the conversion's loader.
 
 **Konami (1983–84).** Konami's checks catch edited boards, not straight copies. **Track & Field** locks up a board whose
 copyright line has been edited, and half of its checks wait for 50, 1,500 or 4,000 games first, long after the board has
@@ -414,6 +419,30 @@ the next game Olive's house shows "=2" against "=3" reserve lives. Made with `ni
 
 Full details, including the device and the bootlegs' PROM: [docs/nintendo-popeye.md](docs/nintendo-popeye.md).
 
+## Mandinga (Spanish Amidar bootlegs, 1982)
+
+Konami's own Amidar and Video Hustler have no copy check that was found (Hustler's only protection is its ROM encryption).
+The Spanish Amidar bootlegs are another matter. `mandingac`, and `mandingarf` (whose boot ROM MAME notes is taken from
+`mandingac`), add a **boot ROM at `$C000`** whose routine at `$C1A3` sums `$2000-$27FF`, the area that holds the on-screen text
+(the MANDANGA title, the maker line, the messages). The target value is an immediate in the boot ROM (`$62` at `$C1BD`),
+outside the checked range. A failing sum **restarts the board about every 10 frames, with no message**. In MAME, one title
+character changed (MANDANGA to MANDANGO, labelled) gives the restart loop. Interpretation: a bootleg protecting its own text
+from re-badging. Compare `tigerhb1` (Tiger Heli, below) as the other bootleg with a check of its own.
+
+The maker line in these two sets no longer prints anything and reads `?NRMATIC  1982` where Konami's `amidars` has `KONAMI
+1982`; MAME's metadata says Centromatic, and the maker is not taken from the text. A footnote: a bonus-credit hook at `$3FBE`
+adds 4 credits once at the fourth board in `mandingag`. In MAME it fires in natural play (lives poked, board counter natural);
+on real hardware it depends on a protection-chip bit nobody has measured. Nothing was found in the sources checked on either
+the checksum or the hook.
+
+<img src="docs/img/mandingac-checksum-pair.gif" width="720" alt="Mandinga on Galaxian hardware, genuine on the left showing the MANDANGA title screen, and on the right a copy with one title letter changed, whose screen is filled with repeating orange tile garbage because the board keeps restarting">
+
+*Left: genuine `mandingac`. Right: the same set with one title character changed (`MANDANGA` to `MANDANGO`, byte `$2265`), made in a private
+copy; labelled as an edit in the picture. In MAME, frame 100. The genuine board reaches the game at `$00DB` by frame 2; the
+edited board never does and restarts about every 10 frames. Nothing else is changed or poked.*
+
+Full details: [docs/mandinga.md](docs/mandinga.md).
+
 ## Track & Field (Konami, 1983)
 
 Konami's protection works the other way round from the Taito and Atari payouts: it catches pirates who **edit** the
@@ -648,6 +677,8 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | Venus (`venus`) | Gyruss | removed the branch after 20 ROM checks, set the state checks to constants, matched the screen checks to its own "1983"; missed a sound number taken from the "9" of "1983" | protection removed: no check acts; mid-distance kills are silent ([details](docs/konami-gyruss.md#venus-every-check-handled-except-a-sound-number)) |
 | `gyrussb` (MAME: "bootleg?") | Gyruss | kept every check; a 17-byte patch, balanced so the ROM test passes, makes the difficulty rise by 3 per stage instead of 1 | nothing tripped |
 | `elevatorb` | Elevator Action (`elevator`) | MCU answers stored in an added ROM, all checks patched out | protection removed (one side effect: garbled graphics, seen once in natural play in MAME) |
+| **`mandingac`, `mandingarf`** (Spanish bootlegs) | Amidar (`amidars`) | added a boot ROM that sums the on-screen text area (`$2000-$27FF`) | **their own check**: one changed title character restarts the board in MAME |
+| `mandinga`, `mandingag`, `mandingaeg`, `mandinka`, `olmandingc`, `olmandingo` and the other Amidar bootlegs | Amidar | text changes; the `$3FBE` bonus stub neutralised, left live (`mandingag`) or removed | no copy check; `mandingag`'s bonus hook adds 4 credits once at board 4 in MAME |
 | `retofinvb` | Return of the Invaders | its own 68705 answers by constants and a brute-force search; main ROMs identical to the genuine set | nothing tripped; with the flip DIP set it stalls about 23 s in MAME |
 | `retofinvb1`, `retofinvb2`, `retofinvb3`, **Video Dens (Madrid)** (`retofinvbv`) | Return of the Invaders | no MCU; forged or removed the MCU answers and the ROM checksum, and NOPped `$206B-$206D` | **dodged**: they fail the checks, and the NOP removes the free lives (put back in `retofinvb1`, they return) |
 | `arkanoidjbl`, `arkanoidjbl2` (Beta), `ark1ball` | Arkanoid (older Japan) | kept an MCU (a copy of Taito's firmware, or MAME's substitute); both copies of the duplicate block untouched | nothing tripped; the substitute MCU differs in boot check and ball speed |
@@ -868,6 +899,10 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   the ROM test's sum, because a one-byte edit is stopped by the ROM test first; it also uses a RAM poke to open the
   rare checks, and free play because a coin did not register in MAME. The comparison with the original Time Pilot is
   from TCRF's Time Pilot page, not from running that game.
+- Mandinga: MAME 0.285. The restart loop is shown with one title byte changed in a private copy of `mandingac` (`$2265`,
+  `41` to `4F`). The bonus hook was shown in natural play with the lives poked (board counter natural; one seed reached
+  board 4), the recording is not committed, and whether it fires on a real board depends on a chip bit that was not
+  measured. Konami's Amidar and Video Hustler: no copy check found in static scans and two 400,000-frame autoplay runs.
 - Gyruss: MAME 0.285, no board tested. MAME ignores the watchdog (the `$C000` write is mapped to nothing), so a hang
   stays a hang there; on a board the watchdog would presumably reset it. The free play is shown on an edited copy of a
   genuine set (three bytes), with nothing poked; no set in MAME changes the copyright and keeps the sums. Most of
@@ -1040,6 +1075,12 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   [FinalBurn Neo's driver](https://github.com/finalburnneo/FBNeo/blob/master/src/burn/drv/taito/d_arkanoid.cpp) cover the
   boot countdown and Paddle 2's reply. None describes the duplicate comparison. TCRF was not checked: TCRF does not
   allow automated or AI access.
+- **Mandinga (Amidar bootlegs, 1982)**: MAME's `galaxian.cpp` and `scobra.cpp` note that no Amidar set runs on Amidar
+  hardware as the schematics describe and model the Scramble protection PAL ("Logic is not exactly known"), and mark the
+  `mandingarf` boot ROM as taken from `mandingac`. A forum thread on the
+  [Konami Scramble protection PAL](https://forums.arcade-museum.com/threads/konami-security-pal-scramble-k10s-pal16l8.427637/page-2)
+  and the [emulators.org Scramble page](https://emulators.org/emulator/scramble/) describe the chip; neither mentions
+  Amidar or the checksum. TCRF was not checked: TCRF does not allow automated or AI access.
 - **Space Invaders Part II's board check:** its reset was identified by repairers in 2022, as a guard against
   ROM-swap upgrades, with the patch to remove it
   ([Arcade Museum forum](https://forums.arcade-museum.com/threads/taito-3-board-space-invaders-part-2-bad-shifter-causes-resets.504475/),
@@ -1080,6 +1121,8 @@ For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabo
 the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
 For Return of the Invaders: the TAITO tile check and the rolling ROM sum, the free-life jump and the bootleggers'
 NOP, the `$3B` boot sum, the brute-force round trip, and the button combination that shows the staff credits.
+For the Mandinga bootlegs: the boot ROM's sum of the on-screen text and its restart loop, the maker line's text, and the
+`$3FBE` bonus-credit hook and its credits in MAME.
 For Arkanoid: the second 109-byte copy and its comparison, the refresh-register writes into the credits and score
 addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
