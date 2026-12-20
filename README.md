@@ -27,6 +27,7 @@ It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a rework
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) |
 | [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) |
+| [**Tiger Heli**](docs/tiger-heli.md) | Toaplan / Taito | 1985 | three 68705 checks: a power-on test, a random check that arms a delayed sound-CPU reset, and a data round trip that stops "1UP" blinking | four bootlegs dealt with all three; `tigerhb1` added a copy check of its own that halts it at the 16th miss in MAME | [GIF](#tiger-heli-toaplan--taito-1985) |
 | [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
@@ -57,6 +58,9 @@ to look for, fits too.
 In 1985 **Return of the Invaders** hides a pair of checks (the copyright's tiles and a slow ROM sum) that make every second
 lost life free if they fail. Interpretation: like the 1979 traps, it cuts the operator's takings. Its four no-MCU bootlegs
 all failed the checks and NOPped the three bytes that act on them.
+**Tiger Heli** (Toaplan and Taito, 1985) has three 68705 checks, one of them delayed by a sound-CPU reset. Its bootleg
+`tigerhb1` stands out for adding a check of its own.
+
 By 1986 **Arkanoid** has the check in plain Z80 code beside its MCU test: two copies of the same 109 bytes, compared
 at boot, with credits and score as the penalty. Interpretation: it sits on the code a bootlegger must change to drop the MCU;
 every bootleg that did so defused it.
@@ -605,6 +609,33 @@ poked. The credits show at frame 989.*
 
 Full details: [docs/return-of-the-invaders.md](docs/return-of-the-invaders.md).
 
+## Tiger Heli (Toaplan / Taito, 1985)
+
+Tiger Heli's Z80 talks to its 68705 [MCU](#terms-used) in three places: a power-on test (wrong answer: the game never starts),
+a random check at each life that arms a sound-CPU reset for much later, and a data round trip whose wrong answer stops the
+"1UP" label blinking. All four bootlegs deal with all three: `tigerhb2` stubs the routines, `tigerhb3` turns one `ret z` into
+`ret`, `tigerhb4` carries a replacement MCU that MAME does not hook up (MAME marks it not working), and `tigerhb1` drops the
+exchange altogether.
+
+`tigerhb1` also **adds a copy check of its own**: new code at `$0FCF-$0FDF` counts failures in `$C1EA` and, after 16 misses,
+shows Taito's RAM-error screen at `$A7A0`. The wording used here: the bootleg's code contains its own copy check; whether the
+board carries the device it tests is not known. The device's behaviour is inferred from the code. In MAME, which has no such
+device, the set stops at the 16th check. A bootleg-board owner on UKVAC describes empty positions at 6A (ROM set not
+identified). MAME's comments say the MCU code "seems patched"; nothing was found in the sources checked on the check itself.
+
+<img src="docs/img/tigerhb1-device-tap-pair.gif" width="720" alt="Tiger Heli bootleg tigerhb1, two copies: on the left, with an inferred device model, the game goes on with score 7960; on the right, as MAME ships it, the screen is black with the message RAM CHECK C1EA">
+
+*Left: `tigerhb1` with a Lua read tap that models the device the check asks for (inferred from the code, not from a board).
+Right: `tigerhb1` as MAME runs it. In MAME, same scripted play, lives topped up by script. The right side halts at the 16th
+failed check (frame 11,386 in the logging run) on "RAM CHECK C1EA".*
+
+<img src="docs/img/tigerhj-round-trip-pair.gif" width="720" alt="Tiger Heli, Japanese set, two copies at the same moment: the 1UP label and the play look the same, with the label blinking on the left and solid on the right as the only difference over time">
+
+*Left: `tigerhj` natural. Right: the three data-round-trip replies forced wrong (each XOR 1, by a read tap). In MAME, same
+scripted play; the only difference is that the 1UP label blinks on the left and stays solid on the right.*
+
+Full details: [docs/tiger-heli.md](docs/tiger-heli.md).
+
 ## Arkanoid (Taito, 1986)
 
 Arkanoid's Z80 streams its own ROM to a 68705 [MCU](#terms-used) at power-on and checks two replies ("BAD HARDWARE" if
@@ -691,6 +722,9 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | `mandinga`, `mandingag`, `mandingaeg`, `mandinka`, `olmandingc`, `olmandingo` and the other Amidar bootlegs | Amidar | text changes; the `$3FBE` bonus stub neutralised, left live (`mandingag`) or removed | no copy check; `mandingag`'s bonus hook adds 4 credits once at board 4 in MAME |
 | `retofinvb` | Return of the Invaders | its own 68705 answers by constants and a brute-force search; main ROMs identical to the genuine set | nothing tripped; with the flip DIP set it stalls about 23 s in MAME |
 | `retofinvb1`, `retofinvb2`, `retofinvb3`, **Video Dens (Madrid)** (`retofinvbv`) | Return of the Invaders | no MCU; forged or removed the MCU answers and the ROM checksum, and NOPped `$206B-$206D` | **dodged**: they fail the checks, and the NOP removes the free lives (put back in `retofinvb1`, they return) |
+| `tigerhb2`, `tigerhb3` | Tiger Heli | stubbed the three MCU exchanges (`ret`, or `ret z` changed to `ret`) and neutralised the delayed flag | protection removed; nothing tripped |
+| `tigerhb4` | Tiger Heli | carries its own 68705P5S, which MAME does not hook up | not working in MAME: hangs at power-on |
+| **`tigerhb1`** | Tiger Heli | dropped the MCU exchange and added **its own device check** (counter `$C1EA`, then Taito's RAM-error screen) | **its own check halts it at the 16th miss in MAME** (the device is not emulated); real-board behaviour unknown |
 | `arkanoidjbl`, `arkanoidjbl2` (Beta), `ark1ball` | Arkanoid (older Japan) | kept an MCU (a copy of Taito's firmware, or MAME's substitute); both copies of the duplicate block untouched | nothing tripped; the substitute MCU differs in boot check and ball speed |
 | `arkangc`, `arkblock`, `arkgcbl`, `arkangc2`, `arkbloc2`, `arkbloc3`, `arkgcbla`, `block2`, `paddle2` | Arkanoid | no MCU; first copy replaced with their own start-up code, comparison replaced | **dodged**: the credit and score writes are skipped |
 | `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
@@ -917,6 +951,9 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Super Speed Race Junior and Fire One: MAME 0.285, shown from recordings of legitimate inputs assembled by script (coin
   and Start recorded live; the analogue pedal, steering and paddle positions and the DIP written into the file); playback
   pokes nothing; neither trigger has been done by hand. The default-DIP staff roll was shown with a counter poked, as a control only.
+- Tiger Heli: MAME 0.285. The wrong answers were forced by a read tap; the delayed flag's consumer was run with poked state
+  (its natural trigger not found); the `tigerhb1` runs top up the lives by script, and the device tap is an inferred model.
+  `tigerhb4` does not start in MAME. The UKVAC board description is second-hand and the thread's board was not identified.
 - Gyruss: MAME 0.285, no board tested. MAME ignores the watchdog (the `$C000` write is mapped to nothing), so a hang
   stays a hang there; on a board the watchdog would presumably reset it. The free play is shown on an edited copy of a
   genuine set (three bytes), with nothing poked; no set in MAME changes the copyright and keeps the sums. Most of
@@ -1099,6 +1136,11 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   hidden-credits address only (the Arcade Database repeats it with the names) and says of Fire One that "hidden messages can be
   found in ROM chip f0-1c10.4b"; the Atari Compendium lists Fire One's text and credits. The bump-count trigger, Fire One's
   Button 2 condition and its TMI trigger were not found in the sources checked.
+- **Tiger Heli (Toaplan / Taito, 1985)**: MAME's
+  [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp) records the bootleg patches
+  and that `tigerhb1`'s MCU code "seems patched"; the MAME 0.126u1 notes (per a search summary) record a developer adding the
+  MCU simulation for `tigerhb1`; a UKVAC thread and an Arcade-Museum thread discuss the board. None describes the check at
+  `$0F9C`. TCRF was not checked: TCRF does not allow automated or AI access.
 - **Space Invaders Part II's board check:** its reset was identified by repairers in 2022, as a guard against
   ROM-swap upgrades, with the patch to remove it
   ([Arcade Museum forum](https://forums.arcade-museum.com/threads/taito-3-board-space-invaders-part-2-bad-shifter-causes-resets.504475/),
@@ -1142,6 +1184,8 @@ NOP, the `$3B` boot sum, the brute-force round trip, and the button combination 
 For the Mandinga bootlegs: the boot ROM's sum of the on-screen text and its restart loop, the maker line's text, and the
 `$3FBE` bonus-credit hook and its credits in MAME.
 For Super Speed Race Junior: the bump-count trigger of its staff roll. For Fire One: the Button 2 condition and the TMI trigger.
+For Tiger Heli: the 257-byte challenge table, the data round trip, the delayed flag and its sound-reset consumer, and `tigerhb1`'s
+own device check and its 16-failure halt.
 For Arkanoid: the second 109-byte copy and its comparison, the refresh-register writes into the credits and score
 addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
@@ -1167,6 +1211,7 @@ armed from the high-score table.
   [`gyruss.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/konami/gyruss.cpp),
   [`arkanoid.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/arkanoid.cpp),
   [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp),
+  [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp),
   [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp)), for memory maps, inputs,
   POKEY behaviour and the protection hardware; MAME commit
   [16a0695af](https://github.com/mamedev/mame/commit/16a0695afe88108dc69edcde75f39aa2057d7de4), which swapped the names

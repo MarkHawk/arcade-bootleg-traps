@@ -97,6 +97,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/arkanoid.md` | game |
 | `docs/return-of-the-invaders.md` | game |
 | `docs/mandinga.md` | game |
+| `docs/tiger-heli.md` | game |
 | `docs/bootleg-results.md` | research |
 | `docs/easter-egg-travelled.md` | research |
 | `docs/kick-me-hunt.md` | research |

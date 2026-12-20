@@ -23,7 +23,7 @@ taken from `mandingac`.
   about every 10 frames, with no message**.
 - In MAME, changing one title character (MANDANGA to MANDANGO, labelled) gives that restart loop. Interpretation: a
   bootleg protecting its own text from re-badging. The only other bootleg found here with a check of its own is Tiger Heli's
-  `tigerhb1`, in the Tiger Heli section.
+  `tigerhb1` ([docs/tiger-heli.md](tiger-heli.md)).
 - The maker line is now dead text: it prints nothing, and reads `?NRMATIC  1982` where Konami's `amidars` has `KONAMI  1982`.
 - A footnote: a bonus-credit hook at `$3FBE`, which adds 4 credits once when the board counter reaches 3, fires in natural
   play in MAME at the fourth board. See [the footnote](#footnote-the-bonus-credit-hook).
