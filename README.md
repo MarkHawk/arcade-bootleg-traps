@@ -25,7 +25,7 @@ It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a rework
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) |
-| [**Arkanoid**](docs/taito-arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) |
+| [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
 `scripts/verify.py` (Taito) and `atari/verify_atari.py` (Atari), and every free-credit trap is shown working in an
@@ -554,7 +554,7 @@ the comparison loop and removed the branch that acts on a mismatch. So every boo
 the check; whether the bootleggers knew its credit and score effects is open. None of the 22 runnable sets trips it
 unpoked. MAME's driver notes that several bootleg edits look made "to bypass the checksums" (Stephh); the duplicate
 comparison and its writes were not found in the sources checked. A second finding, about MAME's substitute MCU for Beta
-and `ark1ball`, is on [the doc page](docs/taito-arkanoid.md#the-substitute-mcu-in-beta-and-ark1ball).
+and `ark1ball`, is on [the doc page](docs/arkanoid.md#the-substitute-mcu-in-beta-and-ark1ball).
 
 <img src="docs/img/arkanoid-credit-pair.gif" width="720" alt="Arkanoid, older Japanese set, two copies side by side: on the left the game is at GAME OVER with score 00 and no credit; on the right, after one comparison read is poked, the same inputs have started a game and the score reads 2,379,720">
 
@@ -563,7 +563,7 @@ comparison reads from the first copy (`$034E`) is returned as `$20` instead of `
 from frame 1450. The left board stays in attract. The right board has credit `$5C` from the refresh register, starts a game
 and shows 2,379,720 at frame 2540; a paid control with the same inputs and nothing poked had 160 at frame 2500.*
 
-Full details, including the bootleg-by-bootleg table: [docs/taito-arkanoid.md](docs/taito-arkanoid.md).
+Full details, including the bootleg-by-bootleg table: [docs/arkanoid.md](docs/arkanoid.md).
 
 ---
 
