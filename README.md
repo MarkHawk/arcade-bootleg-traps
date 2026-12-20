@@ -25,6 +25,7 @@ It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a rework
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) |
+| [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) |
 | [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
@@ -52,6 +53,9 @@ failed ROM sum earns a visible mark (the "8"), not free play. Interpretation: th
 whoever services the board, not a punishment for the player. The alternative, a marker that only the maker would know
 to look for, fits too.
 
+In 1985 **Return of the Invaders** hides a pair of checks (the copyright's tiles and a slow ROM sum) that make every second
+lost life free if they fail. Interpretation: like the 1979 traps, it cuts the operator's takings. Its four no-MCU bootlegs
+all failed the checks and NOPped the three bytes that act on them.
 By 1986 **Arkanoid** has the check in plain Z80 code beside its MCU test: two copies of the same 109 bytes, compared
 at boot, with credits and score as the penalty. Interpretation: it sits on the code a bootlegger must change to drop the MCU;
 every bootleg that did so defused it.
@@ -537,6 +541,41 @@ is the on-screen accusation.
 
 Full details: [docs/konami-time-pilot-84.md](docs/konami-time-pilot-84.md).
 
+## Return of the Invaders (Taito, 1985)
+
+Return of the Invaders has two checks that feed one penalty. At boot, five tiles read back off the screen must spell
+TAITO (a sum check at `$41D3`, flag `$980D`). Separately, a slow rolling ROM sum over `$0000-$1FFF` takes about 50 minutes
+of play (check at `$41EF`, flag `$980E`). If either flag is set, the per-life loop at `$2027-$2073` **makes every second
+lost life free** (the jump at `$206B`). Interpretation: that cuts the operator's takings, like the 1979 free-credit traps.
+The 68705 [MCU](#terms-used) does lighter work than Elevator Action's: a boot reply (`$3B`), the starting lives, a state
+round trip, and a ROM checksum at `$4224`.
+
+**All four no-MCU bootlegs fail the checks and NOP exactly `$206B-$206D`**; putting those bytes back in `retofinvb1`
+brings the free lives back. The Video Dens (Madrid) version, `retofinvbv`, changed the copyright to its own name
+(recreativas.org), so it also fails the TAITO text check. `retofinvb`'s bootleg MCU hard-codes the boot reply, finds the
+round-trip answer by brute force and always answers "flip off"; with the flip DIP set it stalls about 23 s in MAME, then
+continues with 1 life (MAME's note says "hangs"). The ROM also holds four staff credits, drawn after a six-input
+combination in attract mode (below). Not found in the sources checked: the trap, the NOP, or the combination.
+
+<img src="docs/img/retofinv-trap-pair.gif" width="720" alt="Return of the Invaders, genuine on the left and a copy with the copyright text changed on the right, same inputs: both lose a life at the same moment, but afterwards the genuine side shows one spare ship and the changed side still shows two">
+
+*Left: genuine `retofinv`. Right: a copy with the five "TAITO" tiles changed to "VIDEO" and one compensation byte so the
+boot sum stays zero. In MAME; copyright text changed to simulate a bootleg. Same scripted inputs. Frames 2920 to 3040. The
+first death after the failed check is still charged, every second one after is free: the right side keeps 2 lives where
+the genuine side drops from 2 to 1. Nothing poked.*
+
+UPL developed the game but is not credited on screen; the ROM holds NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA and
+COMIX LTD. 1985. With real inputs (1P Start, 2P Start, and Left and Fire for both players held together in attract mode,
+then 2P Start kept held) they appear in all six sets. MAME's driver comment and Arcade History note the strings; the
+trigger was not found in the sources checked.
+
+<img src="docs/img/retofinv-credits.gif" width="360" alt="Return of the Invaders attract mode, then the four staff lines on a black screen">
+
+*Genuine `retofinv` in MAME, from a replay of real inputs (six held at frames 500 to 559, then 2P Start kept held); nothing
+poked. The credits show at frame 989.*
+
+Full details: [docs/return-of-the-invaders.md](docs/return-of-the-invaders.md).
+
 ## Arkanoid (Taito, 1986)
 
 Arkanoid's Z80 streams its own ROM to a 68705 [MCU](#terms-used) at power-on and checks two replies ("BAD HARDWARE" if
@@ -609,6 +648,8 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | Venus (`venus`) | Gyruss | removed the branch after 20 ROM checks, set the state checks to constants, matched the screen checks to its own "1983"; missed a sound number taken from the "9" of "1983" | protection removed: no check acts; mid-distance kills are silent ([details](docs/konami-gyruss.md#venus-every-check-handled-except-a-sound-number)) |
 | `gyrussb` (MAME: "bootleg?") | Gyruss | kept every check; a 17-byte patch, balanced so the ROM test passes, makes the difficulty rise by 3 per stage instead of 1 | nothing tripped |
 | `elevatorb` | Elevator Action (`elevator`) | MCU answers stored in an added ROM, all checks patched out | protection removed (one side effect: garbled graphics, seen once in natural play in MAME) |
+| `retofinvb` | Return of the Invaders | its own 68705 answers by constants and a brute-force search; main ROMs identical to the genuine set | nothing tripped; with the flip DIP set it stalls about 23 s in MAME |
+| `retofinvb1`, `retofinvb2`, `retofinvb3`, **Video Dens (Madrid)** (`retofinvbv`) | Return of the Invaders | no MCU; forged or removed the MCU answers and the ROM checksum, and NOPped `$206B-$206D` | **dodged**: they fail the checks, and the NOP removes the free lives (put back in `retofinvb1`, they return) |
 | `arkanoidjbl`, `arkanoidjbl2` (Beta), `ark1ball` | Arkanoid (older Japan) | kept an MCU (a copy of Taito's firmware, or MAME's substitute); both copies of the duplicate block untouched | nothing tripped; the substitute MCU differs in boot check and ball speed |
 | `arkangc`, `arkblock`, `arkgcbl`, `arkangc2`, `arkbloc2`, `arkbloc3`, `arkgcbla`, `block2`, `paddle2` | Arkanoid | no MCU; first copy replaced with their own start-up code, comparison replaced | **dodged**: the credit and score writes are skipped |
 | `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
@@ -838,6 +879,9 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Battlezone: the board with "ATARO" is a simulation (no bootleg in MAME changed the copyright). The credit count is
   read from RAM, because the game doesn't show it; the 100,000-point run poked the score to 99,000, and the kill after
   it was the game's own.
+- Return of the Invaders: MAME 0.285. The trap pair uses a patched copy (TAITO to VIDEO, one compensation byte) to
+  simulate a bootleg; the rolling-sum runs poke the sum's pointer to `$1F00` so it ends at once (the real pass is about
+  50 minutes of play, from the sampled rate). The credits recording is not committed; the combination was not tried by hand.
 - Arkanoid: MAME 0.285. The credit and score effects are shown with one comparison read poked (ROMs unedited), because
   no unpoked set trips the check. `arkaboot` could not be run (two Z80 files not in the collection) and the newer
   Tournament set never reached the comparison. The substitute-MCU findings are about MAME's `515d77b6` image, not about
@@ -981,6 +1025,12 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   the Z80 side of the MCU link and calls the bootleg's extra ROM a "protection crack";
   [MAME Testers 07399](https://mametesters.org/view.php?id=7399) documents the start-up watchdog reset and its cause, a
   Z80 and MCU deadlock (AJR). TCRF was not checked: TCRF does not allow automated or AI access.
+- **Return of the Invaders (Taito, 1985)**: MAME's
+  [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp) notes the genuine and
+  the bootleg MCU (with the flip-screen hang) and that the staff names were found in the ROM "by some digging"; Arcade
+  History and the Arcade Database name UPL and Comix as the makers (the latter says Taito omitted UPL); the Spanish
+  preservation site [recreativas.org](https://www.recreativas.org/return-of-the-invaders-14794-videodens) says the Video
+  Dens version's copyright was changed. None describes the checks, the free-life jump or the credits trigger.
 - **Arkanoid (Taito, 1986)**: MAME's
   [`arkanoid.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/arkanoid.cpp) documents the MCU link, the
   regional MCU dumps and the bootleg differences; Stephh's note there ("IMO these changes are made to bypass the
@@ -1028,6 +1078,8 @@ Tempest and Millipede; only the accusation and its particular effects (lives, sc
 For Atari's Gravitar and Black Widow: that neither has a copy check, and Black Widow's unused `ZATLIS`/`ZATLIC`.
 For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire,
 the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
+For Return of the Invaders: the TAITO tile check and the rolling ROM sum, the free-life jump and the bootleggers'
+NOP, the `$3B` boot sum, the brute-force round trip, and the button combination that shows the staff credits.
 For Arkanoid: the second 109-byte copy and its comparison, the refresh-register writes into the credits and score
 addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
@@ -1052,6 +1104,7 @@ armed from the high-score table.
   [`williams_m.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midway/williams_m.cpp),
   [`gyruss.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/konami/gyruss.cpp),
   [`arkanoid.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/arkanoid.cpp),
+  [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp),
   [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp)), for memory maps, inputs,
   POKEY behaviour and the protection hardware; MAME commit
   [16a0695af](https://github.com/mamedev/mame/commit/16a0695afe88108dc69edcde75f39aa2057d7de4), which swapped the names
