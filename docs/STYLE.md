@@ -100,6 +100,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/bootleg-results.md` | research |
 | `docs/easter-egg-travelled.md` | research |
 | `docs/kick-me-hunt.md` | research |
+| `docs/easter-eggs.md` | research |
 | `docs/STYLE.md` | general |
 | `docs/TEMPLATE-game.md` | general |
 | `docs/USAGE.md` | general |

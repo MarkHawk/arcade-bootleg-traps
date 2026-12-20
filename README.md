@@ -633,6 +633,16 @@ and shows 2,379,720 at frame 2540; a paid control with the same inputs and nothi
 
 Full details, including the bootleg-by-bootleg table: [docs/arkanoid.md](docs/arkanoid.md).
 
+## Hidden credits and messages
+
+Some ROMs checked here also hold messages that nothing in normal play shows. [docs/easter-eggs.md](docs/easter-eggs.md)
+covers two of them, with their triggers: **Super Speed Race Junior** (Taito, 1985) draws a hidden DEVELOPMENT STAFF roll at
+the end of a game, only when the credits are 0 and a counter equals exactly 3 (three vehicles each side-bumped exactly
+seven times), and **Fire One** (Exidy, 1979) has a table of high-score initials that show messages, five of which need
+Button 2 held through the check after entry. Both were shown in MAME from recordings of legitimate inputs assembled by
+script (playback pokes nothing; not yet done by hand). Return of the Invaders' staff credits are in
+[its own section](#return-of-the-invaders-taito-1985); Kramer's legend is in [its section](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980).
+
 ---
 
 ## It worked on real bootlegs
@@ -791,7 +801,8 @@ free play, on an edited copy (see Konami below).
 Two side trails: [the "kick me for a free game" story](docs/kick-me-hunt.md), looked for and not found (that search
 is what turned up Asteroids Deluxe and Centipede; General Computer's own games, Ms. Pac-Man to Quantum, were searched
 too, with the same result), and [the easter egg that travelled](docs/easter-egg-travelled.md),
-Space Invaders' "TAITO COP" in other companies' games.
+Space Invaders' "TAITO COP" in other companies' games, and [hidden credits and messages](docs/easter-eggs.md) in
+Super Speed Race Junior and Fire One.
 
 ## Try it yourself
 
@@ -903,6 +914,9 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   `41` to `4F`). The bonus hook was shown in natural play with the lives poked (board counter natural; one seed reached
   board 4), the recording is not committed, and whether it fires on a real board depends on a chip bit that was not
   measured. Konami's Amidar and Video Hustler: no copy check found in static scans and two 400,000-frame autoplay runs.
+- Super Speed Race Junior and Fire One: MAME 0.285, shown from recordings of legitimate inputs assembled by script (coin
+  and Start recorded live; the analogue pedal, steering and paddle positions and the DIP written into the file); playback
+  pokes nothing; neither trigger has been done by hand. The default-DIP staff roll was shown with a counter poked, as a control only.
 - Gyruss: MAME 0.285, no board tested. MAME ignores the watchdog (the `$C000` write is mapped to nothing), so a hang
   stays a hang there; on a board the watchdog would presumably reset it. The free play is shown on an edited copy of a
   genuine set (three bytes), with nothing poked; no set in MAME changes the copyright and keeps the sums. Most of
@@ -1081,6 +1095,10 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   [Konami Scramble protection PAL](https://forums.arcade-museum.com/threads/konami-security-pal-scramble-k10s-pal16l8.427637/page-2)
   and the [emulators.org Scramble page](https://emulators.org/emulator/scramble/) describe the chip; neither mentions
   Amidar or the checksum. TCRF was not checked: TCRF does not allow automated or AI access.
+- **Super Speed Race Junior (Taito, 1985) and Fire One (Exidy, 1979)**: `history.dat` gives Super Speed Race Junior's
+  hidden-credits address only (the Arcade Database repeats it with the names) and says of Fire One that "hidden messages can be
+  found in ROM chip f0-1c10.4b"; the Atari Compendium lists Fire One's text and credits. The bump-count trigger, Fire One's
+  Button 2 condition and its TMI trigger were not found in the sources checked.
 - **Space Invaders Part II's board check:** its reset was identified by repairers in 2022, as a guard against
   ROM-swap upgrades, with the patch to remove it
   ([Arcade Museum forum](https://forums.arcade-museum.com/threads/taito-3-board-space-invaders-part-2-bad-shifter-causes-resets.504475/),
@@ -1123,6 +1141,7 @@ For Return of the Invaders: the TAITO tile check and the rolling ROM sum, the fr
 NOP, the `$3B` boot sum, the brute-force round trip, and the button combination that shows the staff credits.
 For the Mandinga bootlegs: the boot ROM's sum of the on-screen text and its restart loop, the maker line's text, and the
 `$3FBE` bonus-credit hook and its credits in MAME.
+For Super Speed Race Junior: the bump-count trigger of its staff roll. For Fire One: the Button 2 condition and the TMI trigger.
 For Arkanoid: the second 109-byte copy and its comparison, the refresh-register writes into the credits and score
 addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
