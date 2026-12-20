@@ -1,8 +1,8 @@
 # Bootleg boards that gave away free games: hidden anti-piracy traps in 1979–86 arcade code
 
-Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
+Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-one arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -36,7 +36,9 @@ The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo 
 emulator, with the genuine board alongside (Part II's with an input line forced high, Asteroids Deluxe's on a simulated
 bootleg). The eight later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey
 Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua scripts and MAME's debugger: any edited ROM is a copy built from your own set and alone on the ROM path,
-and every run logs the bytes MAME actually loaded.
+and every run logs the bytes MAME actually loaded. The 1985–86 games, the Mandinga bootlegs and the two easter-egg games
+(Return of the Invaders, Tiger Heli, Choplifter, Arkanoid, Mandinga, Super Speed Race Junior and Fire One) were also run in MAME
+0.285, with Lua scripts and recordings that are kept outside this repo for now; their pages say what was poked, patched or forced.
 
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
 Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
@@ -55,6 +57,14 @@ By 1983 **Elevator Action** moves the check into a microcontroller. It answers a
 failed ROM sum earns a visible mark (the "8"), not free play. Interpretation: the "8" reads like a fault code for
 whoever services the board, not a punishment for the player. The alternative, a marker that only the maker would know
 to look for, fits too.
+
+Taito, on a timeline (each entry is a game in this repo):
+
+- **1979, free credits:** Lunar Rescue and Space Invaders Part II give free credits on copied boards.
+- **1983, delayed sabotage:** Elevator Action's 68705 writes an "8" on the screen after a ROM sum fails, 6 min 55 s into play.
+- **1985, free lives:** Return of the Invaders makes every second lost life free once a copyright or ROM check fails.
+- **1986, free credits and scores on a duplicate-code mismatch:** Arkanoid copies the Z80's refresh register into the credits and
+  the score addends when two copies of the same code differ.
 
 In 1985 **Return of the Invaders** hides a pair of checks (the copyright's tiles and a slow ROM sum) that make every second
 lost life free if they fail. Interpretation: like the 1979 traps, it cuts the operator's takings. Its four no-MCU bootlegs
@@ -128,10 +138,13 @@ alternate frames, takes your lives, or prints an accusation.
 - **Watchdog:** a timer that resets the board if the game stops reporting in.
 - **Heartbeat:** a message one chip sends another at a fixed rate so that the other can tell it is still running.
 - **Running sum:** a ROM checksum worked out a little at a time during play, not all at once.
+- **Refresh register (Z80 `R`):** a counter the Z80 steps through on every instruction fetch. Its value at any moment is
+  effectively random, which is why Arkanoid's check and Choplifter's jump use it.
+- **Bus master:** a chip that can halt the main CPU and read or write its memory itself. Choplifter's 8751 is one.
 - **Label colours (Defender):** Williams' Defender ROM sets are named by the colour of their chip labels: Red, Blue,
   Green and White. MAME has one set for each, plus "T.T Defender" (`defenderj`), 36 bytes from Red.
 - **CPUs:** the **8080** (Taito and Midway Space Invaders hardware), the **6502** (Atari), the **6809** (Konami, Williams'
-  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
+  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
   encrypted opcodes).
 
 ---
@@ -379,6 +392,9 @@ And a **real bootleg trips it**. **Mr. Du!** (`mrdu`) is built on the Taito-lice
 matched and the branch after it had been removed. Mr. Du!'s maker put the branch back and adjusted another byte so that
 the self-test's ROM sum still passes. So on Mr. Du!, **taking the diamond gives 41 credits instead of 1**. Another
 bootleg, Mr. Lo!, removed the protection completely and runs with no chip.
+
+A year earlier, Universal's Lady Bug had only a power-on ROM sum, and its two Z80 bootlegs got round it in two different ways:
+`ladybugb` replaced the `and a` that tests the sum with `xor a`, and `ladybugb2` used two spare bytes to add a compensating `$FF`.
 
 <img src="docs/img/mrdu-special-pair.gif" width="720" alt="Mr. Do! genuine on the left, the bootleg Mr. Du! on the right: the player takes the diamond, the SPECIAL screen follows, and the credit count shows CREDIT 1 on the left and CREDIT 9 on the right">
 
@@ -701,6 +717,32 @@ seven times), and **Fire One** (Exidy, 1979) has a table of high-score initials 
 Button 2 held through the check after entry. Both were shown in MAME from recordings of legitimate inputs assembled by
 script (playback pokes nothing; not yet done by hand). Return of the Invaders' staff credits are in
 [its own section](#return-of-the-invaders-taito-1985); Kramer's legend is in [its section](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980).
+
+## Checked, nothing found
+
+Games and sets that were looked at for a copy check and gave none. A negative in MAME, from a code search and scripted play,
+is weaker than a positive; the lists say what was done.
+
+- **Mario Bros. (Nintendo, 1983).** No gating copy check was found in the genuine code: in MAME, across 400 s of attract mode, several
+  scripted games and a static search, nothing reads the copyright text, a ROM sum or an unusual port and then changes credits,
+  lives, score, speed, level or a table. The only ROM-sum code is the service-mode "RAM ROM TEST", which shows the sums and has
+  nothing to compare them with. The credit counter changes only in the coin and Start routines in all eight sets (`mario`,
+  `marioe`, `mariof`, `marioj`, `masao`, `pestplce`, `mariobl`, `mariobla`). No bootleg trips, patches or removes a check, as
+  there is none: they changed the self-test's set-up or text only. Separately, `masao` fails at PHASE 16 in MAME because four
+  table bytes differ from the genuine set's; the cause is not known and it is not a check. The sound MCU is not dumped in
+  MAME, so a check living there would not show.
+- **Jr. Pac-Man (Bally Midway, 1983), and the "kick me for a free game" story.** Ned Batchelder's second-hand account
+  ([blog post, 2004](https://nedbatchelder.com/blog/200404/arcade_copy_protection)) says that after about 100 games a
+  separate chunk of code checks the copyright notice on screen and, if it is missing, shows "Kick me for a free game". In MAME,
+  `jrpacman`, `jrpacmanf` and `jrpacmbl` (with Ms. Pac-Man as the control) have no such text in any encoding searched, no
+  slam or tilt input, no games counter compared with 100 (105 scripted games each: exactly 105 coin and 105 Start writes, no new
+  text after game 100), no read-back of the copyright line, and no code that adds credits outside the coin routine. A copy with
+  the copyright line's text changed ("BALLY MIDWAY" to "BOOTLEG COPY", labelled) ran identically. The detectors were proved
+  with a poked counter and a poked message. The same hunt over the other General Computer games, by what was searched, is in
+  [docs/kick-me-hunt.md](docs/kick-me-hunt.md). Not found in the sources checked.
+- **Konami's Amidar (1982) and Video Hustler (1981).** No copy check in either genuine program, in static scans and two
+  400,000-frame autoplay runs; Hustler's only protection is its ROM encryption. The Spanish Amidar bootlegs are a different
+  case: see [Mandinga](#mandinga-spanish-amidar-bootlegs-1982) and [docs/mandinga.md](docs/mandinga.md#konamis-own-amidar-and-video-hustler).
 
 ---
 
@@ -1042,8 +1084,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   The power-up hit on a genuine board was seen only with a blank NVRAM. Whether the hidden copyright shows on a real
   monitor was not tested.
 - TCRF: TCRF does not allow automated or AI access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
-  Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss or the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action), so "not found in the sources
+  Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga and the easter eggs, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the

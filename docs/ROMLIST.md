@@ -196,7 +196,7 @@ separate 68705 dump in the MAME set.
 
 ## 5. Later games from other makers (added November 2026)
 
-Not on the 8080 board; each has its own doc and demo. MAME 0.285 with 0.277 sets.
+Not on the 8080 board; each has its own doc (and, apart from the 1985–86 pages, a demo). MAME 0.285 with 0.277 sets.
 
 | Game | Sets | Doc |
 |---|---|---|
@@ -211,6 +211,12 @@ Not on the 8080 board; each has its own doc and demo. MAME 0.285 with 0.277 sets
 | Gyruss (Konami, 1983) | ★ `gyruss` (the demo needs only this); `gyrussce` (Centuri); bootlegs `venus`, `gyrussb` (MAME: "bootleg?"); all in `gyruss.zip` in a merged set | [konami-gyruss.md](konami-gyruss.md) |
 | Elevator Action (Taito, 1983) | ★ `elevator` and ★ `elevatorb` (the demo needs both; in a merged set `elevatorb` is inside `elevator.zip`), `elevatora`; needs the device ROM `m68705p5` | [taito-elevator-action.md](taito-elevator-action.md) |
 | Popeye (Nintendo, 1982) | `popeye`, `popeyeu`, `popeyef`, `popeyej`, `popeyejo`; bootlegs ★ `popeyebl`, ★ `popeyeb2`, `popeyeb3`; kit `popeyehs` | [nintendo-popeye.md](nintendo-popeye.md) |
+| Mandinga (Spanish Amidar bootlegs, 1982) | `mandingac`, `mandingarf`, `mandinga`, `mandingag`, `mandingaeg`, `mandinka`, `amidars`, `amidar` (merged sets keep the clones inside `amidar.zip`) | [mandinga.md](mandinga.md) |
+| Return of the Invaders (Taito, 1985) | `retofinv`; bootlegs `retofinvb`, `retofinvb1`, `retofinvb2`, `retofinvb3`, `retofinvbv` (all in `retofinv.zip` in a merged set) | [return-of-the-invaders.md](return-of-the-invaders.md) |
+| Tiger Heli (Toaplan / Taito, 1985) | `tigerh`, `tigerhj`; bootlegs `tigerhb1`, `tigerhb2`, `tigerhb3`, `tigerhb4` | [tiger-heli.md](tiger-heli.md) |
+| Choplifter (Sega, 1985) | `choplift`, `chopliftu`, `chopliftbl` (one merged zip, `choplift.zip`) | [choplifter.md](choplifter.md) |
+| Arkanoid (Taito, 1986) | `arkanoidjb` (the set every address is read in), `arkanoid`, `arkanoiduo`, `arkanoidu`, `arkanoidj`, `arkanoidja`, `arkanoidpe`, `arkatour`, `arkatour2`; bootlegs `arkanoidjbl`, `arkanoidjbl2`, `ark1ball`, `arkangc`, `arkangc2`, `arkblock`, `arkbloc2`, `arkbloc3`, `block2`, `arkgcbl`, `arkgcbla`, `paddle2`, `arkatayt`, `arktayt2`; `arkaboot` lacks two Z80 files | [arkanoid.md](arkanoid.md) |
+| Super Speed Race Junior (Taito, 1985) and Fire One (Exidy, 1979) | `ssrj`; `fireone` | [easter-eggs.md](easter-eggs.md) |
 
 ---
 
