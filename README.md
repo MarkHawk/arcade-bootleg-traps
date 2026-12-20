@@ -1,8 +1,8 @@
-# Bootleg boards that gave away free games: hidden anti-piracy traps in 1979–84 arcade code
+# Bootleg boards that gave away free games: hidden anti-piracy traps in 1979–86 arcade code
 
-Some 1979–84 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
+Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers seventeen arcade games from 1979 to 1984 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
