@@ -25,6 +25,7 @@ It covers seventeen arcade games from 1979 to 1986 (plus Hoei's Mayday, a rework
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) |
+| [**Arkanoid**](docs/taito-arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
 `scripts/verify.py` (Taito) and `atari/verify_atari.py` (Atari), and every free-credit trap is shown working in an
@@ -43,13 +44,17 @@ Which of these were published before, and which weren't found in the sources che
 
 ## The makers in brief
 
-**Taito (1979–83).** Lunar Rescue's trap is armed by an altered copyright line: in the emulator, a genuine Taito set
+**Taito (1979–86).** Lunar Rescue's trap is armed by an altered copyright line: in the emulator, a genuine Taito set
 switches the trap off a few seconds after power-up, and a set with the copyright changed leaves it live. Part II's is armed by a missing
 ground link on the board. Interpretation: both look designed to work only on copied boards.
 By 1983 **Elevator Action** moves the check into a microcontroller. It answers a heartbeat and supplies code, and a
 failed ROM sum earns a visible mark (the "8"), not free play. Interpretation: the "8" reads like a fault code for
 whoever services the board, not a punishment for the player. The alternative, a marker that only the maker would know
 to look for, fits too.
+
+By 1986 **Arkanoid** has the check in plain Z80 code beside its MCU test: two copies of the same 109 bytes, compared
+at boot, with credits and score as the penalty. Interpretation: it sits on the code a bootlegger must change to drop the MCU;
+every bootleg that did so defused it.
 
 **Atari (1980).** **Asteroids Deluxe** (the first two revisions) quietly gives away 2 credits at random game overs once
 its copyright line has been changed, and **Centipede** adds credits at every game start on a board without a genuine
@@ -532,6 +537,34 @@ is the on-screen accusation.
 
 Full details: [docs/konami-time-pilot-84.md](docs/konami-time-pilot-84.md).
 
+## Arkanoid (Taito, 1986)
+
+Arkanoid's Z80 streams its own ROM to a 68705 [MCU](#terms-used) at power-on and checks two replies ("BAD HARDWARE" if
+wrong). The code that does this, with its error handling and message, is **109 bytes at `$034E-$03BA`, and a second copy
+of the same 109 bytes sits at `$03EC-$0458`**. In every path traced in MAME, the second copy never executes. After the MCU
+test passes, the Z80 compares the two copies. If they differ, it copies its **refresh register** (a free-running counter)
+into the credit counter and into two score addends. In MAME, with one comparison read poked to force a mismatch
+(labelled), the board **starts with spendable credits and no coin**, the CREDIT display shows a corrupt digit, and two
+bricks score 2,379,720 points against 160 in a paid control. Interpretation: the check sits on exactly the code a pirate
+has to change to remove the MCU.
+
+Of the 14 bootlegs available, **none kept the check passing by making the same edits to both copies**. Three that kept
+the MCU left both copies alone, nine changed only the first copy and replaced the comparison, and the two Tayto sets kept
+the comparison loop and removed the branch that acts on a mismatch. So every bootleg that removed the MCU also defused
+the check; whether the bootleggers knew its credit and score effects is open. None of the 22 runnable sets trips it
+unpoked. MAME's driver notes that several bootleg edits look made "to bypass the checksums" (Stephh); the duplicate
+comparison and its writes were not found in the sources checked. A second finding, about MAME's substitute MCU for Beta
+and `ark1ball`, is on [the doc page](docs/taito-arkanoid.md#the-substitute-mcu-in-beta-and-ark1ball).
+
+<img src="docs/img/arkanoid-credit-pair.gif" width="720" alt="Arkanoid, older Japanese set, two copies side by side: on the left the game is at GAME OVER with score 00 and no credit; on the right, after one comparison read is poked, the same inputs have started a game and the score reads 2,379,720">
+
+*Left: genuine `arkanoidjb`, natural. Right: the same set, ROMs unedited, with one read poked: at frame 545 the first byte the
+comparison reads from the first copy (`$034E`) is returned as `$20` instead of `$21`. No coins; Start 1 held for eight frames
+from frame 1450. The left board stays in attract. The right board has credit `$5C` from the refresh register, starts a game
+and shows 2,379,720 at frame 2540; a paid control with the same inputs and nothing poked had 160 at frame 2500.*
+
+Full details, including the bootleg-by-bootleg table: [docs/taito-arkanoid.md](docs/taito-arkanoid.md).
+
 ---
 
 ## It worked on real bootlegs
@@ -576,6 +609,9 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | Venus (`venus`) | Gyruss | removed the branch after 20 ROM checks, set the state checks to constants, matched the screen checks to its own "1983"; missed a sound number taken from the "9" of "1983" | protection removed: no check acts; mid-distance kills are silent ([details](docs/konami-gyruss.md#venus-every-check-handled-except-a-sound-number)) |
 | `gyrussb` (MAME: "bootleg?") | Gyruss | kept every check; a 17-byte patch, balanced so the ROM test passes, makes the difficulty rise by 3 per stage instead of 1 | nothing tripped |
 | `elevatorb` | Elevator Action (`elevator`) | MCU answers stored in an added ROM, all checks patched out | protection removed (one side effect: garbled graphics, seen once in natural play in MAME) |
+| `arkanoidjbl`, `arkanoidjbl2` (Beta), `ark1ball` | Arkanoid (older Japan) | kept an MCU (a copy of Taito's firmware, or MAME's substitute); both copies of the duplicate block untouched | nothing tripped; the substitute MCU differs in boot check and ball speed |
+| `arkangc`, `arkblock`, `arkgcbl`, `arkangc2`, `arkbloc2`, `arkbloc3`, `arkgcbla`, `block2`, `paddle2` | Arkanoid | no MCU; first copy replaced with their own start-up code, comparison replaced | **dodged**: the credit and score writes are skipped |
+| `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
 
 So two bootlegs outside Taito's family tripped a check in MAME: Mr. Du!, which pays out, and Atlant Olimpic, which freezes. The
 rest dodged the checks, removed them, or never touched what they guard. None of Defender's thirteen bootlegs in MAME
@@ -802,6 +838,10 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Battlezone: the board with "ATARO" is a simulation (no bootleg in MAME changed the copyright). The credit count is
   read from RAM, because the game doesn't show it; the 100,000-point run poked the score to 99,000, and the kill after
   it was the game's own.
+- Arkanoid: MAME 0.285. The credit and score effects are shown with one comparison read poked (ROMs unedited), because
+  no unpoked set trips the check. `arkaboot` could not be run (two Z80 files not in the collection) and the newer
+  Tournament set never reached the comparison. The substitute-MCU findings are about MAME's `515d77b6` image, not about
+  Beta's or `ark1ball`'s own chips.
 - Red Baron: no bootleg in MAME; both checks forced in MAME on the genuine set. The POKEY runs poked the arming byte
   `$0174` to 01 and forced either the check's result or RANDOM (`$18` in play; that run's fail was the game's own).
   The copyright run changed ROM byte `$32CA` (`$6E` to `$44`) in MAME's memory and poked the score to 5,000 in each
@@ -941,6 +981,15 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   the Z80 side of the MCU link and calls the bootleg's extra ROM a "protection crack";
   [MAME Testers 07399](https://mametesters.org/view.php?id=7399) documents the start-up watchdog reset and its cause, a
   Z80 and MCU deadlock (AJR). TCRF was not checked: TCRF does not allow automated or AI access.
+- **Arkanoid (Taito, 1986)**: MAME's
+  [`arkanoid.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/arkanoid.cpp) documents the MCU link, the
+  regional MCU dumps and the bootleg differences; Stephh's note there ("IMO these changes are made to bypass the
+  checksums") is about the bootlegs' notice edits, and the file says of CRC `515d77b6` that it "came from an unprotected
+  bootleg", without naming the board. The
+  [UKVAC repair discussion](https://www.ukvac.com/forum/threads/need-some-help-on-arkanoid-bootleg.67854/) and
+  [FinalBurn Neo's driver](https://github.com/finalburnneo/FBNeo/blob/master/src/burn/drv/taito/d_arkanoid.cpp) cover the
+  boot countdown and Paddle 2's reply. None describes the duplicate comparison. TCRF was not checked: TCRF does not
+  allow automated or AI access.
 - **Space Invaders Part II's board check:** its reset was identified by repairers in 2022, as a guard against
   ROM-swap upgrades, with the patch to remove it
   ([Arcade Museum forum](https://forums.arcade-museum.com/threads/taito-3-board-space-invaders-part-2-bad-shifter-causes-resets.504475/),
@@ -979,6 +1028,8 @@ Tempest and Millipede; only the accusation and its particular effects (lives, sc
 For Atari's Gravitar and Black Widow: that neither has a copy check, and Black Widow's unused `ZATLIS`/`ZATLIC`.
 For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire,
 the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
+For Arkanoid: the second 109-byte copy and its comparison, the refresh-register writes into the credits and score
+addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
 better is scored. For Red Baron: its POKEY check and reboot, and its copyright sum folded into the buffer swap, both
 armed from the high-score table.
@@ -1000,6 +1051,7 @@ armed from the high-score table.
   [`williams.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midway/williams.cpp),
   [`williams_m.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midway/williams_m.cpp),
   [`gyruss.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/konami/gyruss.cpp),
+  [`arkanoid.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/arkanoid.cpp),
   [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp)), for memory maps, inputs,
   POKEY behaviour and the protection hardware; MAME commit
   [16a0695af](https://github.com/mamedev/mame/commit/16a0695afe88108dc69edcde75f39aa2057d7de4), which swapped the names

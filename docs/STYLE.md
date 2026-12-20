@@ -94,6 +94,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/taito-elevator-action.md` | game |
 | `docs/konami-time-pilot-84.md` | game |
 | `docs/atari-red-baron.md` | game |
+| `docs/taito-arkanoid.md` | game |
 | `docs/bootleg-results.md` | research |
 | `docs/easter-egg-travelled.md` | research |
 | `docs/kick-me-hunt.md` | research |
