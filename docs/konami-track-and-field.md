@@ -131,6 +131,8 @@ Konami kept all six in every version and updated the constants each time the tex
 
 ## Konami's ownership signature
 
+**Previously known (cmonkey, UKVAC, 2016):** the trigger for the ownership mark. See the [eggs table](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#eggs-table).
+
 The same games carry a hidden message, first published by cmonkey on the UKVAC forum in July 2016 ("TnF/Hyper
 Sports initial entry Easter Eggs"). With every DIP switch On (which includes free play) and a 4-player game whose
 players register as ISI, HAR, A·L and ABO, the name-entry screen shows "©KONAMI 1983" and the game stops

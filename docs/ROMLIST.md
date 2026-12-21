@@ -216,7 +216,6 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 pages
 | Tiger Heli (Toaplan / Taito, 1985) | `tigerh`, `tigerhj`; bootlegs `tigerhb1`, `tigerhb2`, `tigerhb3`, `tigerhb4` | [tiger-heli.md](tiger-heli.md) |
 | Choplifter (Sega, 1985) | `choplift`, `chopliftu`, `chopliftbl` (one merged zip, `choplift.zip`) | [choplifter.md](choplifter.md) |
 | Arkanoid (Taito, 1986) | `arkanoidjb` (the set every address is read in), `arkanoid`, `arkanoiduo`, `arkanoidu`, `arkanoidj`, `arkanoidja`, `arkanoidpe`, `arkatour`, `arkatour2`; bootlegs `arkanoidjbl`, `arkanoidjbl2`, `ark1ball`, `arkangc`, `arkangc2`, `arkblock`, `arkbloc2`, `arkbloc3`, `block2`, `arkgcbl`, `arkgcbla`, `paddle2`, `arkatayt`, `arktayt2`; `arkaboot` lacks two Z80 files | [arkanoid.md](arkanoid.md) |
-| Super Speed Race Junior (Taito, 1985) and Fire One (Exidy, 1979) | `ssrj`; `fireone` | [easter-eggs.md](easter-eggs.md) |
 
 ---
 
