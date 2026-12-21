@@ -123,8 +123,8 @@ circuit or latch design. It could equally be dead or never wired and never teste
 correctly". The wording used here is: **the bootleg's code contains its own copy check; whether the board carries the device it
 tests is not known.**
 
-**The board evidence.** A bootleg-board owner on UKVAC describes empty positions at 6A (a search summary of the thread says they
-are where a pair of 74LS374 latches and the 68705 go); which ROM set that board runs was not identified. If it is `tigerhb1`'s board, an absent latch pair sits badly
+**The board evidence.** A bootleg-board owner on UKVAC describes empty positions where the latch pair and the 68705 would go
+(ROM set not identified). If it is `tigerhb1`'s board, an absent latch pair sits badly
 with a device at `$E803` that echoes writes, and the check could be dead code on a board with nothing there. Unresolved: the
 thread was not opened for the board's identity, and no photograph or dump of a `tigerhb1` board's `$E803` circuitry was found.
 

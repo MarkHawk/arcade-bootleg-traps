@@ -13,9 +13,7 @@ numbers count from reset.
 **Already published.** MAME's [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp)
 notes that the genuine MCU is dumped, that the bootleg MCU is a "clean room" reimplementation that is "not 100%
 functional (flip screen does not work)", and that with the flip DIP on, "the game hangs when starting a game". The
-driver also says the staff names were found "by some digging" in the ROM. Arcade History says UPL and Comix did the
-outsourced work and the Japanese staff appear on screen, and the Arcade Database says Taito omitted UPL; neither
-describes the check below.
+driver also says the staff names were found "by some digging" in the ROM. It does not describe the check below.
 
 **What this adds**, read in the code and run in MAME:
 
@@ -27,8 +25,8 @@ describes the check below.
   those bytes put back in `retofinvb1`, the free lives return.
 - The 68705 does lighter work than in Elevator Action: a boot reply, the starting lives, a state round trip. A bootleg
   MCU answers them with constants and a brute-force search, and cannot answer the flip case.
-- The ROM also holds the names of four people, drawn only after a **button combination in attract mode**. UPL, who
-  developed the game, is not credited on screen.
+- The ROM also holds the names of four people, drawn only after a **button combination in attract mode**; normal
+  play never shows them.
 
 <img src="img/retofinv-trap-pair.gif" width="720" alt="Return of the Invaders, genuine on the left and a copy with the copyright text changed on the right, same inputs: both lose a life at the same moment, but afterwards the genuine side shows one spare ship and the changed side still shows two">
 
@@ -62,7 +60,7 @@ credits and stage flow looked the same in a RAM diff of `$9920-$995F`; only live
 
 Interpretation: a "profit" trap, aimed at the operator's takings. The shape (a check unrelated to the MCU, a long delay,
 and the effect in a different routine) is like the delayed checks in Taito's Elevator Action; that comparison rests on
-behaviour, not on shared code, and UPL, who are said to have developed the game, may not have been Taito's own team.
+behaviour, not on shared code.
 
 ## The 68705's three exchanges
 
@@ -105,7 +103,7 @@ With default DIPs the exchange matched the genuine MCU in all 39 bus events logg
 ## Hidden staff credits
 
 The game's main ROM holds four lines that nothing in normal play shows: **NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA
-and COMIX LTD. 1985**. UPL is not named anywhere on screen. Another block holds "Programed by NAKAKUMA AKIRA V 1.0
+and COMIX LTD. 1985**. Another block holds "Programed by NAKAKUMA AKIRA V 1.0
 (85.3.15)": only the surname is read (the main code compares it with `$7B00` to hook in a diagnostic ROM, as MAME's
 driver notes). The strings are identical in all six sets; the bootlegs kept the routine byte for byte.
 
@@ -128,11 +126,6 @@ with Service 1 and Tilt pulsed. The strings were read at frames 989 (`retofinv`)
 
 *Genuine `retofinv` in MAME, from a replayed recording of real inputs (six inputs held at frames 500 to 559, then 2P Start
 kept held); nothing poked. The credits appear at frame 989. The captions follow the recorded schedule. The recording is not committed.*
-
-Interpretation: Arcade History's mention of a "small code change" most likely describes a patch of this kind. A copy with
-`jp $1DD4` in place of the three bytes at `$1DAE` (and `$5FF0` changed to keep the boot sum) shows the same screen at the
-first attract change with no input (patched copy, labelled). That patch sits in `$0000-$1FFF`, so the rolling sum above
-would catch it.
 
 ## In MAME
 
@@ -165,8 +158,6 @@ Published, and not claimed here:
 - MAME's [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp): the genuine MCU
   dump, the bootleg MCU as a "clean room" reimplementation without a working flip screen, the hang with the flip DIP
   on, the diagnostic-ROM hook, and the staff names found in the ROM.
-- Arcade History (UPL and Comix did the outsourced work, with the Japanese staff shown on screen) and the Arcade
-  Database (Taito omitted UPL): neither gives a trigger for the staff names.
 - [recreativas.org](https://www.recreativas.org/return-of-the-invaders-14794-videodens): the Video Dens version's
   copyright changed to its own name. It does not mention a check or an effect.
 - Set listings: [Arcade Database](https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=retofinv&search_id=),
@@ -192,4 +183,4 @@ allow automated or AI access.
   not tried by hand.
 - The bootleg MCU's stall is measured with one DIP setting. Injected commands after boot got no reply from it, so a
   full comparison of its answers with the genuine MCU's was not possible.
-- Whether UPL, Comix or Taito's own team wrote the checks is not known.
+- Who wrote the checks is not known.

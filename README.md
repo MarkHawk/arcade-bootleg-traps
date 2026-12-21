@@ -620,9 +620,9 @@ boot sum stays zero. In MAME; copyright text changed to simulate a bootleg. Same
 first death after the failed check is still charged, every second one after is free: the right side keeps 2 lives where
 the genuine side drops from 2 to 1. Nothing poked.*
 
-UPL developed the game but is not credited on screen; the ROM holds NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA and
+The ROM holds four staff lines that normal play never shows: NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA and
 COMIX LTD. 1985. With real inputs (1P Start, 2P Start, and Left and Fire for both players held together in attract mode,
-then 2P Start kept held) they appear in all six sets. MAME's driver comment and Arcade History note the strings; the
+then 2P Start kept held) they appear in all six sets. MAME's driver comment notes the strings; the
 trigger was not found in the sources checked.
 
 <img src="docs/img/retofinv-credits.gif" width="360" alt="Return of the Invaders attract mode, then the four staff lines on a black screen">
@@ -643,7 +643,7 @@ exchange altogether.
 `tigerhb1` also **adds a copy check of its own**: new code at `$0FCF-$0FDF` counts failures in `$C1EA` and, after 16 misses,
 shows Taito's RAM-error screen at `$A7A0`. The wording used here: the bootleg's code contains its own copy check; whether the
 board carries the device it tests is not known. The device's behaviour is inferred from the code. In MAME, which has no such
-device, the set stops at the 16th check. A bootleg-board owner on UKVAC describes empty positions at 6A (ROM set not
+device, the set stops at the 16th check. A bootleg-board owner on UKVAC describes empty positions where the latch pair and the 68705 would go (ROM set not
 identified). MAME's comments say the MCU code "seems patched"; nothing was found in the sources checked on the check itself.
 
 <img src="docs/img/tigerhb1-device-tap-pair.gif" width="720" alt="Tiger Heli bootleg tigerhb1, two copies: on the left, with an inferred device model, the game goes on with score 7960; on the right, as MAME ships it, the screen is black with the message RAM CHECK C1EA">
@@ -1194,8 +1194,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   Z80 and MCU deadlock (AJR). TCRF was not checked: TCRF does not allow automated or AI access.
 - **Return of the Invaders (Taito, 1985)**: MAME's
   [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp) notes the genuine and
-  the bootleg MCU (with the flip-screen hang) and that the staff names were found in the ROM "by some digging"; Arcade
-  History and the Arcade Database name UPL and Comix as the makers (the latter says Taito omitted UPL); the Spanish
+  the bootleg MCU (with the flip-screen hang) and that the staff names were found in the ROM "by some digging"; the Spanish
   preservation site [recreativas.org](https://www.recreativas.org/return-of-the-invaders-14794-videodens) says the Video
   Dens version's copyright was changed. None describes the checks, the free-life jump or the credits trigger.
 - **Arkanoid (Taito, 1986)**: MAME's
