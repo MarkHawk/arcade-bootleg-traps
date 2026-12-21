@@ -9,7 +9,7 @@ the notice describe different dates.
 
 ## In short
 
-**Egg label:** ★ New trigger (the court opinion and Atari Compendium describe the notice after an abnormal button sequence; the buttons and the hand condition were not published). Stand + Cancel held as a hand of two pair or better is scored.
+**★ New trigger (the court opinion and Atari Compendium describe the notice after an abnormal button sequence; buttons and hand not published):** Stand + Cancel held as a hand of two pair or better is scored. See the [eggs table](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#eggs-table).
 
 **Already published.** The 1986 Andrews opinion credits Robert Battaglia with encoding
 the hidden notice in autumn 1981. It describes an abnormal button sequence and accepts
