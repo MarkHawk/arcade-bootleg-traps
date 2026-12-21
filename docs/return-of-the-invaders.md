@@ -102,6 +102,8 @@ With default DIPs the exchange matched the genuine MCU in all 39 bus events logg
 
 ## Hidden staff credits
 
+**★ New egg (names known only as ROM text, MAME driver):** the hidden staff credits screen and its trigger.
+
 The game's main ROM holds four lines that nothing in normal play shows: **NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA
 and COMIX LTD. 1985**. Another block holds "Programed by NAKAKUMA AKIRA V 1.0
 (85.3.15)": only the surname is read (the main code compares it with `$7B00` to hook in a diagnostic ROM, as MAME's

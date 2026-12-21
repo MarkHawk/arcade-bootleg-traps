@@ -20,8 +20,21 @@ and Exidy's Fire One (1979). MAME 0.285, ROMs from 0.277 sets. Hex is written wi
   entries only work if **Button 2 is held through the check after the initials are entered**.
 - Proof for both is **a recording of legitimate inputs, assembled by script** (see below). Playback pokes nothing. Neither
   has been done by hand yet.
-- Already published: `history.dat` gives Super Speed Race Junior's ROM address only, and the Atari Compendium has Fire One's
-  message text. The bump-count trigger, the Button 2 condition and the TMI trigger were not found in the sources checked.
+- Already published: `history.dat` gives Super Speed Race Junior's ROM address only (context, not the egg), and the
+  Atari Compendium lists Fire One's messages. The bump-count trigger, the Button 2 condition and the TMI trigger were not found
+  in the sources checked.
+
+An egg here is something a player's action triggers; ROM text, a dat-file address or a driver comment is context, not the egg.
+**New egg** means no earlier report of it appearing in play; **New trigger** means it was reported before but its steps were
+never published or were incomplete; **Known** means the steps were published.
+
+| Game | Egg | Egg status | What was known before, and where |
+|---|---|---|---|
+| Super Speed Race Junior | DEVELOPMENT STAFF roll | **★ New egg** (limited search) | the text's address only (`history.dat`; the Arcade Database repeats it with the names) |
+| Fire One | DBR, TZM, SKO, SKT greetings | **★ New trigger** (limited search) | the messages are listed on the Atari Compendium as initials messages, with no Button 2 hold |
+| Fire One | TMI production credits | **★ New trigger** (limited search) | the credits text is listed on the Atari Compendium; the TMI entry and the Button 2 hold are not given. The cautious label: the Compendium page was not re-read, so a report of the credits appearing in play cannot be ruled out |
+| Fire One | DOG, CAT, COW, GOD, RAT, DEI, SEX and the rude-word jokes | **Known** | listed on the Atari Compendium with initials entry as the trigger (not replayed here except DOG) |
+| Return of the Invaders | hidden staff credits | **★ New egg** | the names as ROM text only (MAME driver); see [its page](return-of-the-invaders.md#hidden-staff-credits) |
 
 <img src="img/ssrj-staff-roll.gif" width="360" alt="Super Speed Race Junior game-over screen with the DEVELOPMENT STAFF roll scrolling up: PRODUCE Junji Yarita, HARD WARE Akira Iwai, SOFT WARE Hiroshi Tina, Takashi Kuriyama, Johnny Ankoba, SOUND Naoto Yagishita, Hisayoshi Ogura">
 
