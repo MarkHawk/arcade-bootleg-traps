@@ -12,8 +12,7 @@ numbers count from reset.
 
 **Already published.** MAME's [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp)
 notes that the genuine MCU is dumped, that the bootleg MCU is a "clean room" reimplementation that is "not 100%
-functional (flip screen does not work)", and that with the flip DIP on, "the game hangs when starting a game". The
-driver also says the staff names were found "by some digging" in the ROM. It does not describe the check below.
+functional (flip screen does not work)", and that with the flip DIP on, "the game hangs when starting a game". It does not describe the check below.
 
 **What this adds**, read in the code and run in MAME:
 
@@ -25,8 +24,6 @@ driver also says the staff names were found "by some digging" in the ROM. It doe
   those bytes put back in `retofinvb1`, the free lives return.
 - The 68705 does lighter work than in Elevator Action: a boot reply, the starting lives, a state round trip. A bootleg
   MCU answers them with constants and a brute-force search, and cannot answer the flip case.
-- The ROM also holds the names of four people, drawn only after a **button combination in attract mode**; normal
-  play never shows them.
 
 <img src="img/retofinv-trap-pair.gif" width="720" alt="Return of the Invaders, genuine on the left and a copy with the copyright text changed on the right, same inputs: both lose a life at the same moment, but afterwards the genuine side shows one spare ship and the changed side still shows two">
 
@@ -100,34 +97,7 @@ the MCU **stalls from frame 706 to frame 2081 (about 23 s)**, then answers with 
 lives, stage 1 and flip on. MAME's note says the game "hangs"; in MAME it continues after about 23 s with those values.
 With default DIPs the exchange matched the genuine MCU in all 39 bus events logged.
 
-## Hidden staff credits
-
-**★ New egg (names known only as ROM text, MAME driver):** the hidden staff credits screen and its trigger.
-
-The game's main ROM holds four lines that nothing in normal play shows: **NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA
-and COMIX LTD. 1985**. Another block holds "Programed by NAKAKUMA AKIRA V 1.0
-(85.3.15)": only the surname is read (the main code compares it with `$7B00` to hook in a diagnostic ROM, as MAME's
-driver notes). The strings are identical in all six sets; the bootlegs kept the routine byte for byte.
-
-**Trigger, with real inputs, in all six sets:**
-
-1. In attract mode, hold **1P Start, 2P Start, P1 Left, P1 Fire, P2 Left and P2 Fire** together for a moment (the test
-   held them from frame 500 to 559). The routine at `$04BA` checks all six at once, and the key `$9969-$996A = AA 55`
-   is stored a frame later (frame 503 in the run).
-2. **Keep 2P Start held**, with Left, Right and Fire released on both players. At the next attract screen change the routine
-   at `$1DAE` clears the screen and prints the four lines for the length of that screen's delay. If 2P Start is not held
-   at that moment the key is spent and nothing shows.
-
-In MAME no memory is poked. The inputs came from a Lua script held through MAME's own recording and replay; the
-recording replays to the same read at frame 989 and a no-input control shows nothing. A tap on the tile RAM of both CPUs
-caught a planted "KODERA" and the real combination, and caught nothing in three minutes of plain attract or of attract
-with Service 1 and Tilt pulsed. The strings were read at frames 989 (`retofinv`), 986 (`retofinvb`, `retofinvb1`) and 951
-(`retofinvb2`, `retofinvb3`, `retofinvbv`).
-
-<img src="img/retofinv-credits.gif" width="360" alt="Return of the Invaders attract mode, then the four staff lines NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA and COMIX LTD. 1985 on a black screen">
-
-*Genuine `retofinv` in MAME, from a replayed recording of real inputs (six inputs held at frames 500 to 559, then 2P Start
-kept held); nothing poked. The credits appear at frame 989. The captions follow the recorded schedule. The recording is not committed.*
+The hidden staff credits are documented in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#return-of-the-invaders-taito-1985).
 
 ## In MAME
 
@@ -151,7 +121,6 @@ By hand, through `scripts/mame.sh` with a ROM folder holding the sets:
 1. Edit a copy of `retofinv` (build it with `scripts/patchzip.py`, one folder on the ROM path) so the five TAITO tiles read
    "VIDEO", fixing the boot sum with one byte at `$5FF0`. Play both sides with the inputs in the caption and watch `$9928`.
 2. For the bootleg case, put `C3 27 20` at `$206B` in `retofinvb1` and poke the rolling-sum pointer at `$9814` as above.
-3. For the credits, hold the six inputs for 60 frames in attract and keep 2P Start held.
 
 ## Prior art and sources checked
 
@@ -159,7 +128,7 @@ Published, and not claimed here:
 
 - MAME's [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp): the genuine MCU
   dump, the bootleg MCU as a "clean room" reimplementation without a working flip screen, the hang with the flip DIP
-  on, the diagnostic-ROM hook, and the staff names found in the ROM.
+  on, and the diagnostic-ROM hook.
 - [recreativas.org](https://www.recreativas.org/return-of-the-invaders-14794-videodens): the Video Dens version's
   copyright changed to its own name. It does not mention a check or an effect.
 - Set listings: [Arcade Database](https://adb.arcadeitalia.net/dettaglio_mame.php?game_name=retofinv&search_id=),
@@ -167,10 +136,8 @@ Published, and not claimed here:
   [Games Database](https://www.gamesdatabase.org/mame-rom/retofinv).
 
 Not found in the sources checked: the TAITO tile check, the rolling ROM sum, the free-life jump at `$206B`, the
-bootleggers' NOP, the `$3B` boot sum, the lives-from-MCU path, the brute-force round trip, and the button combination
-for the staff credits. Sources checked: MAME's driver comments, the set listings above, recreativas.org, three web
-searches (a copyright check, a slow ROM check, free lives or `$206B`; with TCRF excluded) and a search for a cheat entry
-that shows the credits (a cheat file credit list names the game with no contents). TCRF was not checked: TCRF does not
+bootleggers' NOP, the `$3B` boot sum, the lives-from-MCU path, and the brute-force round trip. Sources checked: MAME's driver comments, the set listings above, recreativas.org, three web
+searches (a copyright check, a slow ROM check, free lives or `$206B`; with TCRF excluded). TCRF was not checked: TCRF does not
 allow automated or AI access.
 
 ## Caveats
@@ -181,8 +148,6 @@ allow automated or AI access.
   the real pass is about 50 minutes of play, from the sampled rate. The `$980E` poke case is labelled as such above.
 - Scripted play only: one bot, a few phases. One run kept the bot alive at 1 life for over 10,000 frames; reruns with
   shifted phases did not, which is put down to the bot's timeline, not the flag.
-- The credits trigger is a recorded run of real inputs; the recording is not committed. The six-input combination was
-  not tried by hand.
 - The bootleg MCU's stall is measured with one DIP setting. Injected commands after boot got no reply from it, so a
   full comparison of its answers with the genuine MCU's was not possible.
 - Who wrote the checks is not known.

@@ -1,12 +1,12 @@
-# Bootleg boards that gave away free games: hidden anti-piracy traps in 1979–86 arcade code
+# Bootleg boards that gave away free games: hidden anti-piracy traps and ownership marks in 1979–86 arcade code
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-one arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-one arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
-**★ New** marks findings not found in the earlier accounts checked. **New research** marks work on a previously known check. An *Easter egg* is something a player's action triggers; text in a ROM dump, an address in a dat file or a driver comment is not an egg, and is only context. **★ New egg** marks an egg with no earlier report of it appearing in play. **★ New trigger** marks an egg reported in play before, but whose steps were never published, or were wrong or incomplete. Each carries a bracketed note on what was known before. All the tests here are in emulation, not on arcade boards. See [Prior art](#prior-art) and [Caveats](#caveats).
+**★ New** marks findings not found in the earlier accounts checked. **New research** marks work on a previously known check. Ownership marks are hidden notices that prove whose code it is. All the tests here are in emulation, not on arcade boards. See [Prior art](#prior-art) and [Caveats](#caveats).
 
 | Game | Maker | Year | What the protection does | What the bootlegs did | Demo | Prior art / new discoveries |
 |---|---|---|---|---|---|---|
@@ -24,11 +24,11 @@ It covers twenty-one arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) | Previously known: the protection device. **★ New:** the three software checks and how the bootlegs handled them. |
 | [**Mandinga**](docs/mandinga.md) (Spanish Amidar bootlegs) | bootleggers (Konami's Amidar) | 1982 | Konami's own Amidar and Video Hustler have no copy check; the bootleg boot ROM adds one | `mandingac` and `mandingarf` sum their own on-screen text: one changed title letter restarts the board about every 10 frames in MAME | [GIF](#mandinga-spanish-amidar-bootlegs-1982) | **★ New:** the boot ROM's checksum of the on-screen text (limited search). Footnote only: a bonus-credit hook whose effect on real hardware is unknown. |
-| [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) | Previously known: earlier Konami checks, and the hidden "©KONAMI 1983" egg with its steps (cmonkey, UKVAC, 2016). **★ New:** the game counters, permanent arming and the Atlant Olimpic failure. |
+| [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) | Previously known: earlier Konami checks, and the hidden "©KONAMI 1983" ownership mark with its steps (cmonkey, UKVAC, 2016). **Previously known (cmonkey, UKVAC, 2016):** its trigger. **★ New:** the game counters, permanent arming and the Atlant Olimpic failure. |
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) | Previously known: ROM checks and the Venus patch (2015). **★ New:** the fuller list of checks, free play and the missing Venus sound (see Prior art about the unchecked 2015 attachment). |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) | Previously known: the MCU and the bootleg crack. **★ New:** the code it supplies, the '8' and the bootleg's graphics glitch. |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) | Previously known: sabotage in earlier games. **★ New:** the accusation, screen flip, control swap and lost lives in '84 (limited search). |
-| [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) | Previously known: the MCU, the bootlegs, and the staff names as ROM text (MAME driver). **★ New:** the TAITO text check and slow ROM sum that make every second life free, the bootleggers' NOP. **★ New egg (names known only as ROM text, MAME driver):** the hidden staff credits screen and its trigger. |
+| [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) | Previously known: the MCU and the bootlegs. **★ New:** the TAITO text check and slow ROM sum that make every second life free, the bootleggers' NOP. |
 | [**Tiger Heli**](docs/tiger-heli.md) | Toaplan / Taito | 1985 | three 68705 checks: a power-on test, a random check that arms a delayed sound-CPU reset, and a data round trip that stops "1UP" blinking | four bootlegs dealt with all three; `tigerhb1` added a copy check of its own that halts it at the 16th miss in MAME | [GIF](#tiger-heli-toaplan--taito-1985) | Previously known: the 68705 and MAME's "seems patched" comments. **New research:** how each bootleg handles the three checks. **★ New:** `tigerhb1`'s own copy check (limited search). |
 | [**Choplifter**](docs/choplifter.md) | Sega | 1985 | an 8751 microcontroller that halts the Z80 and checks its ROM in three layers: a sum (wrong: the game never starts), a CRC (wrong alone: one RAM byte incremented every 1,513 frames) and a data check (wrong: a random jump, then a crash) | Sega's own unprotected build moves the work into Z80 code; the bootleg rewrote it as a short Z80 routine and answers the checks | [GIF](#choplifter-sega-1985) | Previously known: the 8751 hookup (PR #2074, `system1.cpp`) and the 315-5151 decap. **★ New:** what the three check layers do and how the bootleg answers them. |
 | [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) | Previously known: the MCU protection and MAME's substitute MCU (`arkanoid.cpp`). **★ New:** the duplicate-code comparison and its credit and score writes; the bootleg MCU's ball-speed reply. |
@@ -38,8 +38,8 @@ The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo 
 emulator, with the genuine board alongside (Part II's with an input line forced high, Asteroids Deluxe's on a simulated
 bootleg). The eight later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey
 Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua scripts and MAME's debugger: any edited ROM is a copy built from your own set and alone on the ROM path,
-and every run logs the bytes MAME actually loaded. The 1985–86 games, the Mandinga bootlegs and the two easter-egg games
-(Return of the Invaders, Tiger Heli, Choplifter, Arkanoid, Mandinga, Super Speed Race Junior and Fire One) were also run in MAME
+and every run logs the bytes MAME actually loaded. The 1985–86 games and the Mandinga bootlegs
+(Return of the Invaders, Tiger Heli, Choplifter, Arkanoid and Mandinga) were also run in MAME
 0.285, with Lua scripts and recordings that are kept outside this repo for now; their pages say what was poked, patched or forced.
 
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
@@ -129,6 +129,7 @@ alternate frames, takes your lives, or prints an accusation.
 ## Terms used
 
 - **Attract mode:** the demo loop a machine plays when nobody is playing.
+- **Ownership mark:** a hidden notice that proves whose code it is.
 - **Bootleg:** an unauthorised copy of a game or board, often sold under another name.
 - **Checksum (or "sum"):** the total of the bytes in a block of code or data. Change one byte and the total changes, so
   a game can notice that it has been edited.
@@ -279,6 +280,8 @@ side freezes. Nothing is poked. `williams/demo_mayday.sh` makes an equivalent pa
 Full details, including every bootleg and the Mayday sets: [docs/williams-defender.md](docs/williams-defender.md).
 
 ## Draw Poker HI-LO / HI-LO Double Up Joker Poker (M. Kramer, 1980)
+
+**★ New trigger (the court opinion and Atari Compendium describe the notice after an abnormal button sequence; buttons and hand not published):** Stand + Cancel held as a hand of two pair or better is scored. See the [eggs table](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#eggs-table).
 
 The hidden Kramer notice is already published. In M. Kramer Manufacturing Co. v. Andrews,
 783 F.2d 421 (4th Cir. 1986), the court says Robert Battaglia encoded it in autumn 1981,
@@ -610,8 +613,7 @@ round trip, and a ROM checksum at `$4224`.
 brings the free lives back. The Video Dens (Madrid) version, `retofinvbv`, changed the copyright to its own name
 (recreativas.org), so it also fails the TAITO text check. `retofinvb`'s bootleg MCU hard-codes the boot reply, finds the
 round-trip answer by brute force and always answers "flip off"; with the flip DIP set it stalls about 23 s in MAME, then
-continues with 1 life (MAME's note says "hangs"). The ROM also holds four staff credits, drawn after a six-input
-combination in attract mode (below). Not found in the sources checked: the trap, the NOP, or the combination.
+continues with 1 life (MAME's note says "hangs"). Not found in the sources checked: the trap or the NOP.
 
 <img src="docs/img/retofinv-trap-pair.gif" width="720" alt="Return of the Invaders, genuine on the left and a copy with the copyright text changed on the right, same inputs: both lose a life at the same moment, but afterwards the genuine side shows one spare ship and the changed side still shows two">
 
@@ -620,15 +622,7 @@ boot sum stays zero. In MAME; copyright text changed to simulate a bootleg. Same
 first death after the failed check is still charged, every second one after is free: the right side keeps 2 lives where
 the genuine side drops from 2 to 1. Nothing poked.*
 
-The ROM holds four staff lines that normal play never shows: NOBUO KODERA, AKIRA NAKAKUMA, HIKARU KASAHARA and
-COMIX LTD. 1985. With real inputs (1P Start, 2P Start, and Left and Fire for both players held together in attract mode,
-then 2P Start kept held) they appear in all six sets. MAME's driver comment notes the strings; the
-trigger was not found in the sources checked.
-
-<img src="docs/img/retofinv-credits.gif" width="360" alt="Return of the Invaders attract mode, then the four staff lines on a black screen">
-
-*Genuine `retofinv` in MAME, from a replay of real inputs (six held at frames 500 to 559, then 2P Start kept held); nothing
-poked. The credits show at frame 989.*
+The hidden staff credits are documented in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#return-of-the-invaders-taito-1985).
 
 Full details: [docs/return-of-the-invaders.md](docs/return-of-the-invaders.md).
 
@@ -712,21 +706,7 @@ Full details, including the bootleg-by-bootleg table: [docs/arkanoid.md](docs/ar
 
 ## Hidden credits and messages
 
-Some ROMs checked here also hold messages that nothing in normal play shows. [docs/easter-eggs.md](docs/easter-eggs.md)
-covers two of them, with their triggers: **Super Speed Race Junior** (Taito, 1985) draws a hidden DEVELOPMENT STAFF roll at
-the end of a game, only when the credits are 0 and a counter equals exactly 3 (three vehicles each side-bumped exactly
-seven times), and **Fire One** (Exidy, 1979) has a table of high-score initials that show messages, five of which need
-Button 2 held through the check after entry. Both were shown in MAME from recordings of legitimate inputs assembled by
-script (playback pokes nothing; not yet done by hand). Return of the Invaders' staff credits are in
-[its own section](#return-of-the-invaders-taito-1985); Kramer's legend is in [its section](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980).
-
-Egg labels (see the legend under [The short version](#the-short-version)). **Return of the Invaders:** **★ New egg (names known
-only as ROM text, MAME driver):** the staff credits screen and its trigger. **Super Speed Race Junior:** **★ New egg (history.dat gives
-only the text's address) (limited search):** the DEVELOPMENT STAFF roll and its trigger. **Fire One:** the joke codes are
-**Previously known** (listed with initials entry on the Atari Compendium); **★ New trigger (messages listed on the Atari
-Compendium, no Button 2 hold) (limited search):** the DBR, TZM, SKO and SKT greetings need Button 2 held; **★ New trigger
-(credits listed on the Atari Compendium, TMI entry and Button 2 hold not given) (limited search):** the TMI production credits.
-Kramer's notice: **★ New trigger** (above).
+Hidden credits, greetings and jokes that are not anti-copy checks belong in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs). Ownership marks remain here, with player-triggered examples listed in its [eggs table](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#eggs-table).
 
 ## Checked, nothing found
 
@@ -914,11 +894,10 @@ free play, on an edited copy (see Konami below).
    the bytes MAME actually loaded. With the real ROM folder as a second path, MAME rejects the edited file on its
    checksum and silently loads the genuine one; that turned up in the Donkey Kong control runs.
 
-Two side trails: [the "kick me for a free game" story](docs/kick-me-hunt.md), looked for and not found (that search
+Side trails: [the "kick me for a free game" story](docs/kick-me-hunt.md), looked for and not found (that search
 is what turned up Asteroids Deluxe and Centipede; General Computer's own games, Ms. Pac-Man to Quantum, were searched
 too, with the same result), and [the easter egg that travelled](docs/easter-egg-travelled.md),
-Space Invaders' "TAITO COP" in other companies' games, and [hidden credits and messages](docs/easter-eggs.md) in
-Super Speed Race Junior and Fire One.
+Space Invaders' "TAITO COP" in other companies' games.
 
 ## Try it yourself
 
@@ -1030,9 +1009,6 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   `41` to `4F`). The bonus hook was shown in natural play with the lives poked (board counter natural; one seed reached
   board 4), the recording is not committed, and whether it fires on a real board depends on a chip bit that was not
   measured. Konami's Amidar and Video Hustler: no copy check found in static scans and two 400,000-frame autoplay runs.
-- Super Speed Race Junior and Fire One: MAME 0.285, shown from recordings of legitimate inputs assembled by script (coin
-  and Start recorded live; the analogue pedal, steering and paddle positions and the DIP written into the file); playback
-  pokes nothing; neither trigger has been done by hand. The default-DIP staff roll was shown with a counter poked, as a control only.
 - Tiger Heli: MAME 0.285. The wrong answers were forced by a read tap; the delayed flag's consumer was run with poked state
   (its natural trigger not found); the `tigerhb1` runs top up the lives by script, and the device tap is an inferred model.
   `tigerhb4` does not start in MAME. The UKVAC board description is second-hand and the thread's board was not identified.
@@ -1052,7 +1028,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   it was the game's own.
 - Return of the Invaders: MAME 0.285. The trap pair uses a patched copy (TAITO to VIDEO, one compensation byte) to
   simulate a bootleg; the rolling-sum runs poke the sum's pointer to `$1F00` so it ends at once (the real pass is about
-  50 minutes of play, from the sampled rate). The credits recording is not committed; the combination was not tried by hand.
+  50 minutes of play, from the sampled rate).
 - Arkanoid: MAME 0.285. The credit and score effects are shown with one comparison read poked (ROMs unedited), because
   no unpoked set trips the check. `arkaboot` could not be run (two Z80 files not in the collection) and the newer
   Tournament set never reached the comparison. The substitute-MCU findings are about MAME's `515d77b6` image, not about
@@ -1095,7 +1071,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   monitor was not tested.
 - TCRF: TCRF does not allow automated or AI access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga and the easter eggs, so "not found in the sources
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the
@@ -1198,9 +1174,9 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   Z80 and MCU deadlock (AJR). TCRF was not checked: TCRF does not allow automated or AI access.
 - **Return of the Invaders (Taito, 1985)**: MAME's
   [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp) notes the genuine and
-  the bootleg MCU (with the flip-screen hang) and that the staff names were found in the ROM "by some digging"; the Spanish
+  the bootleg MCU (with the flip-screen hang); the Spanish
   preservation site [recreativas.org](https://www.recreativas.org/return-of-the-invaders-14794-videodens) says the Video
-  Dens version's copyright was changed. None describes the checks, the free-life jump or the credits trigger.
+  Dens version's copyright was changed. None describes the checks or the free-life jump.
 - **Arkanoid (Taito, 1986)**: MAME's
   [`arkanoid.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/arkanoid.cpp) documents the MCU link, the
   regional MCU dumps and the bootleg differences; Stephh's note there ("IMO these changes are made to bypass the
@@ -1216,10 +1192,6 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   [Konami Scramble protection PAL](https://forums.arcade-museum.com/threads/konami-security-pal-scramble-k10s-pal16l8.427637/page-2)
   and the [emulators.org Scramble page](https://emulators.org/emulator/scramble/) describe the chip; neither mentions
   Amidar or the checksum. TCRF was not checked: TCRF does not allow automated or AI access.
-- **Super Speed Race Junior (Taito, 1985) and Fire One (Exidy, 1979)**: `history.dat` gives Super Speed Race Junior's
-  hidden-credits address only (the Arcade Database repeats it with the names) and says of Fire One that "hidden messages can be
-  found in ROM chip f0-1c10.4b"; the Atari Compendium lists Fire One's text and credits. The bump-count trigger, Fire One's
-  Button 2 condition and its TMI trigger were not found in the sources checked.
 - **Tiger Heli (Toaplan / Taito, 1985)**: MAME's
   [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp) records the bootleg patches
   and that `tigerhb1`'s MCU code "seems patched"; the MAME 0.126u1 notes (per a search summary) record a developer adding the
@@ -1269,10 +1241,9 @@ For Atari's Gravitar and Black Widow: that neither has a copy check, and Black W
 For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire,
 the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
 For Return of the Invaders: the TAITO tile check and the rolling ROM sum, the free-life jump and the bootleggers'
-NOP, the `$3B` boot sum, the brute-force round trip, and the button combination that shows the staff credits.
+NOP, the `$3B` boot sum, and the brute-force round trip.
 For the Mandinga bootlegs: the boot ROM's sum of the on-screen text and its restart loop, the maker line's text, and the
 `$3FBE` bonus-credit hook and its credits in MAME.
-For Super Speed Race Junior: the bump-count trigger of its staff roll. For Fire One: the Button 2 condition and the TMI trigger.
 For Tiger Heli: the 257-byte challenge table, the data round trip, the delayed flag and its sound-reset consumer, and `tigerhb1`'s
 own device check and its 16-failure halt.
 For Choplifter: what the 8751's firmware checks (the sum, the CRC and the `$C088`/`$C089` data check), the delayed increment and
