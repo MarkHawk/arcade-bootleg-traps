@@ -485,7 +485,7 @@ was created by Valadon Automation), and the game freezes. Interpretation: a make
 
 All 17 MAME sets tested carry the code and the text, and 14 show it. The three bootlegs on Moon Cresta hardware
 (`bagmanmc`, `bagmanm2`, `bagmanm3`) keep the code, but the call to it at `$004E` is three NOPs, so nothing shows in
-MAME. Interpretation: the bootleggers removed the maker's proof.
+MAME. Interpretation: the bootleggers removed the maker's proof. The sources checked are listed under [Prior art](#prior-art).
 
 <img src="docs/img/bagman-valadon.gif" width="360" alt="Bagman during play, then the message CE JEU LE BAGNARD A ETE CREE PAR VALADON AUTOMATION across the top of the frozen screen">
 
@@ -1096,7 +1096,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
-  search for earlier reports was limited, and its sources are not itemised here.
+  search for earlier reports was limited: see [Prior art](#prior-art).
 - "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the
   arcade history databases, and, except for Time Pilot '84, Gyruss and the eight later games (see the TCRF
   note above), in TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change
@@ -1277,6 +1277,8 @@ For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together
 better is scored. For Red Baron: its POKEY check and reboot, and its copyright sum folded into the buffer swap, both
 armed from the high-score table. For Bagman: the Valadon credit screen and the blanked call in the three Moon Cresta
 bootlegs (limited search).
+
+Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 
 ## References
 
