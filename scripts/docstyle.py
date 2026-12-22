@@ -305,7 +305,7 @@ NO_LINK = re.compile(r'(?:https?://|www\.)(?:[\w-]+\.)*robotron-2084\.co\.uk', r
 def check_links(path, lines):
     for i, raw in enumerate(lines, 1):
         if NO_LINK.search(raw):
-            report(path, i, 'link or URL to robotron-2084.co.uk: credit it as plain text (CLAUDE.md)')
+            report(path, i, 'link or URL to robotron-2084.co.uk: credit it as plain text')
         l = no_code(raw)
         targets = (re.findall(r'\]\(((?:[^()\s]|\([^()\s]*\))+)(?:\s+"[^"]*")?\)', l)
                    + re.findall(r'(?:src|href)="([^"]+)"', l))

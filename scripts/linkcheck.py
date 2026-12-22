@@ -3,9 +3,9 @@
 Run from the repo root: python3 scripts/linkcheck.py
 
 External links are never fetched. tcrf.net links are listed as "not checked,
-by request" (The Cutting Room Floor doesn't permit automated access; see CLAUDE.md).
+by request" (The Cutting Room Floor doesn't permit automated access).
 Any link or URL to robotron-2084.co.uk is a failure: the owner asked not to be
-linked or fetched, to save bandwidth; it is credited as plain text (CLAUDE.md).
+linked or fetched, to save bandwidth; it is credited as plain text.
 """
 import re
 from pathlib import Path
@@ -42,7 +42,7 @@ for f in files:
     t = f.read_text()
     for i, line in enumerate(t.split('\n'), 1):
         if NO_LINK.search(line):
-            print('LINK TO robotron-2084.co.uk (credit as plain text, see CLAUDE.md):', f'{f}:{i}')
+            print('LINK TO robotron-2084.co.uk (credit as plain text):', f'{f}:{i}')
             bad += 1
     # Links inside code fences and inline code are examples, not links.
     t = re.sub(r'```.*?```', '', t, flags=re.S)
