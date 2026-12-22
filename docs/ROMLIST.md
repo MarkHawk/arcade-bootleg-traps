@@ -226,3 +226,11 @@ MAME Testers bug 9074 (found in 0.273, verified, unfixed): on `lrescue`, `dester
 gives you a credit**, on all clones except `resclunar`.
 Unexplained so far. One candidate: the game's music player has its own coin check (`$4D69`), separate
 from the interrupt one, so the rescue jingle may be where the extra credit comes from. Worth tracing.
+
+## Bagman ownership mark (Valadon Automation, 1982–84)
+
+| Sets | Notes |
+|---|---|
+| `bagman`, `bagnard`, `bagnarda`, `bagnardi`, `bagnardio`, `bagmans`, `bagmans3`, `bagmans4`, `bagmanj`, `bagmanf` | the mark shows in MAME |
+| `sbagman`, `sbagman2`, `sbagmans`, `sbagmani` | Super Bagman: the mark shows in MAME |
+| `bagmanmc`, `bagmanm2`, `bagmanm3` | bootlegs on Moon Cresta hardware: call blanked |

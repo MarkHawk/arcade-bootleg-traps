@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-one arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-two arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -24,6 +24,7 @@ It covers twenty-one arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) | Previously known: the protection device. **★ New:** the three software checks and how the bootlegs handled them. |
 | [**Mandinga**](docs/mandinga.md) (Spanish Amidar bootlegs) | bootleggers (Konami's Amidar) | 1982 | Konami's own Amidar and Video Hustler have no copy check; the bootleg boot ROM adds one | `mandingac` and `mandingarf` sum their own on-screen text: one changed title letter restarts the board about every 10 frames in MAME | [GIF](#mandinga-spanish-amidar-bootlegs-1982) | **★ New:** the boot ROM's checksum of the on-screen text (limited search). Footnote only: a bonus-credit hook whose effect on real hardware is unknown. |
+| [**Bagman**](#bagman-valadon-automation-1982) | Valadon Automation | 1982 | ownership mark: a hidden maker's credit on a button and coin chord during play, after which the game freezes | three bootlegs on Moon Cresta hardware keep the code but blank the call, in MAME | [GIF](#bagman-valadon-automation-1982) | **★ New:** the credit screen and the blanked call (limited search). |
 | [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) | Previously known: earlier Konami checks, and the hidden "©KONAMI 1983" ownership mark with its steps (cmonkey, UKVAC, 2016). **Previously known (cmonkey, UKVAC, 2016):** its trigger. **★ New:** the game counters, permanent arming and the Atlant Olimpic failure. |
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) | Previously known: ROM checks and the Venus patch (2015). **★ New:** the fuller list of checks, free play and the missing Venus sound (see Prior art about the unchecked 2015 attachment). |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) | Previously known: the MCU and the bootleg crack. **★ New:** the code it supplies, the '8' and the bootleg's graphics glitch. |
@@ -45,6 +46,7 @@ and every run logs the bytes MAME actually loaded. The 1985–86 games and the M
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
 Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
 memory, not in a file.
+Bagman's ownership mark was checked in MAME 0.285 with recordings of real inputs, which are kept outside this repo.
 
 Which of these were published before, and which weren't found in the sources checked: see [Prior art](#prior-art). Limits: see [Caveats](#caveats).
 
@@ -116,6 +118,8 @@ a bootleg protecting itself from re-badging; the alternative is a plain ROM test
 **Sega (1985).** **Choplifter**'s microcontroller checks the Z80's ROM in three layers, from a hang to a slow, almost invisible
 drift. Sega's own unprotected build and the bootleg both moved the chip's work into Z80 code; the bootleg still answers the
 checks. Interpretation: the layers read as graded severity, but the lightest does almost nothing in practice.
+
+**Valadon Automation (1982).** Bagman carries a hidden maker's credit that a player's inputs bring up. Three bootlegs on Moon Cresta hardware blank the call to it.
 
 **Konami (1983–84).** Konami's checks catch edited boards, not straight copies. **Track & Field** locks up a board whose
 copyright line has been edited, and half of its checks wait for 50, 1,500 or 4,000 games first, long after the board has
@@ -472,6 +476,23 @@ copy; labelled as an edit in the picture. In MAME, frame 100. The genuine board 
 edited board never does and restarts about every 10 frames. Nothing else is changed or poked.*
 
 Full details: [docs/mandinga.md](docs/mandinga.md).
+
+## Bagman (Valadon Automation, 1982)
+
+**★ New:** Bagman carries an [ownership mark](#terms-used) (limited search). Hold Up, Button 1, 1P Start and Coin 1
+together during play. The screen reads "CE JEU LE BAGNARD A ETE CREE PAR VALADON AUTOMATION" (this game, Le Bagnard,
+was created by Valadon Automation), and the game freezes. Interpretation: a maker could use it to prove that a board runs its code.
+
+All 17 MAME sets tested carry the code and the text, and 14 show it. The three bootlegs on Moon Cresta hardware
+(`bagmanmc`, `bagmanm2`, `bagmanm3`) keep the code, but the call to it at `$004E` is three NOPs, so nothing shows in
+MAME. Interpretation: the bootleggers removed the maker's proof.
+
+<img src="docs/img/bagman-valadon.gif" width="360" alt="Bagman during play, then the message CE JEU LE BAGNARD A ETE CREE PAR VALADON AUTOMATION across the top of the frozen screen">
+
+*`bagman` in MAME, from a recording of real inputs; nothing poked. Control: the same recording without Start and Coin 1
+shows no message.*
+
+The per-set table is in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#bagman--le-bagnard--super-bagman-valadon-automation-1982).
 
 ## Track & Field (Konami, 1983)
 
@@ -1074,6 +1095,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
+- Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
+  search for earlier reports was limited, and its sources are not itemised here.
 - "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the
   arcade history databases, and, except for Time Pilot '84, Gyruss and the eight later games (see the TCRF
   note above), in TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change
@@ -1252,7 +1275,8 @@ For Arkanoid: the second 109-byte copy and its comparison, the refresh-register 
 addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
 better is scored. For Red Baron: its POKEY check and reboot, and its copyright sum folded into the buffer swap, both
-armed from the high-score table.
+armed from the high-score table. For Bagman: the Valadon credit screen and the blanked call in the three Moon Cresta
+bootlegs (limited search).
 
 ## References
 
