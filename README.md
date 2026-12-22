@@ -1090,7 +1090,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   enemy counters zeroed). One of the four sites (`SGTRAN`) was not seen to corrupt a byte (a 1-in-10 roll, two tries).
   The power-up hit on a genuine board was seen only with a blank NVRAM. Whether the hidden copyright shows on a real
   monitor was not tested.
-- TCRF: TCRF does not allow automated or AI access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
+- TCRF: The Cutting Room Floor doesn't permit automated access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
   (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
@@ -1170,8 +1170,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   (2025 to 2026), patches the sub-CPU ROM for a plain 6809 and keeps its sum so the test ROM still passes it. The UKVAC
   threads ["Gyruss bootleg but it's not Venus"](https://www.ukvac.com/forum/threads/gyruss-bootleg-but-its-not-venus.10715/)
   and ["The Konami-1 crypto engine on a Gyruss bootleg"](https://www.ukvac.com/forum/threads/the-konami-1-crypto-engine-on-a-gyruss-bootleg.25360/)
-  cover bootleg hardware and the encryption, not the checks. TCRF was not checked: TCRF does not allow automated or AI
-  access.
+  cover bootleg hardware and the encryption, not the checks. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - **Time Pilot (Konami, 1982)** already had a dense set of copyright checks. [TCRF](https://tcrf.net/Time_Pilot_(Arcade)) lists them: two copies of the
   copyright string drawn on alternate frames, plus two more in the sprite ROM; checksums of the copyright and of many
   code ranges across six phases (boot, crosshatch, title, demo and gameplay, special checks, high-score entry);
@@ -1194,7 +1193,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   Tokio). MAME's [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp) documents
   the Z80 side of the MCU link and calls the bootleg's extra ROM a "protection crack";
   [MAME Testers 07399](https://mametesters.org/view.php?id=7399) documents the start-up watchdog reset and its cause, a
-  Z80 and MCU deadlock (AJR). TCRF was not checked: TCRF does not allow automated or AI access.
+  Z80 and MCU deadlock (AJR). The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - **Return of the Invaders (Taito, 1985)**: MAME's
   [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp) notes the genuine and
   the bootleg MCU (with the flip-screen hang); the Spanish
@@ -1207,24 +1206,23 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   bootleg", without naming the board. The
   [UKVAC repair discussion](https://www.ukvac.com/forum/threads/need-some-help-on-arkanoid-bootleg.67854/) and
   [FinalBurn Neo's driver](https://github.com/finalburnneo/FBNeo/blob/master/src/burn/drv/taito/d_arkanoid.cpp) cover the
-  boot countdown and Paddle 2's reply. None describes the duplicate comparison. TCRF was not checked: TCRF does not
-  allow automated or AI access.
+  boot countdown and Paddle 2's reply. None describes the duplicate comparison. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - **Mandinga (Amidar bootlegs, 1982)**: MAME's `galaxian.cpp` and `scobra.cpp` note that no Amidar set runs on Amidar
   hardware as the schematics describe and model the Scramble protection PAL ("Logic is not exactly known"), and mark the
   `mandingarf` boot ROM as taken from `mandingac`. A forum thread on the
   [Konami Scramble protection PAL](https://forums.arcade-museum.com/threads/konami-security-pal-scramble-k10s-pal16l8.427637/page-2)
   and the [emulators.org Scramble page](https://emulators.org/emulator/scramble/) describe the chip; neither mentions
-  Amidar or the checksum. TCRF was not checked: TCRF does not allow automated or AI access.
+  Amidar or the checksum. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - **Tiger Heli (Toaplan / Taito, 1985)**: MAME's
   [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp) records the bootleg patches
   and that `tigerhb1`'s MCU code "seems patched"; the MAME 0.126u1 notes (per a search summary) record a developer adding the
   MCU simulation for `tigerhb1`; a UKVAC thread and an Arcade-Museum thread discuss the board. None describes the check at
-  `$0F9C`. TCRF was not checked: TCRF does not allow automated or AI access.
+  `$0F9C`. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - **Choplifter (Sega, 1985)**: MAME's
   [`system1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/system1.cpp) and the libretro mame2003-plus
   [pull request 2074](https://github.com/libretro/mame2003-plus-libretro/pull/2074) describe the 8751's hookup (bus master,
   interrupts) and not the checks; [the Guru's decap page](https://gurudumps.otenko.com/decap/index.html) lists the 315-5151
-  chip as read. TCRF was not checked: TCRF does not allow automated or AI access.
+  chip as read. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - **Space Invaders Part II's board check:** its reset was identified by repairers in 2022, as a guard against
   ROM-swap upgrades, with the patch to remove it
   ([Arcade Museum forum](https://forums.arcade-museum.com/threads/taito-3-board-space-invaders-part-2-bad-shifter-causes-resets.504475/),
@@ -1240,7 +1238,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   [historicalsource/black-widow](https://github.com/historicalsource/black-widow), released in October 2021). The
   web sources checked (Arcade Italia's database, the Arcade Museum, The Basement Arcade, the AtariAge thread on the
   source release, 6502disassembly.com's list of source listings) say nothing about copy protection in either game or
-  about a bootleg of either. TCRF was not checked: TCRF does not allow automated or AI access.
+  about a bootleg of either. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - General Computer's "kick me for a free game" story, told second-hand
   ([Ned Batchelder](https://nedbatchelder.com/blog/200404/arcade_copy_protection)); not found in the Atari coin-routine
   sets or in General Computer's own games (Ms. Pac-Man, Jr. Pac-Man, Food Fight, Quantum, Super Missile Attack), see

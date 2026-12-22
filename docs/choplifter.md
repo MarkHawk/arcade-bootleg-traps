@@ -173,8 +173,7 @@ Published, and not claimed here:
 Not found in the sources checked: any write-up of what the 8751 firmware does, of the `$C088`/`$C089` checks, of the CRC and
 sum, of the delayed increment, or of how the bootleg reimplements the MCU's work. Sources checked: MAME 0.285's
 `system1.cpp`, the pull request, the Guru's page, the set listings and a forum thread noting System 1 bootlegs with plug-in
-boards in place of the custom chips, from three web searches. TCRF was not checked: TCRF does not allow automated or AI
-access.
+boards in place of the custom chips, from three web searches. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

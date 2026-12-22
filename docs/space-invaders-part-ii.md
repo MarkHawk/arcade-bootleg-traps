@@ -173,7 +173,7 @@ Published, and not claimed here: the board check's reset half, in the [Arcade Mu
 
 Not found in the sources checked: the credit trap behind the same check, armed by exactly one line wrong (README, Prior art). Neither thread mentions it.
 
-Sources: those pages, plus Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. TCRF: TCRF does not allow automated or AI access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
+Sources: those pages, plus Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. TCRF: The Cutting Room Floor doesn't permit automated access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
 
 ## Caveats
 

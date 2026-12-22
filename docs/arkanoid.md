@@ -232,7 +232,7 @@ credit counter and the score addends, the ability to spend those credits, and th
 with its 8-frame effect. Sources checked: the MAME 0.285 driver, machine, video and header files and the other
 Arkanoid-related files under `src/mame`, the three web searches (the duplicated MCU boot routine and BAD HARDWARE; the
 comparison and credit addresses; the refresh register with free credits or score), and the further searches on
-ball speed, Beta, `ark1ball` and CRC `515d77b6`. TCRF was not checked: TCRF does not allow automated or AI access.
+ball speed, Beta, `ark1ball` and CRC `515d77b6`. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

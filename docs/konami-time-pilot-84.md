@@ -159,7 +159,7 @@ below.
 
 Not found in the sources checked: the on-screen accusation. The sources are those named in the main README's
 [Caveats](../README.md#caveats). TCRF's Time Pilot (Arcade) page was consulted earlier, before TCRF's policy on
-automated access was known. TCRF does not allow automated or AI access. TCRF was not checked for Time Pilot '84, so
+automated access was known. The Cutting Room Floor doesn't permit automated access, so its pages were not checked for Time Pilot '84. So
 "not found in the sources checked" for the accusation rests on other sources only.
 
 ### Compared with the original Time Pilot (1982)

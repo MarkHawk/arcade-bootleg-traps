@@ -137,8 +137,7 @@ Published, and not claimed here:
 
 Not found in the sources checked: the TAITO tile check, the rolling ROM sum, the free-life jump at `$206B`, the
 bootleggers' NOP, the `$3B` boot sum, the lives-from-MCU path, and the brute-force round trip. Sources checked: MAME's driver comments, the set listings above, recreativas.org, three web
-searches (a copyright check, a slow ROM check, free lives or `$206B`; with TCRF excluded). TCRF was not checked: TCRF does not
-allow automated or AI access.
+searches (a copyright check, a slow ROM check, free lives or `$206B`; with TCRF excluded). The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

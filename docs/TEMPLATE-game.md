@@ -38,7 +38,7 @@ MAME sets `x` and the bootleg `xb`. One Z80. Addresses are CPU addresses in `x`.
 ## Prior art and sources checked
 
 <!-- "Published, and not claimed here:" one bullet per source. Then "Not found in the sources checked:" and every
-     source searched. "TCRF was not checked: TCRF does not allow automated or AI access." -->
+     source searched. "The Cutting Room Floor doesn't permit automated access, so its pages were not checked." -->
 
 ## Caveats
 

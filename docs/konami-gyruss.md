@@ -341,8 +341,7 @@ protection checksum bootleg", "Venus bootleg Gyruss arcade" and "Gyruss Toshio A
 (ROM sites, Wikipedia, MobyGames, the gamoover.net thread, a YouTube longplay); MAME 0.285
 [`gyruss.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/konami/gyruss.cpp) (no comment on protection;
 `gyrussb`: "minor code patch / redirection", Taito New Zealand stickers). Could not be read: the Aussie Arcade topic
-"Gyruss repair log & Gyruss test/diagnostic rom" (HTTP 403); nothing rests on it. TCRF was not checked: TCRF does not
-allow automated or AI access.
+"Gyruss repair log & Gyruss test/diagnostic rom" (HTTP 403); nothing rests on it. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 Not found in the sources checked: the addresses and ranges of the individual checks; the five checks of the copyright
 as drawn on screen; the checks whose sum is the next game state; the coin-time checks that jump into the game-start

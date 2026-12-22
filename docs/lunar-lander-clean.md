@@ -57,7 +57,7 @@ Game routine. The one anti-tamper check found makes the NMI spin until the watch
 
 This list was written after the fact, from the sources the README names (its Prior art and Caveats) and the ones this doc already cites. It is not a log of searches made at the time.
 
-Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. No other source is cited in this doc. TCRF: TCRF does not allow automated or AI access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
+Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. No other source is cited in this doc. TCRF: The Cutting Room Floor doesn't permit automated access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
 
 ## Caveats
 

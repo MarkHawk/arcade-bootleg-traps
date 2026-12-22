@@ -116,4 +116,4 @@ belongs to Asteroids Deluxe only; nothing like it turned up in the original Aste
 
 This list was written after the fact, from the sources the README names (its Prior art and Caveats) and the ones this doc already cites. It is not a log of searches made at the time.
 
-Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. The set lists come from a MAME 0.277 collection and a MAME 0.78 collection (data, not sources of claims); the per-game docs list what each was compared with. TCRF: TCRF does not allow automated or AI access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
+Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. The set lists come from a MAME 0.277 collection and a MAME 0.78 collection (data, not sources of claims); the per-game docs list what each was compared with. TCRF: The Cutting Room Floor doesn't permit automated access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.

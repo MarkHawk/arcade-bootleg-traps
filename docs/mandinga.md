@@ -182,7 +182,7 @@ Published, and not claimed here:
 Not found in the sources checked: any description of the boot ROM, the sum or its range, the maker line's text, or the
 `$3FBE` hook or its credits. Sources checked: the MAME driver comments, one search each for the checksum and for a
 bonus-credit routine, three searches on the Scramble chip and Amidar, MAME's set pages and a repair log for an Amidar
-bootleg (a self-coining fault, which is hardware). TCRF was not checked: TCRF does not allow automated or AI access.
+bootleg (a self-coining fault, which is hardware). The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

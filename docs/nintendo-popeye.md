@@ -164,8 +164,7 @@ Sources checked: MAME 0.285 `popeye.cpp`, `popeye.h` and `popeye_v.cpp`, and the
 History's Popeye page; the Arcade Museum forum threads "WTB: Security IC used in Popeye" (page 1) and "Popeye security
 chip pcb"; jammarcade.net "Popeye tech info"; Not In Mame,
 ["Popeye pcb (bootleg) repair"](https://notinmame.blogspot.com/2018/05/popeye-pcb-bootleg-repair.html) (a bootleg board
-without the copyright line); web searches for Popeye disassemblies and Donkey Kong Forum material (none found). TCRF was
-not checked: TCRF does not allow automated or AI access.
+without the copyright line); web searches for Popeye disassemblies and Donkey Kong Forum material (none found). The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

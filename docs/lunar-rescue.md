@@ -119,7 +119,7 @@ This list was written after the fact, from the sources the README names (its Pri
 
 Not found in the sources checked: the credit routine at `$47D8`, its arming by the copyright check, and that it pays out on real bootlegs (README, Prior art).
 
-Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. TCRF: TCRF does not allow automated or AI access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked. The other docs and results are linked above: [bootleg-results.md](bootleg-results.md).
+Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them. TCRF: The Cutting Room Floor doesn't permit automated access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked. The other docs and results are linked above: [bootleg-results.md](bootleg-results.md).
 
 ## Caveats
 

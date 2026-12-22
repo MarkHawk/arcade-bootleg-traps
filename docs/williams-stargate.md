@@ -114,7 +114,7 @@ code above; MAME 0.285 [`williams.cpp`](https://github.com/mamedev/mame/blob/mam
 the rec.games.video.arcade.collecting thread "Williams Stargate Problems"; the Arcade Museum forum thread "What kind of
 Williams sorcery is this?" (a hobbyist guess that obfuscated chips on an early board interlock the CMOS writes); Sean
 Riddle's Williams pages (ROM and RAM addresses); the Stargate manual (ordinary ROM, RAM and CMOS self-tests); web
-searches (one returned an unrelated patent). TCRF was not checked: TCRF does not allow automated or AI access.
+searches (one returned an unrelated patent). The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

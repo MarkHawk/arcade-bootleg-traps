@@ -228,8 +228,7 @@ copyright sum folded into the buffer swap, and its arming from the 5th entry.
 
 Sources checked: history.dat (mame-extra 0.250), Red Baron entry: nothing about a POKEY check, a protection or a
 reboot. MAME's driver source comments (`bzone.cpp`, `redbaron.cpp`): nothing about either check. This repo's own
-notes. No local copy of mameinfo.dat was found, and no web sources were searched. TCRF was not checked: TCRF does not
-allow automated or AI access. Corrections welcome.
+notes. No local copy of mameinfo.dat was found, and no web sources were searched. The Cutting Room Floor doesn't permit automated access, so its pages were not checked. Corrections welcome.
 
 ## Caveats
 

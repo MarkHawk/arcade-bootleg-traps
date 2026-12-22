@@ -135,7 +135,7 @@ This list was written after the fact, from the sources the README names (its Pri
 
 Published: the hidden Morse-code data pattern, described by [Arcade Blogger](https://arcadeblogger.com/2019/06/29/atari-centipedes-hidden-code-trap/) and in the commented disassembly at [6502disassembly.com](https://6502disassembly.com/va-centipede/Centipede_rev4.html), both cited in this doc.
 
-Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them, in addition to the two pages above. TCRF: TCRF does not allow automated or AI access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
+Sources: Computer Archeology, 6502disassembly.com and the arcade history databases, as the README's Caveats name them, in addition to the two pages above. TCRF: The Cutting Room Floor doesn't permit automated access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked.
 
 ## Caveats
 

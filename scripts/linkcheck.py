@@ -3,7 +3,7 @@
 Run from the repo root: python3 scripts/linkcheck.py
 
 External links are never fetched. tcrf.net links are listed as "not checked,
-by request" (TCRF does not allow automated or AI access; see CLAUDE.md).
+by request" (The Cutting Room Floor doesn't permit automated access; see CLAUDE.md).
 Any link or URL to robotron-2084.co.uk is a failure: the owner asked not to be
 linked or fetched, to save bandwidth; it is credited as plain text (CLAUDE.md).
 """

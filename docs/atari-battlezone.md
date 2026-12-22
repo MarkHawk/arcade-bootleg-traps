@@ -109,7 +109,7 @@ This list was written after the fact, from the sources the README names (its Pri
 
 Published, and not claimed here: both copyright checks, in Andy McFadden's commented disassembly at [6502disassembly.com](https://6502disassembly.com/va-battlezone/), cited in this doc. What this doc adds is the measured effects in MAME and Desert Wars being unaffected.
 
-Sources: McFadden's listing, and MAME's `bzone.cpp` for memory maps and inputs (README, References). TCRF was not checked: TCRF does not allow automated or AI access, and the README lists Battlezone among the games it was not checked for.
+Sources: McFadden's listing, and MAME's `bzone.cpp` for memory maps and inputs (README, References). The Cutting Room Floor doesn't permit automated access, so its pages were not checked. The README lists Battlezone among the games it was not checked for.
 
 ## Caveats
 

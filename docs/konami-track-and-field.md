@@ -415,7 +415,7 @@ games-started counters with their thresholds, the arming kept for good in batter
 (Atlant Olimpic) tripping a check in scripted normal play.
 
 TCRF's Track & Field (Arcade) and Time Pilot (Arcade) pages were consulted earlier, before TCRF's policy on automated
-access was known. TCRF does not allow automated or AI access.
+access was known. The Cutting Room Floor doesn't permit automated access.
 
 ## Caveats
 

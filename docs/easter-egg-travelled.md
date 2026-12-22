@@ -88,7 +88,7 @@ or two), then switch to P1 Start + Fire.
 
 Published, and not claimed here: Space Invaders' own "TAITO COP" egg, in The Cutting Room Floor and Computer
 Archeology (cited above). TCRF's Space Invaders page was consulted earlier, before TCRF's policy on automated access
-was known, and was not rechecked; TCRF does not allow automated or AI access.
+was known, and was not rechecked; The Cutting Room Floor doesn't permit automated access.
 
 Neither the HOEI COP egg nor the blanked one in Rolling Crash was found written up in the sources checked (listed
 under the main README's [Caveats](../README.md#caveats)); corrections welcome.

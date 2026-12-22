@@ -313,7 +313,7 @@ does not fire, the Z80's sum checks and the "8", what exactly the bootleg's extr
 garbled picture. Sources checked: Haywood's post, the MAME driver and its comments, MAME Testers, and search summaries
 of Arcade Museum (KLOV) forum threads on Elevator Action's components and ROM map, a misterfpga.org thread on 68705
 MCUs, and a MAMEWorld news thread on MCU dumps (those summaries say the bootleg runs without the MCU board and patches
-the program, with no details). TCRF was not checked: TCRF does not allow automated or AI access.
+the program, with no details). The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

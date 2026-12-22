@@ -23,7 +23,7 @@ These matter more than anything else on this page.
 - **Emulation is not hardware.** Results are "in MAME". A bootleg's ROMs "trip the check in MAME"; never "caught a real board" unless a real board was tested.
 - **Label interpretation.** Anything about intent ("meant to", "designed to", "deliberate") starts with "Interpretation:" and, where there is a reasonable alternative, gives it.
 - **Say what was poked.** Every demo that writes to RAM or edits a ROM says exactly what, and what happened naturally: "score poked to 99,000; the kill that passed 100,000 was the game's own". Use the same wording in the caption, the doc and Caveats.
-- **Never fetch tcrf.net**, by any tool or script. Existing TCRF links stay as they are, unchecked. Don't cite a TCRF page that wasn't read; where a TCRF page is the only known source, say "TCRF was not checked: TCRF does not allow automated or AI access" and rest nothing on it.
+- **Never fetch tcrf.net**, by any tool or script. Existing TCRF links stay as they are, unchecked. Don't cite a TCRF page that wasn't read; where a TCRF page is the only known source, say "The Cutting Room Floor doesn't permit automated access, so its pages were not checked" and rest nothing on it.
 - **robotron-2084.co.uk:** Don't link to or fetch robotron-2084.co.uk (the owner's request, to save bandwidth); credit it as plain text. For example: "Taito's schematics and board photos, from robotron-2084.co.uk (Dave2084); thanks for making them available". `scripts/linkcheck.py` fails on any link or URL to it.
 - Figures in the README must match the doc. If they differ, the doc (built from the run logs) wins.
 
@@ -61,7 +61,7 @@ Full details: [docs/<maker>-<game>.md](docs/<maker>-<game>.md).
 
 **Terms used**: add any new term, and link to it from the section.
 
-**Prior art**: one bullet per published source, saying exactly what it covers. Then update the "Not found in the sources checked" paragraph at the end of Prior art. TCRF entries keep the wording already used there: "TCRF does not allow automated or AI access", and for older entries "consulted earlier, before TCRF's policy on automated access was known", and not rechecked.
+**Prior art**: one bullet per published source, saying exactly what it covers. Then update the "Not found in the sources checked" paragraph at the end of Prior art. TCRF entries keep the wording already used there: "The Cutting Room Floor doesn't permit automated access", and for older entries "consulted earlier, before TCRF's policy on automated access was known", and not rechecked.
 
 **Caveats**: one bullet per game: what was poked, which MAME version (0.285), how far scripted play got, any set not tested.
 
@@ -128,8 +128,7 @@ The parts come in this order:
    by side, frame numbers, values read from RAM.
 8. `## Rerun`: the commands that reproduce the page, and what their logs print.
 9. `## Prior art and sources checked`: "Published, and not claimed here:" with one bullet per source, then "Not found
-   in the sources checked:" and every source searched, including the ones that said nothing. Say "TCRF was not
-   checked: TCRF does not allow automated or AI access" where that applies. This is what "not found in the sources
+   in the sources checked:" and every source searched, including the ones that said nothing. Say "The Cutting Room Floor doesn't permit automated access, so its pages were not checked" where that applies. This is what "not found in the sources
    checked" rests on.
 10. `## Caveats`: bullets: the MAME version and "emulation only, not real hardware"; everything poked or edited;
     anything not reached or not tested.

@@ -244,7 +244,7 @@ Sources checked: the above; Wikipedia's Defender page; the Arcade Museum forum t
 using 27c512 EPROM" (2024: an EPROM fault with a logo running off to the right; no mention of the check); Arcade
 Database pages for `defcmnd` and `defndjeu`, an andys-arcade prototype page and a Wikimedia Commons logo file (search
 results only); the Arcade Museum forum multigame thread, uvlist and the arcade-museum.com Mayday page (search results
-only). TCRF was not checked: TCRF does not allow automated or AI access.
+only). The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

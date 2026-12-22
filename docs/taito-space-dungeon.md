@@ -110,7 +110,7 @@ discussion of the phrase (none found).
 ## Caveats
 
 - MAME 0.285, emulation only, not real hardware.
-- TCRF's Space Dungeon page was not read for this work: TCRF does not allow automated or AI access. Nothing here rests on it. The developer-credit command was worked out from the code.
+- The Cutting Room Floor doesn't permit automated access, so its pages were not checked. Nothing here rests on it. The developer-credit command was worked out from the code.
 - The delayed check was shown only with its counter poked to 63 (the 64th event natural, in the attract demo); in a
   game the event needs the second level or deeper, which the scripted player did not reach. The `$E41A` check was not
   reached.

@@ -165,8 +165,7 @@ Published, and not claimed here:
 
 Not found in the sources checked: the 257-byte challenge table, the `$C204` and `$C22B` round trip, the `$C1DF` flag and its
 sound-reset consumer, `tigerhb1`'s own device check and its 16-failure halt, and `tigerhb4`'s replacement MCU protocol. Sources
-checked: the MAME 0.285 driver and its comments, the pages above, and four web searches. TCRF was not checked: TCRF does not
-allow automated or AI access.
+checked: the MAME 0.285 driver and its comments, the pages above, and four web searches. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 
 ## Caveats
 

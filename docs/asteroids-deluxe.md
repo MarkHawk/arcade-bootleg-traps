@@ -180,7 +180,7 @@ Not found in the sources checked: that the trap runs, that it is tied to a copy 
 
 Sources checked: MAME's driver notes, arcade-history.com, Atari Compendium and The Cutting Room Floor. The
 commented 6502 disassemblies at [6502disassembly.com](https://6502disassembly.com/) cover Asteroids, not
-Asteroids Deluxe. TCRF: TCRF does not allow automated or AI access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked. Corrections welcome.
+Asteroids Deluxe. TCRF: The Cutting Room Floor doesn't permit automated access. Its pages were consulted earlier, before TCRF's policy on automated access was known, and were not rechecked. Corrections welcome.
 
 ## Caveats
 
