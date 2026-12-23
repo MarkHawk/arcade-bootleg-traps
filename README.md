@@ -82,6 +82,16 @@ By 1986 **Arkanoid** has the check in plain Z80 code beside its MCU test: two co
 at boot, with credits and score as the penalty. Interpretation: it sits on the code a bootlegger must change to drop the MCU;
 every bootleg that did so defused it.
 
+**Universal (1979–82).** **Galaxy Wars** sums the block that holds the maker's name, waits until the 32nd game and then
+stops taking coins. **Space Panic** spreads nine sums over its program and title, takes some of their start addresses
+from the title's letters and hides a second UNIVERSAL line. **Mr. Do!** guards its protection chip with checksums over
+the code that reads it. A bootlegger set off that trap themselves: one real bootleg, **Mr. Du!**, put back a branch the
+code it copied had lost and fixed the ROM test's sum so that its self-test passes, but in that code the branch acts on a
+checksum that fails. In MAME, with the random roll for a diamond forced, **taking the diamond gives 41 credits instead
+of 1**. Interpretation: the three read as one line of thought, a quiet sum in place of a warning: first over the name,
+then over the name with other checks hung on its letters, then over the code that asks a chip. The sources checked do
+not show that the same people or method were behind them.
+
 **Atari (1980).** **Asteroids Deluxe** (the first two revisions) quietly gives away 2 credits at random qualifying high-score game overs once
 its copyright line has been changed, and **Centipede** adds credits at every game start on a board without a genuine
 [POKEY](#terms-used) sound chip. In **Battlezone**, whose checks Andy McFadden had already published, a changed copyright
@@ -103,11 +113,6 @@ proof of copying. Interpretation: a copied hidden notice can identify a program'
 
 **Taito America (1981).** The "STOLEN FROM ... TAITO" message in **Space Dungeon** is never shown: the real protection is
 silent code [checksums](#terms-used).
-
-**Universal (1982).** **Mr. Do!** guards its protection chip with checksums over the code that reads it. A bootlegger set
-off the trap themselves: one real bootleg, **Mr. Du!**, put back a branch the code it copied had lost and fixed the ROM
-test's sum so that its self-test passes, but in that code the branch acts on a checksum that fails. In MAME, with the
-random roll for a diamond forced, **taking the diamond gives 41 credits instead of 1**.
 
 **Nintendo (1982).** In **Donkey Kong Jr.** a changed copyright means Jr. can't hold the vines; **Popeye** adds three
 software sums to its protection device, one of which gives a random number of lives. No bootleg of either trips a check
@@ -905,7 +910,10 @@ free play, on an edited copy (see Konami below).
   random byte when they fail. Interpretation: that looks like a move from one check on the logo to broader hidden
   checks on the whole program; whether it was a deliberate policy cannot be told from two games.
 - **Kramer:** the hidden notice survived in a copy and later supplied evidence of copying in court.
-- **Universal:** Mr. Do! (1982) relies on a protection chip, and sums the code that reads the chip. Interpretation: the
+- **Universal:** Galaxy Wars (1979) already punishes late and quietly, with a coin lock after 31 games. Space Panic
+  (1980) spreads its sums about and ties some to the title. Interpretation: both guard the name, where Mr. Do!'s sums
+  guard the chip reads; Lady Bug (1981), between them, shows only a power-on sum.
+  Mr. Do! (1982) relies on a protection chip, and sums the code that reads the chip. Interpretation: the
   sums make patching that code change the game quietly (scene counters, the diamond's free credit) instead of failing
   visibly. On Universal's code the diamond sum passes and on Taito's its branch was removed; only Mr. Du!'s edit makes
   it fire, so whether a payout was ever intended can't be told. The other case found where a failed sum paid out is
