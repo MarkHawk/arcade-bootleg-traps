@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-five arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -15,6 +15,7 @@ It covers twenty-five arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewo
 | [**Space Invaders Part II**](docs/space-invaders-part-ii.md) | Taito | 1979 | a missing ground link on the board arms a free-credit combo: 2 credits for P1 Start + P2 Start + Fire + Left | all six MAME sets (Taito's and the licensed copies) carry the trap; which real boards had the link missing is unknown | [GIF](#space-invaders-part-ii-taito-1979) | Previously known: the board reset (2022). **★ New:** the free-credit trap and the second trap that never pays. |
 | [**Galaxy Wars**](docs/universal-galaxy-wars.md) | Universal | 1979 | a port check, plus a [sum](#terms-used) over the maker's name that waits for the 32nd game, then stops the coins | two Star Wars bootlegs blanked the name and switched the check off (in MAME) | [GIF](#galaxy-wars-universal-1979) | Previously known: the port check (MAME's `8080bw.cpp`). **★ New:** the name sum, its delay and the coin lock (limited search). |
 | [**Cosmic Guerilla**](docs/universal-cosmic-guerilla.md) | Universal | 1979 | a [sum](#terms-used) over the program at every game over; on a failure, half the time, the coin counter is set to `$FFFF` and the player's money is lost (in MAME, on two bytes MAME rewrites) | the Spanish bootleg has the branch to the check replaced; who replaced it is not known | [GIF](#cosmic-guerilla-universal-1979) | **★ New (limited search):** the self-check, its penalty, and that it causes the stall. The stall itself was already known to MAME's developers. |
+| [**Cosmic Alien**](docs/universal-cosmic-alien.md) | Universal | 1979 | reads the maker's name back off the screen: the U in the first version, all nine letters in version II; if it is wrong, the player's gun never fires | no bootleg known in MAME (simulated here) | [GIF](#cosmic-alien-universal-1979) | **★ New (limited search):** the check in both versions and the dead gun. |
 | [**Asteroids Deluxe**](docs/asteroids-deluxe.md), revisions 1 and 2 | Atari | 1980 | an altered copyright line gives 2 credits at about 1 in 3 qualifying high-score game overs (simulated here) | no dumped bootleg with its copyright changed is known (simulated here) | [still](#asteroids-deluxe-atari-1980) | **★ New:** the high-score credit trap in revisions 1 and 2, and its removal in revision 3. |
 | [**Centipede**](docs/centipede.md) | Atari | 1980 | no genuine [POKEY](#terms-used) sound chip: extra credits at every game start | six bootlegs without a POKEY: three removed or neutralised the check, three left it in | [still](#centipede-atari-1980) | Previously known: the POKEY check. **New research:** what the six bootlegs did about it. |
 | [**Battlezone**](docs/atari-battlezone.md) | Atari | 1980 | a sum over the drawn copyright is the price of a game; altered, each Start adds 26 credits, and the second bonus tank stops the game (checks published by McFadden) | Desert Wars kept the copyright: unaffected | [GIF](#battlezone-atari-1980) | Previously known: both checks (McFadden). **New research:** what they do in MAME and why Desert Wars is unaffected. |
@@ -245,6 +246,23 @@ rewritten bytes. Same inputs, nothing poked; the counter in the caption bar is r
 at frame 7,700 buys a game on the genuine side and nothing on the patched side. In MAME.*
 
 Full details: [docs/universal-cosmic-guerilla.md](docs/universal-cosmic-guerilla.md).
+
+## Cosmic Alien (Universal, 1979)
+
+**★ New (limited search):** once the title is drawn, Cosmic Alien reads the maker's name back off the screen. The first
+version looks at one letter, the **U of UNIVERSAL**. Version II compares **all nine letters** with the shapes in its own
+font. If they don't match, the game starts normally but **the player's gun never fires**.
+
+Both versions were seen failing in MAME (`cosmica1` and `cosmica`); the other three version II sets are code only. MAME has
+no bootleg of it, so the demonstration is a patched copy.
+
+<img src="docs/img/cosmica1-gun-pair.gif" width="720" alt="Cosmic Alien, genuine on the left and a patched copy on the right: the genuine side shoots invaders and scores 170, while the copy's gun never fires and its score stays at 0">
+
+*Left: genuine `cosmica1`. Right: a copy we patched, with the U of UNIVERSAL changed to T (one byte). Same inputs on
+both sides, nothing poked. Frames 4,200 to 5,400: at the end the genuine side has 170 points and the copy, whose gun
+never fires, has 0. In MAME.*
+
+Full details: [docs/universal-cosmic-alien.md](docs/universal-cosmic-alien.md).
 
 ## Asteroids Deluxe (Atari, 1980)
 
@@ -1158,6 +1176,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   after a game over in MAME. The patched copies are ones we made. Not run on a real board.
 - Space Panic: MAME 0.285. `panic4`'s life length was measured with monster collision poked off. Two patched copies we made. Only the whole-program and title sums were made to fail; the
   other effects are read from the code, and the sum at `$2944` never ran.
+- Cosmic Alien: MAME 0.285. Patched copies we made of `cosmica1` and `cosmica`, nothing poked. The other three sets are code only.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its

@@ -102,6 +102,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/mandinga.md` | game |
 | `docs/tiger-heli.md` | game |
 | `docs/choplifter.md` | game |
+| `docs/universal-cosmic-alien.md` | game |
 | `docs/bootleg-results.md` | research |
 | `docs/easter-egg-travelled.md` | research |
 | `docs/kick-me-hunt.md` | research |
@@ -223,6 +224,7 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/williams-stargate.md` | `no-section: The bootlegs` | there is no Stargate bootleg in MAME (said in the metadata and In short) |
 | `docs/universal-space-panic.md` | `no-section: The bootlegs` | no set of Space Panic is marked as a bootleg in MAME (said in the metadata) |
 | `docs/konami-time-pilot-84.md` | `no-section: The bootlegs` | no bootleg of Time Pilot '84 is known in MAME (said under the metadata) |
+| `docs/universal-cosmic-alien.md` | `no-section: The bootlegs` | no set of Cosmic Alien is marked as a bootleg in MAME (said in the metadata) |
 | `docs/williams-defender.md` | `width: defender-logo-tables.png 560` | a tall diagram of six tables, 690 pixels wide; 720 would enlarge it |
 | `README.md` | `width: defender-logo-tables.png 560` | the same diagram in the README |
 | `docs/kramer-draw-poker.md` | `width: dphl-kramer-legend.png 464` | one screen at its own width; 360 would shrink the small text of the notice |
