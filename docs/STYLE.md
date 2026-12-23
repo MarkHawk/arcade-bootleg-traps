@@ -88,6 +88,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/williams-stargate.md` | game |
 | `docs/universal-mr-do.md` | game |
 | `docs/universal-galaxy-wars.md` | game |
+| `docs/universal-space-panic.md` | game |
 | `docs/nintendo-donkey-kong-jr.md` | game |
 | `docs/nintendo-popeye.md` | game |
 | `docs/konami-track-and-field.md` | game |
@@ -219,6 +220,7 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/asteroids-deluxe.md` | `no-section: The bootlegs` | no dumped bootleg of revision 1 or 2 with its copyright changed is known; the simulated bootleg is under In MAME |
 | `docs/taito-space-dungeon.md` | `no-section: The bootlegs` | no bootleg of Space Dungeon is known in MAME (said in the metadata) |
 | `docs/williams-stargate.md` | `no-section: The bootlegs` | there is no Stargate bootleg in MAME (said in the metadata and In short) |
+| `docs/universal-space-panic.md` | `no-section: The bootlegs` | no set of Space Panic is marked as a bootleg in MAME (said in the metadata) |
 | `docs/konami-time-pilot-84.md` | `no-section: The bootlegs` | no bootleg of Time Pilot '84 is known in MAME (said under the metadata) |
 | `docs/williams-defender.md` | `width: defender-logo-tables.png 560` | a tall diagram of six tables, 690 pixels wide; 720 would enlarge it |
 | `README.md` | `width: defender-logo-tables.png 560` | the same diagram in the README |

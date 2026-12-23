@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-three arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -20,6 +20,7 @@ It covers twenty-three arcade games from 1979 to 1986 (plus Hoei's Mayday, a rew
 | [**Defender**](docs/williams-defender.md), with Hoei's Mayday | Williams | 1980 | if the WILLIAMS logo ends somewhere else or loses its red, random bytes of the game's variables get overwritten in play (published); Mayday (Hoei): a read-back the board must answer | five bootlegs kept the logo's last 10 bytes and pass in MAME; the eight built on the White label never had the trap; without the answer, Mayday freezes in MAME | [still](#defender-williams-1980) | Previously known: Defender's logo trap and Mayday's protection. **New research:** the Defender bootlegs. **★ New:** what Mayday checks. |
 | [**Draw Poker HI-LO / HI-LO Double Up Joker Poker**](docs/kramer-draw-poker.md) | M. Kramer | 1980 | hidden notice appears when Stand + Cancel are held as two pair or better is scored | `krampcb5` retains the notice and trigger in MAME. Joker Poker 54 identity unestablished | [GIF](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980) | Previously known: the hidden notice (1986). **★ New trigger (the court opinion and Atari Compendium describe the notice after an abnormal button sequence; buttons and hand not published):** Stand + Cancel held as a hand of two pair or better is scored. **★ New:** which dumped bootleg has it. |
 | [**Red Baron**](docs/atari-red-baron.md) | Atari | 1980 | two silent checks that arm only once the high-score table fills: a RANDOM that doesn't behave like a genuine POKEY's stalls the game until the watchdog reboots it; an altered copyright line breaks frames in play | no bootleg known in MAME (forced in MAME here) | [GIF](#red-baron-atari-1980) | **★ New:** both checks tied to the high-score table (limited search). |
+| [**Space Panic**](docs/universal-space-panic.md) | Universal | 1980 | nine sums over the program and title, some starting from the title's own letters; unplayable game or black screen (in MAME); ownership mark: a hidden second name | no bootleg known in MAME (simulated here) | [GIF](#space-panic-universal-1980) | **★ New:** the sums, the letters used as addresses and the hidden name (limited search). |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) | Previously known: the hidden message. **★ New:** the silent checksums and the 64-event delay. |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) | Previously known: the checks in Williams' source. **New research:** checking the shipped ROMs and the power-up fault. |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
@@ -40,7 +41,7 @@ The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo 
 emulator, with the genuine board alongside (Part II's with an input line forced high, Asteroids Deluxe's on a simulated
 bootleg). The eight later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey
 Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua scripts and MAME's debugger: any edited ROM is a copy built from your own set and alone on the ROM path,
-and every run logs the bytes MAME actually loaded. Galaxy Wars, the 1985–86 games and the Mandinga bootlegs
+and every run logs the bytes MAME actually loaded. Galaxy Wars, Space Panic, the 1985–86 games and the Mandinga bootlegs
 (Return of the Invaders, Tiger Heli, Choplifter, Arkanoid and Mandinga) were also run in MAME
 0.285, with Lua scripts and recordings that are kept outside this repo for now; their pages say what was poked, patched or forced.
 
@@ -364,6 +365,28 @@ check's failing result is the game's own. The check fails at 63.93 s, the pictur
 board at 67.19 s.*
 
 Full details, including the ALARI side by side: [docs/atari-red-baron.md](docs/atari-red-baron.md).
+
+## Space Panic (Universal, 1980)
+
+**★ New (limited search):** Space Panic has **nine sums**, one over the whole program and one over the visible title,
+"© UNIVERSAL 1980". The title's letters are also used as **start addresses** for other sums: the year's digits for two
+(one of which never acts) and the U and N for one that was not reached in play. A failed **whole-program** sum leaves a
+game that can't be played; a failed **title** sum blanks the screen when a game starts. Those two effects were seen in
+MAME, and eight of the sums were seen running.
+
+MAME has no bootleg of it, so the demonstration is a patched copy. `panic4`, which MAME does not mark as a bootleg,
+replaces the eight working comparisons with ones that always pass.
+
+**Ownership mark:** Space Panic also carries a second UNIVERSAL line in scrambled letters. Coin, then hold Button 1 +
+Right + 1P Start, and it appears. It is drawn and never compared (**★ New**, limited search).
+
+<img src="docs/img/panic-title-pair.gif" width="720" alt="Space Panic, genuine on the left and a patched copy reading UNIUERSAL on the right: the genuine game draws its ladders and floors while the patched screen goes black but for one monster">
+
+*Left: genuine `panic`. Right: a copy we patched, V of UNIVERSAL changed to U and one unused byte changed so that the
+whole-program sum still passes. Same inputs, nothing poked. When the game starts, the patched screen stays black apart
+from one monster. In MAME.*
+
+Full details: [docs/universal-space-panic.md](docs/universal-space-panic.md).
 
 ## Space Dungeon (Taito America, 1981)
 
@@ -1087,6 +1110,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   One of the two sums (check A) is from the code only.
 - Galaxy Wars: MAME 0.285. A patched copy we made (V to U). The GIF pokes the game counter; a natural run of 32 starts
   did not. The other sets were run with the counter poked, and their coin-path port check was not examined.
+- Space Panic: MAME 0.285. Two patched copies we made. Only the whole-program and title sums were made to fail; the
+  other effects are read from the code, and the sum at `$2944` never ran.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its
@@ -1114,7 +1139,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   monitor was not tested.
 - TCRF: The Cutting Room Floor doesn't permit automated access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga or Galaxy Wars, so "not found in the sources
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars or Space Panic, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
@@ -1122,8 +1147,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the
   arcade history databases, and, except for Time Pilot '84, Gyruss and the eight later games (see the TCRF
   note above), in TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change
-  history, MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy Wars only MAME's driver source was
-  checked, with no web search. If you know otherwise, open an issue; I'd love to hear it.
+  history, MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy Wars and Space
+  Panic only MAME's driver sources were checked, with no web search. If you know otherwise, open an issue; I'd love to hear it.
 
 ## Prior art
 
@@ -1299,7 +1324,9 @@ For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together
 better is scored. For Red Baron: its POKEY check and reboot, and its copyright sum folded into the buffer swap, both
 armed from the high-score table. For Bagman: the Valadon credit screen and the blanked call in the three Moon Cresta
 bootlegs (limited search). For Galaxy Wars: the sum over the maker's name, its 32-game delay and coin lock, and what the
-Star Wars and Taito sets did with it (limited search: MAME's `8080bw.cpp` only).
+Star Wars and Taito sets did with it; for Space Panic: its nine sums, the title letters used as start addresses, their
+effects, `panic4`'s patched compares and the hidden second name (both limited search: MAME's `8080bw.cpp` and
+`cosmic.cpp` only).
 
 Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 
@@ -1311,7 +1338,8 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
 - [6502disassembly.com: Centipede](https://6502disassembly.com/va-centipede/Centipede_rev4.html), commented disassembly
 - [arcade-history.com: Lunar Rescue](https://www.arcade-history.com/game/1418/)
 - [MAME machine data: Space Invaders Part II](https://data.spludlow.co.uk/mame/machine/invadpt2)
-- MAME's driver sources ([`8080bw.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midw8080/8080bw.cpp), `asteroid.cpp`, `centiped.cpp`, `pokey.cpp`, `trackfld.cpp`, `tp84.cpp`,
+- MAME's driver sources ([`8080bw.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midw8080/8080bw.cpp),
+  [`cosmic.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/universal/cosmic.cpp), `asteroid.cpp`, `centiped.cpp`, `pokey.cpp`, `trackfld.cpp`, `tp84.cpp`,
   [`bzone.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/atari/bzone.cpp),
   [`mrdo.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/universal/mrdo.cpp),
   [`dkong.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nintendo/dkong.cpp),
