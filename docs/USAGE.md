@@ -345,7 +345,12 @@ local `.inp` stay in `kramer/out/`, with image copies in `docs/img/`.
 The pages added for 1985–86 and the Mandinga page ([arkanoid.md](arkanoid.md),
 [return-of-the-invaders.md](return-of-the-invaders.md), [tiger-heli.md](tiger-heli.md), [choplifter.md](choplifter.md),
 [mandinga.md](mandinga.md)), and the Universal pages added later ([universal-galaxy-wars.md](universal-galaxy-wars.md),
-[universal-cosmic-guerilla.md](universal-cosmic-guerilla.md), [universal-space-panic.md](universal-space-panic.md)), have no demo script in this repo yet. Their Lua scripts and recordings are
+[universal-cosmic-guerilla.md](universal-cosmic-guerilla.md), [universal-space-panic.md](universal-space-panic.md)), have no demo script in this repo yet. Nor do the eleven added in December 2026
+([universal-cosmic-alien.md](universal-cosmic-alien.md), [universal-no-mans-land.md](universal-no-mans-land.md),
+[space-attack-ii.md](space-attack-ii.md), [taito-grand-champion.md](taito-grand-champion.md), [taito-front-line.md](taito-front-line.md),
+[taito-tin-star.md](taito-tin-star.md), [taito-victorious-nine.md](taito-victorious-nine.md),
+[taito-buggy-challenge.md](taito-buggy-challenge.md), [taito-go-go-mr-yamaguchi.md](taito-go-go-mr-yamaguchi.md),
+[taito-slap-fight.md](taito-slap-fight.md) and [taito-daikaiju-no-gyakushu.md](taito-daikaiju-no-gyakushu.md)). Their Lua scripts and recordings are
 kept outside it, so each page's Rerun section gives the steps to repeat by hand through `scripts/mame.sh`. The sets they
 need are in [ROMLIST.md](ROMLIST.md#5-later-games-from-other-makers-added-november-2026).
 

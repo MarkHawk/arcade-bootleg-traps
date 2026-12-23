@@ -175,6 +175,6 @@ checked: the MAME 0.285 driver and its comments, the pages above, and four web s
   own program (genuine and `tigerhb4`) was not reverse engineered.
 - The natural trigger for the handler at `$2ED1` was not found; no natural delayed effect of B was seen.
 - `tigerhb4` does not start in MAME, so only its code was read. `tigerhb3`'s lives routine was not run.
-- Slap Fight and Get Star bootlegs were not investigated beyond their patching style; MAME's notes say `getstarb1` and
+- Slap Fight's bootlegs are covered on [their own page](taito-slap-fight.md), from their code. Get Star's were not investigated beyond their patching style; MAME's notes say `getstarb1` and
   `getstarb2` each add checks of their own, which echo `tigerhb1`'s. Not run.
 - The UKVAC board description is second-hand, from a search summary; the thread was not opened for the board's identity.

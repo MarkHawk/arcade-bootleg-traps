@@ -56,6 +56,9 @@ Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua script
 and every run logs the bytes MAME actually loaded. Galaxy Wars, Cosmic Guerilla, Space Panic, the 1985–86 games and the Mandinga bootlegs
 (Return of the Invaders, Tiger Heli, Choplifter, Arkanoid and Mandinga) were also run in MAME
 0.285, with Lua scripts and recordings that are kept outside this repo for now; their pages say what was poked, patched or forced.
+So were the eleven games added in December 2026 (Cosmic Alien, Sengoku no Jieitai / No Man's Land, Space Attack II, Grand Champion,
+Front Line, The Tin Star, Victorious Nine, Buggy Challenge, Go Go Mr. Yamaguchi, Slap Fight and Daikaiju no Gyakushu): on
+patched copies made here, with nothing poked.
 
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
 Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
@@ -79,10 +82,19 @@ to look for, fits too.
 Taito, on a timeline (each entry is a game in this repo):
 
 - **1979, free credits:** Lunar Rescue and Space Invaders Part II give free credits on copied boards.
+- **1981, free credits again:** Grand Champion gives the player a credit after every start if its maker's line is changed.
+- **1982 to 1985, name checks that spoil or stop play:** Front Line puts a letter in the score, The Tin Star crashes as play starts,
+  Victorious Nine freezes and Go Go Mr. Yamaguchi (with Kaneko) jumps to a random address. Buggy Challenge (1984) goes the
+  other way and gives the player extra fuel.
 - **1983, delayed sabotage:** Elevator Action's 68705 writes an "8" on the screen after a ROM sum fails, 6 min 55 s into play.
 - **1985, free lives:** Return of the Invaders makes every second lost life free once a copyright or ROM check fails.
 - **1986, free credits and scores on a duplicate-code mismatch:** Arkanoid copies the Z80's refresh register into the credits and
   the score addends when two copies of the same code differ.
+- **1986, slow ROM sums:** Slap Fight (with Toaplan) stops after about 13 minutes, and Daikaiju no Gyakushu freezes or restarts
+  after about one. Neither checks the name as such.
+
+Grand Champion and Buggy Challenge help the player, so it is the operator who loses. Interpretation: that is the same idea as
+the 1979 traps. The other six Taito games added with them spoil or stop the game instead.
 
 In 1985 **Return of the Invaders** hides a pair of checks (the copyright's tiles and a slow ROM sum) that make every second
 lost life free if they fail. Interpretation: like the 1979 traps, it cuts the operator's takings. Its four no-MCU bootlegs
@@ -96,12 +108,13 @@ every bootleg that did so defused it.
 
 **Universal (1979–82).** In 1979 **Galaxy Wars** sums the block that holds the maker's name, waits until the 32nd game
 and then stops taking coins, and **Cosmic Guerilla** sums its whole program at every game over and, on a failure, can
-swallow the next coin. **Space Panic** spreads nine sums over its program and title, takes some of their start addresses
+swallow the next coin. **Cosmic Alien** reads its name back off the screen and, if it is wrong, the player's gun never fires.
+In 1980 **Sengoku no Jieitai / No Man's Land** does the same with its maker's line and takes away the enemy tanks. **Space Panic** spreads nine sums over its program and title, takes some of their start addresses
 from the title's characters and hides a second UNIVERSAL line. **Mr. Do!** guards its protection chip with checksums over
 the code that reads it. A bootlegger set off that trap themselves: one real bootleg, **Mr. Du!**, put back a branch the
 code it copied had lost and fixed the ROM test's sum so that its self-test passes, but in that code the branch acts on a
 checksum that fails. In MAME, with the random roll for a diamond forced, **taking the diamond gives 41 credits instead
-of 1**. Interpretation: these read as one line of thought, a quiet sum in place of a warning: over the name or the whole
+of 1**. Interpretation: these read as one line of thought, a quiet check in place of a warning: over the name or the whole
 program, then with other checks hung on the name's characters, then over the code that asks a chip. The sources checked
 do not show that the same people or method were behind them.
 
@@ -119,6 +132,9 @@ never had it. **Stargate** (1981) hides two ROM sums whose failure corrupts a ra
 once at power-up. Hoei's **Mayday** (1980), a reworked White-label Defender, has a protection read-back of its own;
 without an answer to it, the game freezes in MAME. Interpretation: Williams' traps spoil a copied game quietly rather
 than stopping it.
+
+**Super Invaders and its copies (1980).** **Space Attack II**, a bootleg, resets if its 8 KB ROM has been changed. It did not add
+that check: it came with Super Invaders (Zenitone-Microsec), and the bootleg updated the wanted byte. Who wrote it is not known.
 
 **M. Kramer (1980).** A hidden notice survives in the bootleg `krampcb5` in MAME.
 The 1986 Andrews opinion records the notice in the defendants' game as conclusive
@@ -166,12 +182,12 @@ alternate frames, takes your lives, or prints an accusation.
 - **Heartbeat:** a message one chip sends another at a fixed rate so that the other can tell it is still running.
 - **Running sum:** a ROM checksum worked out a little at a time during play, not all at once.
 - **Refresh register (Z80 `R`):** a counter the Z80 steps through on every instruction fetch. Its value at any moment is
-  effectively random, which is why Arkanoid's check and Choplifter's jump use it.
+  effectively random, which is why Arkanoid's check, Choplifter's jump and Go Go Mr. Yamaguchi's use it.
 - **Bus master:** a chip that can halt the main CPU and read or write its memory itself. Choplifter's 8751 is one.
 - **Label colours (Defender):** Williams' Defender ROM sets are named by the colour of their chip labels: Red, Blue,
   Green and White. MAME has one set for each, plus "T.T Defender" (`defenderj`), 36 bytes from Red.
-- **CPUs:** the **8080** (Taito and Midway Space Invaders hardware), the **TMS9980A** (Universal's Cosmic Guerilla), the **6502** (Atari), the **6809** (Konami, Williams'
-  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
+- **CPUs:** the **8080** (Taito and Midway Space Invaders hardware, Space Attack II included), the **TMS9980A** (Universal's Cosmic Guerilla), the **6502** (Atari), the **6809** (Konami, Williams'
+  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, the ten Z80 games added in December 2026, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
   encrypted opcodes).
 
 ---
@@ -1061,6 +1077,8 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | `krampcb5` | Draw Poker HI-LO (Kramer) | retained the hidden notice and trigger | unaffected in MAME, notice still appears |
 | `starw`, `starw1` | Galaxy Wars | blanked the maker's name, overwrote the sum's comparison and replaced the port read | protection removed: the check cannot fail |
 | `cosmicgi` | Cosmic Guerilla | has the branch to the program sum replaced; who replaced it is not known | protection removed: the check is never entered |
+| `spaceat2` (Space Attack II) | Super Invaders (`sinvzen`) | kept the whole-ROM sum and updated the wanted byte | nothing tripped |
+| `invader4` | Space Attack II | blanked the sum (from the code) | protection removed |
 | **Mr. Du!** (`mrdu`) | Mr. Do! (Taito-licensed code) | put back a branch after a checksum that fails in that code, and kept the self-test's ROM sum | **tripped: the diamond gives 41 credits instead of 1** |
 | Mr. Lo! (`mrlo`) | Mr. Do! | NOPped both protection-chip branches and both checksum branches | protection removed: runs with no chip |
 | `mrdobl`, `mrdofabr` (Fabremar), Yankee DO! (`yankeedo`, a hack) | Mr. Do! | kept the chip reads and the checks | nothing tripped; the boards needed the chip or a copy |
@@ -1091,6 +1109,8 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | `chopliftbl` | Choplifter | the 8751's per-frame work rewritten as a Z80 routine at `$0688`; the data checks kept and answered; cold-boot ROM test skipped; licence text removed | protection answered, not removed; no check of its own |
 | `arkanoidjbl`, `arkanoidjbl2` (Beta), `ark1ball` | Arkanoid (older Japan) | kept an MCU (a copy of Taito's firmware, or MAME's substitute); both copies of the duplicate block untouched | nothing tripped; the substitute MCU differs in boot check and ball speed |
 | `arkangc`, `arkblock`, `arkgcbl`, `arkangc2`, `arkbloc2`, `arkbloc3`, `arkgcbla`, `block2`, `paddle2` | Arkanoid | no MCU; first copy replaced with their own start-up code, comparison replaced | **dodged**: the credit and score writes are skipped |
+| `slapfighb1` | Slap Fight | kept the four slow ROM sums (from the code) | not run: whether its bytes pass was not tested |
+| `slapfighb2`, `slapfighb3`, `slapfighm` | Slap Fight | blanked the adding, or made every sum pass (from the code) | protection removed |
 | `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
 
 So two bootlegs outside Taito's family tripped a check in MAME: Mr. Du!, which pays out, and Atlant Olimpic, which freezes. The
@@ -1100,12 +1120,14 @@ and `gyrussb` balanced its patch (Centuri's licensed `gyrussce`, not a bootleg, 
 deliberate can't be told from the bytes; blanking a graphics ROM, or skipping a draw call, was also simply the easiest
 way to remove a copyright line.
 
+Not counted: Astro Combat (`acombat`), a bootleg of Astro Fighter, fails an inherited check in wave 4 in MAME (wave number poked), with no visible effect.
+
 This fits the old rumour of an arcade machine that gave free games for a button trick: the copies existed, and the trick worked on them.
 Which copies pay out: [docs/bootleg-results.md](docs/bootleg-results.md#which-copies-pay-out-for-the-button-trick).
 
 ## Was this policy?
 
-Interpretation: on the evidence so far, the deliberate free-credit traps were a tactic of 1979–80, when copied boards were everywhere.
+Interpretation: on the evidence so far, the deliberate free-credit traps were a tactic of 1979–81, when copied boards were everywhere.
 Later games punished edited boards quietly or stopped them. The later payouts found come from failed checks, and
 whether anyone meant them as payouts can't be told: Mr. Du!'s, on a real bootleg (see Universal below), and Gyruss's
 free play, on an edited copy (see Konami below).
@@ -1115,7 +1137,8 @@ free play, on an edited copy (see Konami below).
   protection**: custom microcontrollers ([MCUs](#terms-used)) the game can't run without. Since checked: Balloon Bomber, Lupin III,
   Polaris, Space Chaser, Indian Battle and Steel Worker (no trap), and the Z80 games that followed: Crazy Balloon,
   Space Cruiser, Space Seeker, Alpine Ski, Wild Western, Jungle King, Front Line, Elevator Action (no free-credit
-  trap). Elevator Action's 68705 supplies part of the game's own code, and a failed ROM sum makes it write an "8" on
+  trap; Front Line spoils the score instead). Grand Champion (1981) does give free credits, and Buggy Challenge (1984) free fuel, when the
+  maker's name is changed. Elevator Action's 68705 supplies part of the game's own code, and a failed ROM sum makes it write an "8" on
   screen; its bootleg stores that code in an added ROM and patches nine places: by 1983 the protection lived in
   hardware. Taito America's Space Dungeon (1981) has silent checksums over parts of its program that
   make objects draw wrongly, one of them delayed to the 64th event; its "STOLEN" message is never shown.
@@ -1144,14 +1167,16 @@ free play, on an edited copy (see Konami below).
   checks on the whole program; whether it was a deliberate policy cannot be told from two games.
 - **Kramer:** the hidden notice survived in a copy and later supplied evidence of copying in court.
 - **Universal:** Galaxy Wars (1979) already punishes late and quietly, with a coin lock after 31 games, and Cosmic
-  Guerilla (1979) goes for the coins too, by chance, at a game over. Space Panic
-  (1980) spreads its sums about and ties some to the title. Interpretation: Galaxy Wars and Space Panic guard the name, where Mr. Do!'s sums
+  Guerilla (1979) goes for the coins too, by chance, at a game over. Cosmic Alien (1979) and Sengoku no Jieitai / No Man's Land
+  (1980) read the drawn name and spoil the game itself: no shots, or fewer and fewer enemy tanks. Space Panic
+  (1980) spreads its sums about and ties some to the title. Interpretation: Galaxy Wars, Cosmic Alien,
+  No Man's Land and Space Panic guard the name, where Mr. Do!'s sums
   guard the chip reads; Lady Bug (1981), between them, shows only a power-on sum.
   Mr. Do! (1982) relies on a protection chip, and sums the code that reads the chip. Interpretation: the
   sums make patching that code change the game quietly (scene counters, the diamond's free credit) instead of failing
   visibly. On Universal's code the diamond sum passes and on Taito's its branch was removed; only Mr. Du!'s edit makes
-  it fire, so whether a payout was ever intended can't be told. The other case found where a failed sum paid out is
-  Tempest's revision 1, whose buggy anti-piracy checksum could award 40 free credits (see [Prior art](#prior-art)).
+  it fire, so whether a payout was ever intended can't be told. Other cases found where a failed sum paid out are
+  Taito's Grand Champion, on a patched copy, and Tempest's revision 1, whose buggy anti-piracy checksum could award 40 free credits (see [Prior art](#prior-art)).
 - **Nintendo:** sabotage rather than payouts. Donkey Kong (1981) freezes if "NINTENDO" is changed; Donkey Kong Jr.
   (1982) has the same check at the same addresses and breaks the vines instead. Popeye (1982) relies on a protection
   device and adds three ROM sums: test mode at power-on, random lives after a high-score entry, and a lost credit.
@@ -1199,6 +1224,9 @@ free play, on an edited copy (see Konami below).
 9. One rule for the MAME runs in steps 7 and 8: an edited zip is the only folder on the ROM path, and the run logs
    the bytes MAME actually loaded. With the real ROM folder as a second path, MAME rejects the edited file on its
    checksum and silently loads the genuine one; that turned up in the Donkey Kong control runs.
+
+10. For the eleven games added in December 2026: one copy with a letter of the name changed, then a second with one check made to
+    pass, both on the same inputs as the genuine set. That second copy is what tells a name check from a ROM sum.
 
 Side trails: [the "kick me for a free game" story](docs/kick-me-hunt.md), looked for and not found (that search
 is what turned up Asteroids Deluxe and Centipede; General Computer's own games, Ms. Pac-Man to Quantum, were searched
@@ -1393,7 +1421,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   monitor was not tested.
 - TCRF: The Cutting Room Floor doesn't permit automated access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla or Space Panic, so "not found in the sources
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla, Space Panic or the eleven games added in December 2026, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
@@ -1403,7 +1431,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change history,
   MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy
   Wars and Space Panic: MAME's driver sources and a short web search (23 December 2026); not found in the sources
-  checked. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
+  checked. For the eleven games added in December 2026: the same two, a short web search (23 December 2026) and the comments in
+  each game's MAME driver source. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
   I'd love to hear it.
 
 ## Prior art
@@ -1461,6 +1490,16 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   [MAME Testers 05237](https://mametesters.org/view.php?id=5237), and MAME's developers patch two bytes to cure it
   ([`cosmicg.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/universal/cosmicg.cpp)). The self-check
   behind it was not found in the sources checked (limited search).
+- **Space Attack II (bootleg, 1980)**: that it is a bootleg of Super Invaders, and Space Invaders Part Four a bootleg of it, is in
+  MAME's [`8080bw.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midw8080/8080bw.cpp). The sum is
+  not mentioned there.
+- **Go Go Mr. Yamaguchi (Kaneko / Taito, 1985)**: MAME's
+  [`tsamurai.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/tsamurai.cpp) marks four reads on this
+  board "protection?". They are not the name sum described above.
+- **Slap Fight, Front Line and The Tin Star**: their 68705 protection chips are in MAME's
+  [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp) and
+  [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp). The sums are not
+  mentioned there.
 - **Popeye (Nintendo, 1982)**: the protection device, and the reset without it, are described at
   [jammarcade.net](https://jammarcade.net/popeye-tech-info/) (2017) and in MAME's driver.
 - **Track & Field (Konami, 1983)**, above, works like Donkey Kong's check (the copyright line, and a stopped game) and
@@ -1588,6 +1627,10 @@ and the hidden second name (both limited search: MAME's driver sources and a sho
 found in the sources checked).
 For Cosmic Guerilla: the self-check at game over, its penalty, that it causes the known stall, and the replaced branch
 in `cosmicgi` (limited search: MAME's driver source and MAME Testers 05237).
+For the eleven games added in December 2026 (limited search: a short web search on 23 December 2026 and the comments in MAME's
+driver sources): the name checks of Cosmic Alien, Sengoku no Jieitai / No Man's Land, Grand Champion, Front Line, The Tin Star,
+Victorious Nine, Buggy Challenge and Go Go Mr. Yamaguchi; the ROM sums of Daikaiju no Gyakushu, Slap Fight and Space Attack II;
+their penalties; and what Slap Fight's bootlegs and Space Attack II did with the sums.
 
 Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 
@@ -1614,7 +1657,12 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
   [`retofinv.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/retofinv.cpp),
   [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp),
   [`system1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/system1.cpp),
-  [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp)), for memory maps, inputs,
+  [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp),
+  [`grchamp.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/grchamp.cpp),
+  [`flstory.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/flstory.cpp),
+  [`buggychl.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/buggychl.cpp),
+  [`tsamurai.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/tsamurai.cpp),
+  [`lsasquad.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/lsasquad.cpp)), for memory maps, inputs,
   POKEY behaviour and the protection hardware; MAME commit
   [16a0695af](https://github.com/mamedev/mame/commit/16a0695afe88108dc69edcde75f39aa2057d7de4), which swapped the names
   `popeyebl` and `popeyeb2` in 2018

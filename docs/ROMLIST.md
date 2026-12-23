@@ -196,7 +196,7 @@ separate 68705 dump in the MAME set.
 
 ## 5. Later games from other makers (added November 2026)
 
-Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and the Galaxy Wars, Cosmic Guerilla and Space Panic pages, a demo). MAME 0.285 with 0.277 sets.
+Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and the Galaxy Wars, Cosmic Guerilla and Space Panic pages and the last eleven rows, added in December 2026, a demo). MAME 0.285 with 0.277 sets.
 
 | Game | Sets | Doc |
 |---|---|---|
