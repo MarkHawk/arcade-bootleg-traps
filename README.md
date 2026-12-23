@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers thirty arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers thirty-one arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -36,6 +36,7 @@ It covers thirty arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked 
 | [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) | Previously known: earlier Konami checks, and the hidden "©KONAMI 1983" ownership mark with its steps (cmonkey, UKVAC, 2016). **Previously known (cmonkey, UKVAC, 2016):** its trigger. **★ New:** the game counters, permanent arming and the Atlant Olimpic failure. |
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) | Previously known: ROM checks and the Venus patch (2015). **★ New:** the fuller list of checks, free play and the missing Venus sound (see Prior art about the unchecked 2015 attachment). |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) | Previously known: the MCU and the bootleg crack. **★ New:** the code it supplies, the '8' and the bootleg's graphics glitch. |
+| [**The Tin Star**](docs/taito-tin-star.md) | Taito | 1983 | a [sum](#terms-used) over the name TAITO; if it is wrong, the game jumps into the wrong code as play starts, resets and stops at BAD HW | no bootleg known in MAME (simulated here) | [GIF](#the-tin-star-taito-1983) | **★ New (limited search):** the name sum and the crash. |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) | Previously known: sabotage in earlier games. **★ New:** the accusation, screen flip, control swap and lost lives in '84 (limited search). |
 | [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) | Previously known: the MCU and the bootlegs. **★ New:** the TAITO text check and slow ROM sum that make every second life free, the bootleggers' NOP. |
 | [**Tiger Heli**](docs/tiger-heli.md) | Toaplan / Taito | 1985 | three 68705 checks: a power-on test, a random check that arms a delayed sound-CPU reset, and a data round trip that stops "1UP" blinking | four bootlegs dealt with all three; `tigerhb1` added a copy check of its own that halts it at the 16th miss in MAME | [GIF](#tiger-heli-toaplan--taito-1985) | Previously known: the 68705 and MAME's "seems patched" comments. **New research:** how each bootleg handles the three checks. **★ New:** `tigerhb1`'s own copy check (limited search). |
@@ -770,6 +771,23 @@ Made with `taito/demo_elevator.sh`.*
 
 Full details, including the bootleg's graphics glitch (seen once in natural play in MAME): [docs/taito-elevator-action.md](docs/taito-elevator-action.md).
 
+## The Tin Star (Taito, 1983)
+
+**★ New (limited search):** The Tin Star sums the five letters of **TAITO** about 12 seconds in. If the sum is wrong, then
+as play starts the game jumps through a table into the middle of other routines. In MAME it reset and stayed at a **BAD HW**
+screen, which looks like a broken board.
+
+It also has a slow ROM sum that never finished in the runs here; it was not the cause. `tinstara` keeps the name check
+(code only). MAME has no bootleg of it, so the demonstration is a patched copy.
+
+<img src="docs/img/tinstar-reset-pair.gif" width="720" alt="The Tin Star, genuine on the left and a patched copy on the right: the genuine side plays round 1 while the copy resets and stops at a BAD HW message">
+
+*Left: genuine `tinstar`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte to balance it. Same
+inputs on both sides, nothing poked. Frames 1,200 to 1,500, counted from the game's own reset at start-up: the copy resets
+at about frame 1,361 and stops at BAD HW. In MAME.*
+
+Full details: [docs/taito-tin-star.md](docs/taito-tin-star.md).
+
 ## Time Pilot '84 (Konami, 1984)
 
 Time Pilot '84 checksums its copyright, "© KONAMI", and a stored message, "THIS IS AN ILLEGAL DUPLICATE OF KONAMI'S
@@ -1251,6 +1269,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Space Attack II: MAME 0.285. Patched copies we made of `spaceat2` and `sinvzen`, nothing poked. No picture. `invader4` is code only.
 - Grand Champion: MAME 0.285. A patched copy we made, nothing poked. `grchampa`'s two checks are code only: that set kept resetting after a coin in MAME, even unpatched.
 - Front Line: MAME 0.285. A patched copy we made, nothing poked. One of its effects (`$58E2`) is code only, and the slow ROM sums' own penalties were not seen. `frontlina` was not run.
+- The Tin Star: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is not known. `tinstara` is code only.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its

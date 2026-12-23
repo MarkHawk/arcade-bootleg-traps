@@ -224,6 +224,7 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | Space Attack II (bootleg, 1980) | `spaceat2`; `sinvzen` (Super Invaders), `invader4` (Space Invaders Part Four) | [space-attack-ii.md](space-attack-ii.md) |
 | Grand Champion (Taito, 1981) | `grchamp`; also `grchampa`, `grchampb` | [taito-grand-champion.md](taito-grand-champion.md) |
 | Front Line (Taito, 1982) | `frontlin`; also `frontlina` | [taito-front-line.md](taito-front-line.md) |
+| The Tin Star (Taito, 1983) | `tinstar`; also `tinstara` | [taito-tin-star.md](taito-tin-star.md) |
 
 ---
 
