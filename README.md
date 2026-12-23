@@ -45,7 +45,7 @@ It covers thirty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Choplifter**](docs/choplifter.md) | Sega | 1985 | an 8751 microcontroller that halts the Z80 and checks its ROM in three layers: a sum (wrong: the game never starts), a CRC (wrong alone: one RAM byte incremented every 1,513 frames) and a data check (wrong: a random jump, then a crash) | Sega's own unprotected build moves the work into Z80 code; the bootleg rewrote it as a short Z80 routine and answers the checks | [GIF](#choplifter-sega-1985) | Previously known: the 8751 hookup (PR #2074, `system1.cpp`) and the 315-5151 decap. **★ New:** what the three check layers do and how the bootleg answers them. |
 | [**Go Go Mr. Yamaguchi**](docs/taito-go-go-mr-yamaguchi.md) | Kaneko / Taito | 1985 | a [sum](#terms-used) over the TAITO CORP line; if it is wrong, the game jumps to a random address in play and restarts | no bootleg known in MAME (simulated here) | [GIF](#go-go-mr-yamaguchi-kaneko--taito-1985) | Previously known: reads MAME's `tsamurai.cpp` marks "protection?", a different thing. **★ New (limited search):** the name sum and the random jump. |
 | [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) | Previously known: the MCU protection and MAME's substitute MCU (`arkanoid.cpp`). **★ New:** the duplicate-code comparison and its credit and score writes; the bootleg MCU's ball-speed reply. |
-| [**Slap Fight**](docs/taito-slap-fight.md) | Toaplan / Taito | 1986 | four slow ROM [sums](#terms-used), not a name check; the first to fail gives a brief glitch, the second stops the game about 13 minutes in (the other two: code only) | two bootlegs blanked the adds, `slapfighm` forces every sum to pass, `slapfighb1` kept them (all from the code) | [GIF](#slap-fight-toaplan--taito-1986) | Previously known: the 68705 (MAME's `slapfght.cpp`). **★ New (limited search):** the four sums, the stop and what the bootlegs did. |
+| [**Slap Fight**](docs/taito-slap-fight.md) | Toaplan / Taito | 1986 | four slow ROM [sums](#terms-used), not a name check; the first to fail gives a brief glitch, the second stops the game about 13 minutes in (the other two: code only) | all four bootleg sets looked at have the checks switched off. In `slapfighb1` the sums still run and all four fail in MAME, but nothing acts on them; the other three are from the code | [GIF](#slap-fight-toaplan--taito-1986) | Previously known: the 68705 (MAME's `slapfght.cpp`). **★ New (limited search):** the four sums, the stop and how the bootlegs' checks are switched off. |
 | [**Daikaiju no Gyakushu**](docs/taito-daikaiju-no-gyakushu.md) | Taito | 1986 | seven ROM [sums](#terms-used) that step through the ROM differently, not a name check; one of them, about a minute in, makes play freeze or restart (the others: code only) | no bootleg known in MAME (simulated here) | [GIF](#daikaiju-no-gyakushu-taito-1986) | **★ New (limited search):** the seven sums and the freeze. |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
@@ -58,7 +58,7 @@ and every run logs the bytes MAME actually loaded. Galaxy Wars, Cosmic Guerilla,
 0.285, with Lua scripts and recordings that are kept outside this repo for now; their pages say what was poked, patched or forced.
 So were the eleven games added in December 2026 (Cosmic Alien, Sengoku no Jieitai / No Man's Land, Space Attack II, Grand Champion,
 Front Line, The Tin Star, Victorious Nine, Buggy Challenge, Go Go Mr. Yamaguchi, Slap Fight and Daikaiju no Gyakushu): on
-patched copies made here, with nothing poked.
+patched copies made here, with nothing poked. Slap Fight's bootleg `slapfighb1` was run untouched.
 
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
 Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
@@ -992,8 +992,11 @@ sums, **not a name check**: with a letter of TAITO wrong and all four balanced, 
 first sum gives a passing glitch. A failed second sum, about 13 minutes in, **stops the game** on a black screen. **Sums 3
 and 4 are code only.**
 
-`alcon` and the bootleg `slapfighb1` have the sums at the same addresses, `slapfigha` at others. The bootlegs `slapfighb2` and
-`slapfighb3` blanked the adding, and `slapfighm` makes every sum pass. All of that is from their code.
+`alcon` has the sums at the same addresses, `slapfigha` at others (from their code). **All four bootleg sets looked at have
+the checks switched off.** In `slapfighb1` the four sums still run, and **all four fail on its own bytes**, but the `ret z`
+after each compare is now a plain `ret`, so nothing happens: the untouched set ran to frame 110,000 in MAME with ordinary
+scripted play. In `slapfighb2` and `slapfighb3` the adding is blanked too, and in `slapfighm` every sum passes (those three
+are from their code).
 
 <img src="docs/img/slapfigh-stop-pair.gif" width="720" alt="Slap Fight, genuine on the left and a patched copy on the right: the genuine side flies on while the copy goes to a black screen with RAM CHECK OK and stray sprites, and stays there">
 
@@ -1109,8 +1112,8 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | `chopliftbl` | Choplifter | the 8751's per-frame work rewritten as a Z80 routine at `$0688`; the data checks kept and answered; cold-boot ROM test skipped; licence text removed | protection answered, not removed; no check of its own |
 | `arkanoidjbl`, `arkanoidjbl2` (Beta), `ark1ball` | Arkanoid (older Japan) | kept an MCU (a copy of Taito's firmware, or MAME's substitute); both copies of the duplicate block untouched | nothing tripped; the substitute MCU differs in boot check and ball speed |
 | `arkangc`, `arkblock`, `arkgcbl`, `arkangc2`, `arkbloc2`, `arkbloc3`, `arkgcbla`, `block2`, `paddle2` | Arkanoid | no MCU; first copy replaced with their own start-up code, comparison replaced | **dodged**: the credit and score writes are skipped |
-| `slapfighb1` | Slap Fight | kept the four slow ROM sums (from the code) | not run: whether its bytes pass was not tested |
-| `slapfighb2`, `slapfighb3`, `slapfighm` | Slap Fight | blanked the adding, or made every sum pass (from the code) | protection removed |
+| `slapfighb1` | Slap Fight | the four slow ROM sums still run and all four fail, but the `ret z` after each compare is now `ret` | protection removed: untouched, it ran to frame 110,000 in MAME and nothing happened |
+| `slapfighb2`, `slapfighb3`, `slapfighm` | Slap Fight | the adding is blanked, or every sum passes (from the code) | protection removed |
 | `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
 
 So two bootlegs outside Taito's family tripped a check in MAME: Mr. Du!, which pays out, and Atlant Olimpic, which freezes. The
@@ -1392,7 +1395,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Victorious Nine: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is unknown.
 - Buggy Challenge: MAME 0.285. A patched copy we made, nothing poked; pedal and wheel worked by a script. A still, no GIF. Its slow ROM sum never finished, so that sum's effect is unknown. `buggychlt` is code only.
 - Go Go Mr. Yamaguchi: MAME 0.285. A patched copy we made, nothing poked. The penalty jumps to a changing address, so other runs could end differently.
-- Slap Fight: MAME 0.285. Patched copies we made, nothing poked. Sums 3 and 4, and everything about the other sets, are code only.
+- Slap Fight: MAME 0.285. Patched copies we made, and `slapfighb1` untouched; nothing poked. The penalties of sums 3 and 4, and everything about the sets other than `slapfigh` and `slapfighb1`, are code only.
 - Daikaiju no Gyakushu: MAME 0.285. Patched copies we made, nothing poked. Six of its seven sums are code only.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
@@ -1630,7 +1633,7 @@ in `cosmicgi` (limited search: MAME's driver source and MAME Testers 05237).
 For the eleven games added in December 2026 (limited search: a short web search on 23 December 2026 and the comments in MAME's
 driver sources): the name checks of Cosmic Alien, Sengoku no Jieitai / No Man's Land, Grand Champion, Front Line, The Tin Star,
 Victorious Nine, Buggy Challenge and Go Go Mr. Yamaguchi; the ROM sums of Daikaiju no Gyakushu, Slap Fight and Space Attack II;
-their penalties; and what Slap Fight's bootlegs and Space Attack II did with the sums.
+their penalties; how the sums are switched off in Slap Fight's bootlegs; and what Space Attack II did with its sum.
 
 Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 
