@@ -226,6 +226,7 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | Front Line (Taito, 1982) | `frontlin`; also `frontlina` | [taito-front-line.md](taito-front-line.md) |
 | The Tin Star (Taito, 1983) | `tinstar`; also `tinstara` | [taito-tin-star.md](taito-tin-star.md) |
 | Victorious Nine (Taito, 1984) | `victnine` | [taito-victorious-nine.md](taito-victorious-nine.md) |
+| Buggy Challenge (Taito, 1984) | `buggychl`; also `buggychlt` (Tecfri licence) | [taito-buggy-challenge.md](taito-buggy-challenge.md) |
 
 ---
 

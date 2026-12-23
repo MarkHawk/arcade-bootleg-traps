@@ -102,6 +102,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/mandinga.md` | game |
 | `docs/tiger-heli.md` | game |
 | `docs/choplifter.md` | game |
+| `docs/taito-buggy-challenge.md` | game |
 | `docs/taito-victorious-nine.md` | game |
 | `docs/taito-tin-star.md` | game |
 | `docs/taito-front-line.md` | game |
@@ -230,6 +231,9 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/williams-stargate.md` | `no-section: The bootlegs` | there is no Stargate bootleg in MAME (said in the metadata and In short) |
 | `docs/universal-space-panic.md` | `no-section: The bootlegs` | no set of Space Panic is marked as a bootleg in MAME (said in the metadata) |
 | `docs/konami-time-pilot-84.md` | `no-section: The bootlegs` | no bootleg of Time Pilot '84 is known in MAME (said under the metadata) |
+| `docs/taito-buggy-challenge.md` | `no-section: The bootlegs` | no set of Buggy Challenge is marked as a bootleg in MAME (said in the metadata) |
+| `docs/taito-buggy-challenge.md` | `width: buggychl-fuel-pair.png 460` | a tall still of three pairs, at its own width; 720 would enlarge it |
+| `README.md` | `width: buggychl-fuel-pair.png 460` | a tall still of three pairs, at its own width; 720 would enlarge it |
 | `docs/taito-victorious-nine.md` | `no-section: The bootlegs` | Victorious Nine has one set in MAME and no bootleg (said in the metadata) |
 | `docs/taito-tin-star.md` | `no-section: The bootlegs` | no set of The Tin Star is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-front-line.md` | `no-section: The bootlegs` | no set of Front Line is marked as a bootleg in MAME (said in the metadata) |
