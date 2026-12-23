@@ -13,11 +13,13 @@ lasts longer.
 
 It also has a slow ROM sum that never finished in the runs here, so **what that one does is unknown**.
 
-<img src="img/buggychl-fuel-pair.png" width="460" alt="Buggy Challenge at three moments of the same game, genuine on the left and a patched copy on the right: the genuine fuel bar shrinks to almost nothing while the copy's stays longer each time">
+<img src="img/buggychl-game-pair.gif" width="720" alt="Buggy Challenge, genuine on the left and a patched copy on the right, with the fuel count under each: over the same frames the genuine fuel falls from 509 to 343 while the copy rises from 470 to 900">
 
-*A still, not a GIF. Left: genuine `buggychl`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte
-to balance it. Frames 5,400, 6,300 and 7,000 of a real game: same inputs on both sides (pedal and wheel worked by a
-script), nothing poked. The copy gains fuel at each jump or hit; the genuine side is almost out by frame 7,000. In MAME.*
+*Left: genuine `buggychl`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte to balance it.
+Played by a script: same inputs on both sides, nothing poked, the fuel count read from RAM. **The two cars are on different
+drives**, so this shows the fuel rule and not the same drive twice. Frames 5,400 to 6,000: the genuine fuel goes from 509
+down to 343, the copy's from 470 up to 900. The evidence for the cause is the control copy (letter still wrong, wanted byte
+changed to suit), which behaved like the genuine set. In MAME.*
 
 ## The check
 
@@ -82,5 +84,6 @@ automated access, so its pages were not checked.
 - MAME 0.285, emulation only, not real hardware.
 - The patched copies are ones we made. They are not dumped bootlegs.
 - Nothing was poked. The pedal and wheel were worked by a script, because an input recording drifted on playback.
-- The picture is a still; there is no GIF.
+- The two sides of the GIF are different drives, because the extra fuel had already changed the copy's game. The GIF shows
+  the fuel rule; the evidence for the cause is the control copy under [In MAME](#in-mame).
 - The slow ROM sum's effect is unknown. `buggychlt` is code only.

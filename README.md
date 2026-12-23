@@ -39,7 +39,7 @@ It covers thirty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**The Tin Star**](docs/taito-tin-star.md) | Taito | 1983 | a [sum](#terms-used) over the name TAITO; if it is wrong, the game jumps into the wrong code as play starts, resets and stops at BAD HW | no bootleg known in MAME (simulated here) | [GIF](#the-tin-star-taito-1983) | **★ New (limited search):** the name sum and the crash. |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) | Previously known: sabotage in earlier games. **★ New:** the accusation, screen flip, control swap and lost lives in '84 (limited search). |
 | [**Victorious Nine**](docs/taito-victorious-nine.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO during the first inning; if it is wrong, play freezes | no bootleg known in MAME (simulated here) | [GIF](#victorious-nine-taito-1984) | **★ New (limited search):** the name sum and the freeze. |
-| [**Buggy Challenge**](docs/taito-buggy-challenge.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO; if it is wrong, the **player gains fuel** at every jump or hit, so a coin lasts longer and the operator loses | no bootleg known in MAME (simulated here) | [still](#buggy-challenge-taito-1984) | **★ New (limited search):** the name sum and the extra fuel. |
+| [**Buggy Challenge**](docs/taito-buggy-challenge.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO; if it is wrong, the **player gains fuel** at every jump or hit, so a coin lasts longer and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#buggy-challenge-taito-1984) | **★ New (limited search):** the name sum and the extra fuel. |
 | [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) | Previously known: the MCU and the bootlegs. **★ New:** the TAITO text check and slow ROM sum that make every second life free, the bootleggers' NOP. |
 | [**Tiger Heli**](docs/tiger-heli.md) | Toaplan / Taito | 1985 | three 68705 checks: a power-on test, a random check that arms a delayed sound-CPU reset, and a data round trip that stops "1UP" blinking | four bootlegs dealt with all three; `tigerhb1` added a copy check of its own that halts it at the 16th miss in MAME | [GIF](#tiger-heli-toaplan--taito-1985) | Previously known: the 68705 and MAME's "seems patched" comments. **New research:** how each bootleg handles the three checks. **★ New:** `tigerhb1`'s own copy check (limited search). |
 | [**Choplifter**](docs/choplifter.md) | Sega | 1985 | an 8751 microcontroller that halts the Z80 and checks its ROM in three layers: a sum (wrong: the game never starts), a CRC (wrong alone: one RAM byte incremented every 1,513 frames) and a data check (wrong: a random jump, then a crash) | Sega's own unprotected build moves the work into Z80 code; the bootleg rewrote it as a short Z80 routine and answers the checks | [GIF](#choplifter-sega-1985) | Previously known: the 8751 hookup (PR #2074, `system1.cpp`) and the 315-5151 decap. **★ New:** what the three check layers do and how the bootleg answers them. |
@@ -857,16 +857,18 @@ Full details: [docs/taito-victorious-nine.md](docs/taito-victorious-nine.md).
 
 **★ New (limited search):** Buggy Challenge sums the five letters of the drawn name **TAITO** during its title screen. If the
 sum is wrong, each jump or hit **adds 26 units of fuel**. Fuel is what ends the game, so **this helps the player, and the
-operator loses**: in the same real game the genuine set ran out by frame 7,200 and the copy was still driving at frame 8,000.
+operator loses**: given the same scripted inputs, the genuine set ran out by frame 7,200 and the copy was still driving at frame 8,000.
 
 It also has a **slow ROM sum** that never finished in the runs here, so **what that one does is unknown**. The Tecfri
 version, `buggychlt`, has the same check (code only). MAME has no bootleg of it, so the demonstration is a patched copy.
 
-<img src="docs/img/buggychl-fuel-pair.png" width="460" alt="Buggy Challenge at three moments of the same game, genuine on the left and a patched copy on the right: the genuine fuel bar shrinks to almost nothing while the copy's stays longer each time">
+<img src="docs/img/buggychl-game-pair.gif" width="720" alt="Buggy Challenge, genuine on the left and a patched copy on the right, with the fuel count under each: over the same frames the genuine fuel falls from 509 to 343 while the copy rises from 470 to 900">
 
-*A still, not a GIF. Left: genuine `buggychl`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte
-to balance it. Frames 5,400, 6,300 and 7,000 of a real game: same inputs on both sides (pedal and wheel worked by a
-script), nothing poked. The copy gains fuel at each jump or hit; the genuine side is almost out by frame 7,000. In MAME.*
+*Left: genuine `buggychl`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte to balance it.
+Played by a script: same inputs on both sides, nothing poked, the fuel count read from RAM. **The two cars are on different
+drives**, so this shows the fuel rule and not the same drive twice. Frames 5,400 to 6,000: the genuine fuel goes from 509
+down to 343, the copy's from 470 up to 900. The evidence for the cause is the control copy (letter still wrong, wanted byte
+changed to suit), which behaved like the genuine set. In MAME.*
 
 Full details: [docs/taito-buggy-challenge.md](docs/taito-buggy-challenge.md).
 
@@ -1399,7 +1401,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Front Line: MAME 0.285. A patched copy we made, nothing poked. One of its effects (`$58E2`) is code only, and the slow ROM sums' own penalties were not seen. `frontlina` was not run.
 - The Tin Star: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is not known. `tinstara` is code only.
 - Victorious Nine: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is unknown.
-- Buggy Challenge: MAME 0.285. A patched copy we made, nothing poked; pedal and wheel worked by a script. A still, no GIF. Its slow ROM sum never finished, so that sum's effect is unknown. `buggychlt` is code only.
+- Buggy Challenge: MAME 0.285. A patched copy we made, nothing poked; pedal and wheel worked by a script. The GIF's two sides are different drives. Its slow ROM sum never finished, so that sum's effect is unknown. `buggychlt` is code only.
 - Go Go Mr. Yamaguchi: MAME 0.285. A patched copy we made, nothing poked. The penalty jumps to a changing address, so other runs could end differently.
 - Slap Fight: MAME 0.285. Patched copies we made, and `slapfighb1` untouched; nothing poked. The penalties of sums 3 and 4, and everything about the sets other than `slapfigh` and `slapfighb1`, are code only.
 - Daikaiju no Gyakushu: MAME 0.285. Patched copies we made, nothing poked. Six of its seven sums are code only.

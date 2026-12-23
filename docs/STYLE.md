@@ -237,8 +237,6 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/taito-daikaiju-no-gyakushu.md` | `no-section: The bootlegs` | Daikaiju no Gyakushu has one set in MAME and no bootleg (said in the metadata) |
 | `docs/taito-go-go-mr-yamaguchi.md` | `no-section: The bootlegs` | Go Go Mr. Yamaguchi has one set in MAME and no bootleg (said in the metadata) |
 | `docs/taito-buggy-challenge.md` | `no-section: The bootlegs` | no set of Buggy Challenge is marked as a bootleg in MAME (said in the metadata) |
-| `docs/taito-buggy-challenge.md` | `width: buggychl-fuel-pair.png 460` | a tall still of three pairs, at its own width; 720 would enlarge it |
-| `README.md` | `width: buggychl-fuel-pair.png 460` | a tall still of three pairs, at its own width; 720 would enlarge it |
 | `docs/taito-victorious-nine.md` | `no-section: The bootlegs` | Victorious Nine has one set in MAME and no bootleg (said in the metadata) |
 | `docs/taito-tin-star.md` | `no-section: The bootlegs` | no set of The Tin Star is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-front-line.md` | `no-section: The bootlegs` | no set of Front Line is marked as a bootleg in MAME (said in the metadata) |
