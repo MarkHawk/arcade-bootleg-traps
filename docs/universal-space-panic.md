@@ -26,7 +26,7 @@ side plays and the patched screen stays black apart from one monster. In MAME.*
 |---|---|---|---|---|---|
 | `$0A77` | `$0000`-`$03FF` | RAM pointer at `$4070` | boot, and again from `$237C` | jump through `$4004` | yes |
 | `$28BD`, **whole program** | `$0000`-`$37FF` | RAM pointer at `$4070`, length from `$080B` | from frame 40, continuously | memory zero-filled, carries on at `$23BF` | yes, failure too |
-| `$1A0E` | `$097E`-`$0B4A` | built into the code | attract and play | jumps to the hidden-line routine, which does nothing unless its buttons are held | yes |
+| `$1A0E` | `$097E`-`$0A4A` | built into the code | attract and play | jumps to the hidden-line routine, which does nothing unless its buttons are held | yes |
 | `$063D` | `$19B6`-`$1AB5` | **year digits** at `$05F1`, plus `$10B5` | attract | **none: it compares with the loop counter, not the sum** | yes (inert) |
 | `$073F` | `$260D`-`$2910` | **year digits** at `$05F2`, plus `$1E04` | attract | `jp (hl)` through `$074C` | yes |
 | `$0B46` | `$2D59`-`$3158` | built into the code | game start | `jp (hl)` to just past the range | yes |
