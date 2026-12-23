@@ -222,6 +222,7 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | Cosmic Alien (Universal, 1979) | `cosmica1` (first version), `cosmica` (version II); also `cosmica2a`, `cosmica22`, `cosmica23` | [universal-cosmic-alien.md](universal-cosmic-alien.md) |
 | Sengoku no Jieitai / No Man's Land (Universal, 1980) | `nomnlnd`; `nomnlndg` (Gottlieb licence) | [universal-no-mans-land.md](universal-no-mans-land.md) |
 | Space Attack II (bootleg, 1980) | `spaceat2`; `sinvzen` (Super Invaders), `invader4` (Space Invaders Part Four) | [space-attack-ii.md](space-attack-ii.md) |
+| Grand Champion (Taito, 1981) | `grchamp`; also `grchampa`, `grchampb` | [taito-grand-champion.md](taito-grand-champion.md) |
 
 ---
 

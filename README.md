@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-eight arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-nine arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -27,6 +27,7 @@ It covers twenty-eight arcade games from 1979 to 1986 (plus Hoei's Mayday, a rew
 | [**Space Attack II**](docs/space-attack-ii.md) | bootleg (Video Games UK) | 1980 | a slow [sum](#terms-used) over its whole 8 KB ROM, not a name check; if it is wrong, the game resets after about 4.5 minutes, again and again | the check came with Super Invaders, which it copies; the bootleg updated the wanted byte, so it passes in MAME. Space Invaders Part Four blanked it | [no picture](#space-attack-ii-video-games-uk-bootleg-1980) | Previously known: that it is a bootleg of Super Invaders (MAME's `8080bw.cpp`). **★ New (limited search):** the sum, the reset and where it came from. |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) | Previously known: the hidden message. **★ New:** the silent checksums and the 64-event delay. |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) | Previously known: the checks in Williams' source. **New research:** checking the shipped ROMs and the power-up fault. |
+| [**Grand Champion**](docs/taito-grand-champion.md) | Taito | 1981 | a [sum](#terms-used) over the maker's line at every start; if it is wrong, the **player gets a free credit** each time and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#grand-champion-taito-1981) | **★ New (limited search):** the name sum and the free credit. |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) | Previously known: the protection device. **★ New:** the three software checks and how the bootlegs handled them. |
 | [**Mandinga**](docs/mandinga.md) (Spanish Amidar bootlegs) | bootleggers (Konami's Amidar) | 1982 | Konami's own Amidar and Video Hustler have no copy check; the bootleg boot ROM adds one | `mandingac` and `mandingarf` sum their own on-screen text: one changed title letter restarts the board about every 10 frames in MAME | [GIF](#mandinga-spanish-amidar-bootlegs-1982) | **★ New:** the boot ROM's checksum of the on-screen text (limited search). Footnote only: a bonus-credit hook whose effect on real hardware is unknown. |
@@ -523,6 +524,23 @@ has the one power-up write described above. From the doc's "In MAME" table; made
 which logs the sums and every corrupting write.*
 
 Full details: [docs/williams-stargate.md](docs/williams-stargate.md).
+
+## Grand Champion (Taito, 1981)
+
+**★ New (limited search):** at every start, Grand Champion sums the maker's line (TAITO CORP) and 16 bytes of code. If the
+sum is wrong and no credits are left, it adds one. **This helps the player: every game pays for the next one, and the
+operator loses.** With one coin, the patched copy started a second race by itself and had another credit waiting.
+
+`grchampa` has the same idea at two other places, one that hangs and one that gives the credit. Both are **code only**. No
+such sum was found in `grchampb`. MAME has no bootleg of it, so the demonstration is a patched copy.
+
+<img src="docs/img/grchamp-credit-pair.gif" width="720" alt="Grand Champion, genuine on the left and a patched copy on the right, one coin in each: after the first race the genuine side shows its title screen while the copy starts a second race by itself">
+
+*Left: genuine `grchamp`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte to balance it. One
+coin on each side and no other input, nothing poked. Frames 12,000 to 13,200, after the first race: the genuine side goes
+back to its title, while the copy starts a second race on a free credit. In MAME.*
+
+Full details: [docs/taito-grand-champion.md](docs/taito-grand-champion.md).
 
 ## Mr. Do! (Universal, 1982)
 
@@ -1213,6 +1231,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Cosmic Alien: MAME 0.285. Patched copies we made of `cosmica1` and `cosmica`, nothing poked. The other three sets are code only.
 - Sengoku no Jieitai / No Man's Land: MAME 0.285. A patched copy we made, nothing poked. `nomnlndg` is code only.
 - Space Attack II: MAME 0.285. Patched copies we made of `spaceat2` and `sinvzen`, nothing poked. No picture. `invader4` is code only.
+- Grand Champion: MAME 0.285. A patched copy we made, nothing poked. `grchampa`'s two checks are code only: that set kept resetting after a coin in MAME, even unpatched.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its
