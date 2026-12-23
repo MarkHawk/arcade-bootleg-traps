@@ -196,12 +196,13 @@ separate 68705 dump in the MAME set.
 
 ## 5. Later games from other makers (added November 2026)
 
-Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and the Galaxy Wars and Space Panic pages, a demo). MAME 0.285 with 0.277 sets.
+Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and the Galaxy Wars, Cosmic Guerilla and Space Panic pages, a demo). MAME 0.285 with 0.277 sets.
 
 | Game | Sets | Doc |
 |---|---|---|
 | Draw Poker HI-LO / HI-LO Double Up Joker Poker (Kramer, 1980) | ★ `dphl` for the demo. Also tested: `smshilo` and bootleg `krampcb5` (inside `krampcb2.zip` in merged sets). Their link to historical Joker Poker 54 is unestablished | [kramer-draw-poker.md](kramer-draw-poker.md) |
 | Galaxy Wars (Universal, 1979) | `galxwars`, `galxwars2`, `galxwarst`, `galxwarst2`; bootlegs `starw`, `starw1` | [universal-galaxy-wars.md](universal-galaxy-wars.md) |
+| Cosmic Guerilla (Universal, 1979) | `cosmicg`; bootleg `cosmicgi` | [universal-cosmic-guerilla.md](universal-cosmic-guerilla.md) |
 | Space Panic (Universal, 1980) | `panic`, `panic2`, `panic3`, `panic4`, `panich`, `panicger` | [universal-space-panic.md](universal-space-panic.md) |
 | Battlezone (Atari, 1980) | `bzone`, `bzonea`, `bzonec`; bootleg `dsrtwars` | [atari-battlezone.md](atari-battlezone.md) |
 | Defender (Williams, 1980) | `defender`, `defenderb`, `defenderg`, `defenderw`, `defenderj`; bootlegs ★ `defenseb`, ★ `defenderom`, ★ `attackf`, ★ `defence`, ★ `galwars2`, `defcmnd`, `startrkd`, `tornado1`, `tornado2`, `zero`, `zero2`, `defndjeu`, `nextcent` (the 0.277 `nextcent` lacks one PROM; it was run from a newer dump) | [williams-defender.md](williams-defender.md) |

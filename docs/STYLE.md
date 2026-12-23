@@ -89,6 +89,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/universal-mr-do.md` | game |
 | `docs/universal-galaxy-wars.md` | game |
 | `docs/universal-space-panic.md` | game |
+| `docs/universal-cosmic-guerilla.md` | game |
 | `docs/nintendo-donkey-kong-jr.md` | game |
 | `docs/nintendo-popeye.md` | game |
 | `docs/konami-track-and-field.md` | game |
