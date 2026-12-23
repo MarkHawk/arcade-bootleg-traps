@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers thirty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers thirty-five arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -45,6 +45,7 @@ It covers thirty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewo
 | [**Choplifter**](docs/choplifter.md) | Sega | 1985 | an 8751 microcontroller that halts the Z80 and checks its ROM in three layers: a sum (wrong: the game never starts), a CRC (wrong alone: one RAM byte incremented every 1,513 frames) and a data check (wrong: a random jump, then a crash) | Sega's own unprotected build moves the work into Z80 code; the bootleg rewrote it as a short Z80 routine and answers the checks | [GIF](#choplifter-sega-1985) | Previously known: the 8751 hookup (PR #2074, `system1.cpp`) and the 315-5151 decap. **★ New:** what the three check layers do and how the bootleg answers them. |
 | [**Go Go Mr. Yamaguchi**](docs/taito-go-go-mr-yamaguchi.md) | Kaneko / Taito | 1985 | a [sum](#terms-used) over the TAITO CORP line; if it is wrong, the game jumps to a random address in play and restarts | no bootleg known in MAME (simulated here) | [GIF](#go-go-mr-yamaguchi-kaneko--taito-1985) | Previously known: reads MAME's `tsamurai.cpp` marks "protection?", a different thing. **★ New (limited search):** the name sum and the random jump. |
 | [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) | Previously known: the MCU protection and MAME's substitute MCU (`arkanoid.cpp`). **★ New:** the duplicate-code comparison and its credit and score writes; the bootleg MCU's ball-speed reply. |
+| [**Slap Fight**](docs/taito-slap-fight.md) | Toaplan / Taito | 1986 | four slow ROM [sums](#terms-used), not a name check; the first to fail gives a brief glitch, the second stops the game about 13 minutes in (the other two: code only) | two bootlegs blanked the adds, `slapfighm` forces every sum to pass, `slapfighb1` kept them (all from the code) | [GIF](#slap-fight-toaplan--taito-1986) | Previously known: the 68705 (MAME's `slapfght.cpp`). **★ New (limited search):** the four sums, the stop and what the bootlegs did. |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
 `scripts/verify.py` (Taito) and `atari/verify_atari.py` (Atari), and every free-credit trap is shown working in an
@@ -967,6 +968,24 @@ and shows 2,379,720 at frame 2540; a paid control with the same inputs and nothi
 
 Full details, including the bootleg-by-bootleg table: [docs/arkanoid.md](docs/arkanoid.md).
 
+## Slap Fight (Toaplan / Taito, 1986)
+
+**★ New (limited search):** Slap Fight runs **four slow sums over its ROM** (`$0000`-`$BFFF`) while you play. These are ROM
+sums, **not a name check**: with a letter of TAITO wrong and all four balanced, nothing happened in 48,000 frames. A failed
+first sum gives a passing glitch. A failed second sum, about 13 minutes in, **stops the game** on a black screen. **Sums 3
+and 4 are code only.**
+
+`alcon` and the bootleg `slapfighb1` have the sums at the same addresses, `slapfigha` at others. The bootlegs `slapfighb2` and
+`slapfighb3` blanked the adding, and `slapfighm` makes every sum pass. All of that is from their code.
+
+<img src="docs/img/slapfigh-stop-pair.gif" width="720" alt="Slap Fight, genuine on the left and a patched copy on the right: the genuine side flies on while the copy goes to a black screen with RAM CHECK OK and stray sprites, and stays there">
+
+*Left: genuine `slapfigh`. Right: a copy we patched, with an A of TAITO changed to B and one byte to balance the power-on
+test, so the four slow sums fail. Same inputs on both sides, nothing poked. Frames 45,840 to 46,440, about 13 minutes in:
+the second sum fails at frame 45,988 and the copy stops. In MAME.*
+
+Full details: [docs/taito-slap-fight.md](docs/taito-slap-fight.md).
+
 ## Hidden credits and messages
 
 Hidden credits, greetings and jokes that are not anti-copy checks belong in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs). Ownership marks remain here, with player-triggered examples listed in its [eggs table](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#eggs-table).
@@ -1327,6 +1346,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Victorious Nine: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is unknown.
 - Buggy Challenge: MAME 0.285. A patched copy we made, nothing poked; pedal and wheel worked by a script. A still, no GIF. Its slow ROM sum never finished, so that sum's effect is unknown. `buggychlt` is code only.
 - Go Go Mr. Yamaguchi: MAME 0.285. A patched copy we made, nothing poked. The penalty jumps to a changing address, so other runs could end differently.
+- Slap Fight: MAME 0.285. Patched copies we made, nothing poked. Sums 3 and 4, and everything about the other sets, are code only.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its

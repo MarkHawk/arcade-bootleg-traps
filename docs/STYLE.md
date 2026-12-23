@@ -102,6 +102,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/mandinga.md` | game |
 | `docs/tiger-heli.md` | game |
 | `docs/choplifter.md` | game |
+| `docs/taito-slap-fight.md` | game |
 | `docs/taito-go-go-mr-yamaguchi.md` | game |
 | `docs/taito-buggy-challenge.md` | game |
 | `docs/taito-victorious-nine.md` | game |
