@@ -380,7 +380,10 @@ U and N for a third. One of the year's two sums never acts, and the third was no
 Those two effects were seen in MAME, and eight of the sums were seen running.
 
 MAME has no bootleg of it, so the demonstration is a patched copy. `panic4`, which MAME does not mark as a bootleg,
-replaces the eight working comparisons with ones that always pass.
+replaces the eight working comparisons with ones that always pass, and adds code that empties the air bar 1.5 times as
+fast while the oxygen number counts as before. With monster collision poked off, its first life has about 74 s of air
+against 108 s. Interpretation: that fits someone making the game harder and then silencing the sums that would have
+noticed.
 
 **Ownership mark:** Space Panic also carries a second UNIVERSAL line in scrambled letters. Coin, then hold Button 1 +
 Right + 1P Start, and it appears. It is drawn and never compared (its bytes are covered by the whole-program sum like
@@ -1118,7 +1121,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   with nothing written found three diamonds in about 155 emulated hours, none usable). "With chip" means MAME's chip.
   One of the two sums (check A) is from the code only.
 - Galaxy Wars: MAME 0.285. A patched copy we made (V to U). The GIF and the runs of that copy poke nothing. The other sets were run with the counter poked, and their coin-path port check was not examined.
-- Space Panic: MAME 0.285. Two patched copies we made. Only the whole-program and title sums were made to fail; the
+- Space Panic: MAME 0.285. `panic4`'s life length was measured with monster collision poked off. Two patched copies we made. Only the whole-program and title sums were made to fail; the
   other effects are read from the code, and the sum at `$2944` never ran.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
@@ -1332,7 +1335,7 @@ trigger, Stand and Cancel held together as a final hand of two pair or better is
 check and reboot, and its copyright sum folded into the buffer swap, both armed from the high-score table. For Bagman:
 the Valadon credit screen and the blanked call in the three Moon Cresta bootlegs (limited search). For Galaxy Wars:
 the sum over the maker's name, its 32-game delay and coin lock, and what the Star Wars and Taito sets did with it; for
-Space Panic: its nine sums, the title characters used as start addresses, their effects, `panic4`'s patched compares
+Space Panic: its nine sums, the title characters used as start addresses, their effects, `panic4`'s patched compares and faster air bar
 and the hidden second name (both limited search: MAME's driver sources and a short web search (23 December 2026); not
 found in the sources checked).
 
