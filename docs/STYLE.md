@@ -102,6 +102,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/mandinga.md` | game |
 | `docs/tiger-heli.md` | game |
 | `docs/choplifter.md` | game |
+| `docs/taito-front-line.md` | game |
 | `docs/taito-grand-champion.md` | game |
 | `docs/space-attack-ii.md` | game |
 | `docs/universal-no-mans-land.md` | game |
@@ -227,6 +228,7 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/williams-stargate.md` | `no-section: The bootlegs` | there is no Stargate bootleg in MAME (said in the metadata and In short) |
 | `docs/universal-space-panic.md` | `no-section: The bootlegs` | no set of Space Panic is marked as a bootleg in MAME (said in the metadata) |
 | `docs/konami-time-pilot-84.md` | `no-section: The bootlegs` | no bootleg of Time Pilot '84 is known in MAME (said under the metadata) |
+| `docs/taito-front-line.md` | `no-section: The bootlegs` | no set of Front Line is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-grand-champion.md` | `no-section: The bootlegs` | no set of Grand Champion is marked as a bootleg in MAME (said in the metadata) |
 | `docs/universal-no-mans-land.md` | `no-section: The bootlegs` | no set of the game is marked as a bootleg in MAME (said in the metadata) |
 | `docs/universal-cosmic-alien.md` | `no-section: The bootlegs` | no set of Cosmic Alien is marked as a bootleg in MAME (said in the metadata) |

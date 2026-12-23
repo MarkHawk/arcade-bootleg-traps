@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-nine arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers thirty arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -32,6 +32,7 @@ It covers twenty-nine arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewo
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) | Previously known: the protection device. **★ New:** the three software checks and how the bootlegs handled them. |
 | [**Mandinga**](docs/mandinga.md) (Spanish Amidar bootlegs) | bootleggers (Konami's Amidar) | 1982 | Konami's own Amidar and Video Hustler have no copy check; the bootleg boot ROM adds one | `mandingac` and `mandingarf` sum their own on-screen text: one changed title letter restarts the board about every 10 frames in MAME | [GIF](#mandinga-spanish-amidar-bootlegs-1982) | **★ New:** the boot ROM's checksum of the on-screen text (limited search). Footnote only: a bonus-credit hook whose effect on real hardware is unknown. |
 | [**Bagman**](#bagman-valadon-automation-1982) | Valadon Automation | 1982 | ownership mark: a hidden maker's credit on a button and coin chord during play, after which the game freezes | three bootlegs on Moon Cresta hardware keep the code but blank the call, in MAME | [GIF](#bagman-valadon-automation-1982) | **★ New:** the credit screen and the blanked call (limited search). |
+| [**Front Line**](docs/taito-front-line.md) | Taito | 1982 | reads TAITO back off the screen and sums it, plus two slow ROM [sums](#terms-used); a wrong name turns the last digit of the score into a letter | no bootleg known in MAME (simulated here) | [GIF](#front-line-taito-1982) | **★ New (limited search):** the name sum, the ROM sums and the spoiled score. |
 | [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) | Previously known: earlier Konami checks, and the hidden "©KONAMI 1983" ownership mark with its steps (cmonkey, UKVAC, 2016). **Previously known (cmonkey, UKVAC, 2016):** its trigger. **★ New:** the game counters, permanent arming and the Atlant Olimpic failure. |
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) | Previously known: ROM checks and the Venus patch (2015). **★ New:** the fuller list of checks, free play and the missing Venus sound (see Prior art about the unchecked 2015 attachment). |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) | Previously known: the MCU and the bootleg crack. **★ New:** the code it supplies, the '8' and the bootleg's graphics glitch. |
@@ -646,6 +647,23 @@ shows no message.*
 
 The per-set table is in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#bagman--le-bagnard--super-bagman-valadon-automation-1982).
 
+## Front Line (Taito, 1982)
+
+**★ New (limited search):** Front Line reads **TAITO** back off the screen and sums the five letters, about 50 seconds
+after power-on. If the sum is wrong, the last digit of the score turns into a letter during play. A second routine that
+writes into the picture is code only.
+
+It also has two slow ROM sums with flags of their own. The first takes about 10 minutes; neither caused what is shown here.
+`frontlina` has the same checks (code only). MAME has no bootleg of it, so the demonstration is a patched copy.
+
+<img src="docs/img/frontlin-score-pair.gif" width="720" alt="Front Line, genuine on the left and a patched copy on the right: the genuine score is all digits, while the last digit of the copy's score turns into a letter">
+
+*Left: genuine `frontlin`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte to balance it. Same
+inputs on both sides, nothing poked. Frames 4,500 to 5,500, counted from the game's own reset at start-up: the last digit of
+the copy's score turns into a letter (W at the end). In MAME.*
+
+Full details: [docs/taito-front-line.md](docs/taito-front-line.md).
+
 ## Track & Field (Konami, 1983)
 
 Konami's protection works the other way round from the Taito and Atari payouts: it catches pirates who **edit** the
@@ -1232,6 +1250,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Sengoku no Jieitai / No Man's Land: MAME 0.285. A patched copy we made, nothing poked. `nomnlndg` is code only.
 - Space Attack II: MAME 0.285. Patched copies we made of `spaceat2` and `sinvzen`, nothing poked. No picture. `invader4` is code only.
 - Grand Champion: MAME 0.285. A patched copy we made, nothing poked. `grchampa`'s two checks are code only: that set kept resetting after a coin in MAME, even unpatched.
+- Front Line: MAME 0.285. A patched copy we made, nothing poked. One of its effects (`$58E2`) is code only, and the slow ROM sums' own penalties were not seen. `frontlina` was not run.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its

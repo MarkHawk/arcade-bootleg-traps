@@ -223,6 +223,7 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | Sengoku no Jieitai / No Man's Land (Universal, 1980) | `nomnlnd`; `nomnlndg` (Gottlieb licence) | [universal-no-mans-land.md](universal-no-mans-land.md) |
 | Space Attack II (bootleg, 1980) | `spaceat2`; `sinvzen` (Super Invaders), `invader4` (Space Invaders Part Four) | [space-attack-ii.md](space-attack-ii.md) |
 | Grand Champion (Taito, 1981) | `grchamp`; also `grchampa`, `grchampb` | [taito-grand-champion.md](taito-grand-champion.md) |
+| Front Line (Taito, 1982) | `frontlin`; also `frontlina` | [taito-front-line.md](taito-front-line.md) |
 
 ---
 
