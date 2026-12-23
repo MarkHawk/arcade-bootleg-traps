@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-two arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-three arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -13,6 +13,7 @@ It covers twenty-two arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Mr. Do!**](docs/universal-mr-do.md) | Universal | 1982 | a protection chip, plus [checksums](#terms-used) over the code that reads it; a failed diamond sum sets the credits to the wrong number | **Mr. Du! trips a sum in MAME: the diamond gives 41 credits instead of 1**; Mr. Lo! removed the protection; the rest kept the chip | [GIF](#mr-do-universal-1982) | Previously known: the protection chip. **★ New:** the two software checks and the 41 credits on Mr. Du!. |
 | [**Lunar Rescue**](docs/lunar-rescue.md) | Taito | 1979 | an altered "© TAITO CORPORATION" leaves a free-credit combo armed: 3 credits for P1 Start + Fire + Right in attract mode | three copies pay out (Destination Earth, Escape from Mars, Moon Lander set 2); Rescate Lunar patched the trap out | [GIF](#lunar-rescue-taito-1979) | **★ New:** the trap, how the copyright arms it, and the three bootlegs it works on. |
 | [**Space Invaders Part II**](docs/space-invaders-part-ii.md) | Taito | 1979 | a missing ground link on the board arms a free-credit combo: 2 credits for P1 Start + P2 Start + Fire + Left | all six MAME sets (Taito's and the licensed copies) carry the trap; which real boards had the link missing is unknown | [GIF](#space-invaders-part-ii-taito-1979) | Previously known: the board reset (2022). **★ New:** the free-credit trap and the second trap that never pays. |
+| [**Galaxy Wars**](docs/universal-galaxy-wars.md) | Universal | 1979 | a port check, plus a [sum](#terms-used) over the maker's name that waits for the 32nd game, then stops the coins | two Star Wars bootlegs blanked the name and switched the check off (in MAME) | [GIF](#galaxy-wars-universal-1979) | Previously known: the port check (MAME's `8080bw.cpp`). **★ New:** the name sum, its delay and the coin lock (limited search). |
 | [**Asteroids Deluxe**](docs/asteroids-deluxe.md), revisions 1 and 2 | Atari | 1980 | an altered copyright line gives 2 credits at about 1 in 3 qualifying high-score game overs (simulated here) | no dumped bootleg with its copyright changed is known (simulated here) | [still](#asteroids-deluxe-atari-1980) | **★ New:** the high-score credit trap in revisions 1 and 2, and its removal in revision 3. |
 | [**Centipede**](docs/centipede.md) | Atari | 1980 | no genuine [POKEY](#terms-used) sound chip: extra credits at every game start | six bootlegs without a POKEY: three removed or neutralised the check, three left it in | [still](#centipede-atari-1980) | Previously known: the POKEY check. **New research:** what the six bootlegs did about it. |
 | [**Battlezone**](docs/atari-battlezone.md) | Atari | 1980 | a sum over the drawn copyright is the price of a game; altered, each Start adds 26 credits, and the second bonus tank stops the game (checks published by McFadden) | Desert Wars kept the copyright: unaffected | [GIF](#battlezone-atari-1980) | Previously known: both checks (McFadden). **New research:** what they do in MAME and why Desert Wars is unaffected. |
@@ -39,7 +40,7 @@ The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo 
 emulator, with the genuine board alongside (Part II's with an input line forced high, Asteroids Deluxe's on a simulated
 bootleg). The eight later games (Battlezone, Defender with Hoei's Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey
 Kong Jr., Popeye and Elevator Action) were checked in MAME 0.285 with Lua scripts and MAME's debugger: any edited ROM is a copy built from your own set and alone on the ROM path,
-and every run logs the bytes MAME actually loaded. The 1985–86 games and the Mandinga bootlegs
+and every run logs the bytes MAME actually loaded. Galaxy Wars, the 1985–86 games and the Mandinga bootlegs
 (Return of the Invaders, Tiger Heli, Choplifter, Arkanoid and Mandinga) were also run in MAME
 0.285, with Lua scripts and recordings that are kept outside this repo for now; their pages say what was poked, patched or forced.
 
@@ -189,6 +190,24 @@ P1 Start + P2 Start + Fire + Left in attract mode.
 
 Full details, including the schematic, chip positions and the repair threads:
 [docs/space-invaders-part-ii.md](docs/space-invaders-part-ii.md).
+
+## Galaxy Wars (Universal, 1979)
+
+Galaxy Wars' check of an input port is already described in MAME's driver. **★ New (limited search):** it also sums the
+block of ROM that holds the name UNIVERSAL. The result is not looked at until the **32nd game since power-on**. If it is
+wrong, the game switches off its coin task: banked credits still play, then it takes no more money.
+
+The two **Star Wars** bootlegs, `starw` and `starw1`, blanked the name and overwrote the comparison, so their check
+cannot fail. Of the Taito sets, `galxwarst` removed the name, shortened the sum, inverted the branch and stopped the
+game counter, and `galxwarst2` keeps UNIVERSAL but shows a Taito line and always takes the pass branch.
+
+<img src="docs/img/galxwars-name-pair.gif" width="720" alt="Galaxy Wars, genuine on the left and a patched copy reading UNIUERSAL on the right: after the 32nd game starts, a second coin gives CREDIT 01 on the genuine side and leaves CREDIT 00 on the patched side">
+
+*Left: genuine `galxwars`. Right: a copy we patched, V of UNIVERSAL changed to U. Same inputs on both sides; the game
+counter is poked to 31 on both, so the game started is the 32nd. The coin at frame 4500 counts on the genuine side and
+not on the patched side. A natural run of 32 starts, nothing poked, failed the same way in MAME.*
+
+Full details: [docs/universal-galaxy-wars.md](docs/universal-galaxy-wars.md).
 
 ## Asteroids Deluxe (Atari, 1980)
 
@@ -780,6 +799,7 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | Set | Copy of | What it did with the protection | Result |
 |---|---|---|---|
 | `krampcb5` | Draw Poker HI-LO (Kramer) | retained the hidden notice and trigger | unaffected in MAME, notice still appears |
+| `starw`, `starw1` | Galaxy Wars | blanked the maker's name, overwrote the sum's comparison and replaced the port read | protection removed: the check cannot fail |
 | **Mr. Du!** (`mrdu`) | Mr. Do! (Taito-licensed code) | put back a branch after a checksum that fails in that code, and kept the self-test's ROM sum | **tripped: the diamond gives 41 credits instead of 1** |
 | Mr. Lo! (`mrlo`) | Mr. Do! | NOPped both protection-chip branches and both checksum branches | protection removed: runs with no chip |
 | `mrdobl`, `mrdofabr` (Fabremar), Yankee DO! (`yankeedo`, a hack) | Mr. Do! | kept the chip reads and the checks | nothing tripped; the boards needed the chip or a copy |
@@ -1065,6 +1085,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   the random roll at the first natural chance of a diamond; the spawn, the pick-up and the award were natural (a run
   with nothing written found three diamonds in about 155 emulated hours, none usable). "With chip" means MAME's chip.
   One of the two sums (check A) is from the code only.
+- Galaxy Wars: MAME 0.285. A patched copy we made (V to U). The GIF pokes the game counter; a natural run of 32 starts
+  did not. The other sets were run with the counter poked, and their coin-path port check was not examined.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its
@@ -1092,7 +1114,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   monitor was not tested.
 - TCRF: The Cutting Room Floor doesn't permit automated access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, so "not found in the sources
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga or Galaxy Wars, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
@@ -1100,7 +1122,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the
   arcade history databases, and, except for Time Pilot '84, Gyruss and the eight later games (see the TCRF
   note above), in TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change
-  history, MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. If you know otherwise, open an issue; I'd love to hear it.
+  history, MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy Wars only MAME's driver source was
+  checked, with no web search. If you know otherwise, open an issue; I'd love to hear it.
 
 ## Prior art
 
@@ -1152,6 +1175,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
 - **Mr. Do! (Universal, 1982)**: its protection chip, the screens it leaves uncleared and the NOP bypass that Mr. Lo!
   uses were described on the [Arcade Museum forum](https://forums.arcade-museum.com/threads/mr-do-pcb.386835/) in
   2016; the EXTRA letters that stay lit are [MAME Testers 08201](https://mametesters.org/view.php?id=8201).
+- **Galaxy Wars (Universal, 1979)**: its check of input port IN0, in the comments of MAME's `8080bw.cpp`.
 - **Popeye (Nintendo, 1982)**: the protection device, and the reset without it, are described at
   [jammarcade.net](https://jammarcade.net/popeye-tech-info/) (2017) and in MAME's driver.
 - **Track & Field (Konami, 1983)**, above, works like Donkey Kong's check (the copyright line, and a stopped game) and
@@ -1274,7 +1298,8 @@ addends, and the ball-speed and boot-check differences of MAME's substitute MCU 
 For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
 better is scored. For Red Baron: its POKEY check and reboot, and its copyright sum folded into the buffer swap, both
 armed from the high-score table. For Bagman: the Valadon credit screen and the blanked call in the three Moon Cresta
-bootlegs (limited search).
+bootlegs (limited search). For Galaxy Wars: the sum over the maker's name, its 32-game delay and coin lock, and what the
+Star Wars and Taito sets did with it (limited search: MAME's `8080bw.cpp` only).
 
 Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 
@@ -1286,7 +1311,7 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
 - [6502disassembly.com: Centipede](https://6502disassembly.com/va-centipede/Centipede_rev4.html), commented disassembly
 - [arcade-history.com: Lunar Rescue](https://www.arcade-history.com/game/1418/)
 - [MAME machine data: Space Invaders Part II](https://data.spludlow.co.uk/mame/machine/invadpt2)
-- MAME's driver sources (`8080bw.cpp`, `asteroid.cpp`, `centiped.cpp`, `pokey.cpp`, `trackfld.cpp`, `tp84.cpp`,
+- MAME's driver sources ([`8080bw.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midw8080/8080bw.cpp), `asteroid.cpp`, `centiped.cpp`, `pokey.cpp`, `trackfld.cpp`, `tp84.cpp`,
   [`bzone.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/atari/bzone.cpp),
   [`mrdo.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/universal/mrdo.cpp),
   [`dkong.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nintendo/dkong.cpp),
