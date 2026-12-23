@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers twenty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers twenty-seven arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -23,6 +23,7 @@ It covers twenty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Draw Poker HI-LO / HI-LO Double Up Joker Poker**](docs/kramer-draw-poker.md) | M. Kramer | 1980 | hidden notice appears when Stand + Cancel are held as two pair or better is scored | `krampcb5` retains the notice and trigger in MAME. Joker Poker 54 identity unestablished | [GIF](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980) | Previously known: the hidden notice (1986). **★ New trigger (the court opinion and Atari Compendium describe the notice after an abnormal button sequence; buttons and hand not published):** Stand + Cancel held as a hand of two pair or better is scored. **★ New:** which dumped bootleg has it. |
 | [**Red Baron**](docs/atari-red-baron.md) | Atari | 1980 | two silent checks that arm only once the high-score table fills: a RANDOM that doesn't behave like a genuine POKEY's stalls the game until the watchdog reboots it; an altered copyright line breaks frames in play | no bootleg known in MAME (forced in MAME here) | [GIF](#red-baron-atari-1980) | **★ New:** both checks tied to the high-score table (limited search). |
 | [**Space Panic**](docs/universal-space-panic.md) | Universal | 1980 | nine sums over the program and title, some starting from the title's own characters; unplayable game or black screen (in MAME); ownership mark: a hidden second name | no bootleg known in MAME (simulated here) | [GIF](#space-panic-universal-1980) | **★ New:** the sums, the characters used as addresses and the hidden name (limited search). |
+| [**Sengoku no Jieitai / No Man's Land**](docs/universal-no-mans-land.md) | Universal | 1980 | reads the drawn maker's line back off the screen; if it is wrong, the **enemy** tanks are taken away one by one, at random moments | no bootleg known in MAME (simulated here) | [GIF](#sengoku-no-jieitai--no-mans-land-universal-1980) | **★ New (limited search):** the check and the vanishing enemy tanks. |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) | Previously known: the hidden message. **★ New:** the silent checksums and the 64-event delay. |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) | Previously known: the checks in Williams' source. **New research:** checking the shipped ROMs and the power-up fault. |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
@@ -445,6 +446,23 @@ whole-program sum still passes. Same inputs, nothing poked. When the game starts
 from one monster. In MAME.*
 
 Full details: [docs/universal-space-panic.md](docs/universal-space-panic.md).
+
+## Sengoku no Jieitai / No Man's Land (Universal, 1980)
+
+**★ New (limited search):** once the title is drawn, the game reads 11 bytes of the maker's line back off the screen. If
+they are wrong, it takes away the **enemy** tanks, not the player's: at random moments in play, the number of enemy tanks
+handled at once drops from 4 to 0. The player's own tanks are lost in the normal way.
+
+In five games on the patched copy all four were lost every time; in the same five on the genuine set, none. The Gottlieb
+version, `nomnlndg`, has the same routine (code only). MAME has no bootleg of it, so the demonstration is a patched copy.
+
+<img src="docs/img/nomnlnd-tanks-pair.gif" width="720" alt="Sengoku no Jieitai, genuine on the left and a patched copy on the right: both start with four enemy tanks, but by the end the genuine side has four and the copy only two">
+
+*Left: genuine `nomnlnd`. Right: a copy we patched, with one letter of the maker's line changed (N to O) and one spare
+byte to balance it. Same inputs on both sides, nothing poked. Frames 4,800 to 6,000: both sides start with four white
+enemy tanks; at frame 6,000 the genuine side has four and the copy two. In MAME.*
+
+Full details: [docs/universal-no-mans-land.md](docs/universal-no-mans-land.md).
 
 ## Space Dungeon (Taito America, 1981)
 
@@ -1177,6 +1195,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Space Panic: MAME 0.285. `panic4`'s life length was measured with monster collision poked off. Two patched copies we made. Only the whole-program and title sums were made to fail; the
   other effects are read from the code, and the sum at `$2944` never ran.
 - Cosmic Alien: MAME 0.285. Patched copies we made of `cosmica1` and `cosmica`, nothing poked. The other three sets are code only.
+- Sengoku no Jieitai / No Man's Land: MAME 0.285. A patched copy we made, nothing poked. `nomnlndg` is code only.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its
