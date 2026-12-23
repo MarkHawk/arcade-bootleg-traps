@@ -17,7 +17,7 @@ These are ROM sums, **not a name check**. Three of the four bootlegs in MAME hav
 <img src="img/slapfigh-stop-pair.gif" width="720" alt="Slap Fight, genuine on the left and a patched copy on the right: the genuine side flies on while the copy goes to a black screen with RAM CHECK OK and stray sprites, and stays there">
 
 *Left: genuine `slapfigh`. Right: a copy we patched, with an A of TAITO changed to B and one byte to balance the power-on
-test, so the four slow sums fail. Same inputs on both sides, nothing poked. Frames 45,840 to 46,440, about 13 minutes in:
+test, so the first two slow sums fail. Same inputs on both sides, nothing poked. Frames 45,840 to 46,440, about 13 minutes in:
 the second sum fails at frame 45,988 and the copy stops. In MAME.*
 
 ## The check
@@ -54,7 +54,7 @@ Nothing was poked. Same inputs on every copy.
 | Copy | Result |
 |---|---|
 | genuine `slapfigh` | plays on; no sum fails |
-| a letter of TAITO wrong, so the sums fail | glitches at frames 14,922 and 28,704; stops at frame 45,988 and is still stopped at 62,000 |
+| a letter of TAITO wrong, so sums 1 and 2 fail | glitches at frames 14,922 and 28,704; stops at frame 45,988 and is still stopped at 62,000 |
 | the letter still wrong, all four sums balanced | no penalty in 48,000 frames; same pictures as the genuine set |
 | name intact, only sum 2 wrong | stops at frame 46,039 |
 

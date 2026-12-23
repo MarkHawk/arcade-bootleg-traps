@@ -998,7 +998,7 @@ and 4 are code only.**
 <img src="docs/img/slapfigh-stop-pair.gif" width="720" alt="Slap Fight, genuine on the left and a patched copy on the right: the genuine side flies on while the copy goes to a black screen with RAM CHECK OK and stray sprites, and stays there">
 
 *Left: genuine `slapfigh`. Right: a copy we patched, with an A of TAITO changed to B and one byte to balance the power-on
-test, so the four slow sums fail. Same inputs on both sides, nothing poked. Frames 45,840 to 46,440, about 13 minutes in:
+test, so the first two slow sums fail. Same inputs on both sides, nothing poked. Frames 45,840 to 46,440, about 13 minutes in:
 the second sum fails at frame 45,988 and the copy stops. In MAME.*
 
 Full details: [docs/taito-slap-fight.md](docs/taito-slap-fight.md).
