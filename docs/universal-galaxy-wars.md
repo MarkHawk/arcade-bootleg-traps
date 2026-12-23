@@ -62,6 +62,8 @@ Interpretation, set by set:
 - `galxwarst`: name removed, range shortened to stop before it, branch inverted, counter NOPped. A licensed rebuild
   and an unlicensed edit both fit; it is not decidable from the bytes.
 
+Who changed `galxwarst` and `galxwarst2` is not known.
+
 ## The bootlegs
 
 `starw` and `starw1` (Yamashita) are the two sets MAME marks as bootlegs. Both show no company line, and both removed
@@ -94,8 +96,9 @@ Published, and not claimed here:
   Galaxy Wars inputs ("crude protection/anti-tampering").
 
 Not found in the sources checked (limited search): the sum over the name, its 32-game delay, the coin lock as its
-penalty, and what the Star Wars and Taito sets did with it. Sources checked: MAME 0.285 `8080bw.cpp` only. No web
-search was made. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
+penalty, and what the Star Wars and Taito sets did with it. Sources checked: MAME's driver sources (0.285
+`8080bw.cpp`) and a short web search (23 December 2026). The Cutting Room Floor doesn't permit automated access, so
+its pages were not checked.
 
 ## Caveats
 

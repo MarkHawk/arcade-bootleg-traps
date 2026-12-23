@@ -7,10 +7,10 @@ Addresses are CPU addresses in `panic`. MAME 0.285. MAME has no set of this game
 
 ## In short
 
-**★ New (limited search):** Space Panic guards itself with **nine XOR sums**. One covers the whole program and one covers
-the visible title, "© UNIVERSAL 1980". Some of the others take their **start addresses from the title's own letters**,
-so editing the name or year also moves where they start. The game also carries a second UNIVERSAL line in scrambled
-letters.
+**★ New (limited search):** Space Panic guards itself with **nine XOR sums**. One covers the whole program and one
+covers the visible title, "© UNIVERSAL 1980". Characters of the title are also used as **start addresses**: the year's
+digits for two sums, the U and N for a third. So editing the name or year also moves where they start. The game also
+carries a second UNIVERSAL line in scrambled letters.
 
 A failed whole-program sum leaves a game that can't be played. A failed title sum blanks the screen when a game starts.
 
@@ -47,9 +47,8 @@ also read, as the string's length (`$05BF`).
 ## The hidden second line
 
 An [ownership mark](../README.md#terms-used). Insert a coin, then hold Button 1 + Right + 1P Start: a second UNIVERSAL
-appears, assembled from scrambled letters by the routine at `$1A13`. It is drawn and never compared. No check reads the
-line back, though its bytes fall inside the whole-program sum like the rest of the code. Shown with real inputs on all
-six sets.
+appears, assembled from scrambled letters by the routine at `$1A13`. It is drawn and never compared (its bytes are
+covered by the whole-program sum like everything else in the ROM). Shown with real inputs on all six sets.
 
 ## The other sets
 
@@ -78,10 +77,10 @@ The scripts for this page are kept outside this repo for now, so there is no dem
 
 ## Prior art and sources checked
 
-Not found in the sources checked (limited search): the nine sums, the title letters used as start addresses, the
-screen and gameplay effects, `panic4`'s patched compares and the hidden second line. Sources checked: MAME 0.285
-`cosmic.cpp` only. No web search was made. The Cutting Room Floor doesn't permit automated access, so its pages were
-not checked.
+Not found in the sources checked (limited search): the nine sums, the title characters used as start addresses, the
+screen and gameplay effects, `panic4`'s patched compares and the hidden second line. Sources checked: MAME's driver
+sources (0.285 `cosmic.cpp`) and a short web search (23 December 2026). The Cutting Room Floor doesn't permit
+automated access, so its pages were not checked.
 
 ## Caveats
 

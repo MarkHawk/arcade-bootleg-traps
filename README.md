@@ -20,7 +20,7 @@ It covers twenty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewo
 | [**Defender**](docs/williams-defender.md), with Hoei's Mayday | Williams | 1980 | if the WILLIAMS logo ends somewhere else or loses its red, random bytes of the game's variables get overwritten in play (published); Mayday (Hoei): a read-back the board must answer | five bootlegs kept the logo's last 10 bytes and pass in MAME; the eight built on the White label never had the trap; without the answer, Mayday freezes in MAME | [still](#defender-williams-1980) | Previously known: Defender's logo trap and Mayday's protection. **New research:** the Defender bootlegs. **★ New:** what Mayday checks. |
 | [**Draw Poker HI-LO / HI-LO Double Up Joker Poker**](docs/kramer-draw-poker.md) | M. Kramer | 1980 | hidden notice appears when Stand + Cancel are held as two pair or better is scored | `krampcb5` retains the notice and trigger in MAME. Joker Poker 54 identity unestablished | [GIF](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980) | Previously known: the hidden notice (1986). **★ New trigger (the court opinion and Atari Compendium describe the notice after an abnormal button sequence; buttons and hand not published):** Stand + Cancel held as a hand of two pair or better is scored. **★ New:** which dumped bootleg has it. |
 | [**Red Baron**](docs/atari-red-baron.md) | Atari | 1980 | two silent checks that arm only once the high-score table fills: a RANDOM that doesn't behave like a genuine POKEY's stalls the game until the watchdog reboots it; an altered copyright line breaks frames in play | no bootleg known in MAME (forced in MAME here) | [GIF](#red-baron-atari-1980) | **★ New:** both checks tied to the high-score table (limited search). |
-| [**Space Panic**](docs/universal-space-panic.md) | Universal | 1980 | nine sums over the program and title, some starting from the title's own letters; unplayable game or black screen (in MAME); ownership mark: a hidden second name | no bootleg known in MAME (simulated here) | [GIF](#space-panic-universal-1980) | **★ New:** the sums, the letters used as addresses and the hidden name (limited search). |
+| [**Space Panic**](docs/universal-space-panic.md) | Universal | 1980 | nine sums over the program and title, some starting from the title's own characters; unplayable game or black screen (in MAME); ownership mark: a hidden second name | no bootleg known in MAME (simulated here) | [GIF](#space-panic-universal-1980) | **★ New:** the sums, the characters used as addresses and the hidden name (limited search). |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) | Previously known: the hidden message. **★ New:** the silent checksums and the 64-event delay. |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) | Previously known: the checks in Williams' source. **New research:** checking the shipped ROMs and the power-up fault. |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
@@ -84,12 +84,12 @@ every bootleg that did so defused it.
 
 **Universal (1979–82).** **Galaxy Wars** sums the block that holds the maker's name, waits until the 32nd game and then
 stops taking coins. **Space Panic** spreads nine sums over its program and title, takes some of their start addresses
-from the title's letters and hides a second UNIVERSAL line. **Mr. Do!** guards its protection chip with checksums over
+from the title's characters and hides a second UNIVERSAL line. **Mr. Do!** guards its protection chip with checksums over
 the code that reads it. A bootlegger set off that trap themselves: one real bootleg, **Mr. Du!**, put back a branch the
 code it copied had lost and fixed the ROM test's sum so that its self-test passes, but in that code the branch acts on a
 checksum that fails. In MAME, with the random roll for a diamond forced, **taking the diamond gives 41 credits instead
 of 1**. Interpretation: the three read as one line of thought, a quiet sum in place of a warning: first over the name,
-then over the name with other checks hung on its letters, then over the code that asks a chip. The sources checked do
+then over the name with other checks hung on its characters, then over the code that asks a chip. The sources checked do
 not show that the same people or method were behind them.
 
 **Atari (1980).** **Asteroids Deluxe** (the first two revisions) quietly gives away 2 credits at random qualifying high-score game overs once
@@ -374,16 +374,17 @@ Full details, including the ALARI side by side: [docs/atari-red-baron.md](docs/a
 ## Space Panic (Universal, 1980)
 
 **★ New (limited search):** Space Panic has **nine sums**, one over the whole program and one over the visible title,
-"© UNIVERSAL 1980". The title's letters are also used as **start addresses** for other sums: the year's digits for two
-(one of which never acts) and the U and N for one that was not reached in play. A failed **whole-program** sum leaves a
-game that can't be played; a failed **title** sum blanks the screen when a game starts. Those two effects were seen in
-MAME, and eight of the sums were seen running.
+"© UNIVERSAL 1980". Characters of the title are also used as **start addresses**: the year's digits for two sums, the
+U and N for a third. One of the year's two sums never acts, and the third was not reached in play. A failed
+**whole-program** sum leaves a game that can't be played; a failed **title** sum blanks the screen when a game starts.
+Those two effects were seen in MAME, and eight of the sums were seen running.
 
 MAME has no bootleg of it, so the demonstration is a patched copy. `panic4`, which MAME does not mark as a bootleg,
 replaces the eight working comparisons with ones that always pass.
 
 **Ownership mark:** Space Panic also carries a second UNIVERSAL line in scrambled letters. Coin, then hold Button 1 +
-Right + 1P Start, and it appears. It is drawn and never compared (**★ New**, limited search).
+Right + 1P Start, and it appears. It is drawn and never compared (its bytes are covered by the whole-program sum like
+everything else in the ROM) (**★ New**, limited search).
 
 <img src="docs/img/panic-title-pair.gif" width="720" alt="Space Panic, genuine on the left and a patched copy reading UNIUERSAL on the right: the genuine game draws its ladders and floors while the patched screen goes black but for one monster">
 
@@ -1152,11 +1153,12 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
   search for earlier reports was limited: see [Prior art](#prior-art).
-- "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the
-  arcade history databases, and, except for Time Pilot '84, Gyruss and the eight later games (see the TCRF
-  note above), in TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change
-  history, MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy Wars and Space
-  Panic only MAME's driver sources were checked, with no web search. If you know otherwise, open an issue; I'd love to hear it.
+- "Not found in the sources checked" means not found online, in Computer Archeology, 6502disassembly.com or the arcade
+  history databases, and, except for Time Pilot '84, Gyruss and the eight later games (see the TCRF note above), in
+  TCRF. For Gyruss and those eight, each doc lists the sources it checked: MAME's driver sources and change history,
+  MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy
+  Wars and Space Panic: MAME's driver sources and a short web search (23 December 2026); not found in the sources
+  checked. If you know otherwise, open an issue; I'd love to hear it.
 
 ## Prior art
 
@@ -1302,39 +1304,38 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   [the hunt](docs/kick-me-hunt.md).
 
 Not found in the sources checked: that the Lunar Rescue, Part II and Asteroids Deluxe traps actually run, that they're
-tied to a copy check, and that the Lunar Rescue one pays out on real bootlegs (Destination Earth, Escape from Mars, one
-version of Moon Lander). For the later games: Mr. Do!'s sums over its protection code and Mr. Du!'s 41 credits;
+tied to a copy check, and that the Lunar Rescue one pays out on real bootlegs (Destination Earth, Escape from Mars,
+one version of Moon Lander). For the later games: Mr. Do!'s sums over its protection code and Mr. Du!'s 41 credits;
 Popeye's three ROM sums and what its bootlegs did about them; how Donkey Kong Jr.'s bootlegs dodged its check, and the
 E kit's broken copy of it; Space Dungeon's checksums; what Defender's bootlegs did about its logo trap (the five that
 kept the last ten bytes of the handwriting, the eight built on the White label, which has no trap); Mayday's read-back
 check and `batlzone` keeping it; Stargate's hidden sums running in the shipped ROMs, and its compare before the sum
-exists. Already published: Donkey Kong's check (and see its entry above for Donkey Kong Jr.). On the Konami side, and not on TCRF's Time Pilot page: Track & Field's hidden games-started counters and
-thresholds, its permanent arming in battery-backed RAM, a real bootleg (Atlant Olimpic) tripping it in MAME in scripted normal play,
-and Time Pilot '84's on-screen accusation. For Gyruss: the addresses, ranges and effects of the individual checks, the
-five read-backs of the drawn copyright, the sums used as game states, the coin-time checks, the free play from a
-sum-fixed copyright edit, the sound number in the copyright year and Venus's miss of it, Centuri's and `gyrussb`'s
-compensation bytes, and `gyrussb`'s faster difficulty climb. Wrecking the game on failure, as Time Pilot '84 does, was already in Atari's
+exists. Already published: Donkey Kong's check (and see its entry above for Donkey Kong Jr.). On the Konami side, and
+not on TCRF's Time Pilot page: Track & Field's hidden games-started counters and thresholds, its permanent arming in
+battery-backed RAM, a real bootleg (Atlant Olimpic) tripping it in MAME in scripted normal play, and Time Pilot '84's
+on-screen accusation. For Gyruss: the addresses, ranges and effects of the individual checks, the five read-backs of
+the drawn copyright, the sums used as game states, the coin-time checks, the free play from a sum-fixed copyright
+edit, the sound number in the copyright year and Venus's miss of it, Centuri's and `gyrussb`'s compensation bytes, and
+`gyrussb`'s faster difficulty climb. Wrecking the game on failure, as Time Pilot '84 does, was already in Atari's
 Tempest and Millipede; only the accusation and its particular effects (lives, screen flip, control swap) are Konami's.
-For Atari's Gravitar and Black Widow: that neither has a copy check, and Black Widow's unused `ZATLIS`/`ZATLIC`.
-For Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire,
-the Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture.
-For Return of the Invaders: the TAITO tile check and the rolling ROM sum, the free-life jump and the bootleggers'
-NOP, the `$3B` boot sum, and the brute-force round trip.
-For the Mandinga bootlegs: the boot ROM's sum of the on-screen text and its restart loop, the maker line's text, and the
-`$3FBE` bonus-credit hook and its credits in MAME.
-For Tiger Heli: the 257-byte challenge table, the data round trip, the delayed flag and its sound-reset consumer, and `tigerhb1`'s
-own device check and its 16-failure halt.
-For Choplifter: what the 8751's firmware checks (the sum, the CRC and the `$C088`/`$C089` data check), the delayed increment and
-how the bootleg reimplements the chip's work.
-For Arkanoid: the second 109-byte copy and its comparison, the refresh-register writes into the credits and score
-addends, and the ball-speed and boot-check differences of MAME's substitute MCU image.
-For Kramer's Draw Poker HI-LO: the exact trigger, Stand and Cancel held together as a final hand of two pair or
-better is scored. For Red Baron: its POKEY check and reboot, and its copyright sum folded into the buffer swap, both
-armed from the high-score table. For Bagman: the Valadon credit screen and the blanked call in the three Moon Cresta
-bootlegs (limited search). For Galaxy Wars: the sum over the maker's name, its 32-game delay and coin lock, and what the
-Star Wars and Taito sets did with it; for Space Panic: its nine sums, the title letters used as start addresses, their
-effects, `panic4`'s patched compares and the hidden second name (both limited search: MAME's `8080bw.cpp` and
-`cosmic.cpp` only).
+For Atari's Gravitar and Black Widow: that neither has a copy check, and Black Widow's unused `ZATLIS`/`ZATLIC`. For
+Elevator Action: the MCU's command protocol, its table of Z80 code, its sabotage routine and why it does not fire, the
+Z80's sum checks and the "8", what the bootleg's extra ROM contains, and the bootleg's garbled picture. For Return of
+the Invaders: the TAITO tile check and the rolling ROM sum, the free-life jump and the bootleggers' NOP, the `$3B`
+boot sum, and the brute-force round trip. For the Mandinga bootlegs: the boot ROM's sum of the on-screen text and its
+restart loop, the maker line's text, and the `$3FBE` bonus-credit hook and its credits in MAME. For Tiger Heli: the
+257-byte challenge table, the data round trip, the delayed flag and its sound-reset consumer, and `tigerhb1`'s own
+device check and its 16-failure halt. For Choplifter: what the 8751's firmware checks (the sum, the CRC and the
+`$C088`/`$C089` data check), the delayed increment and how the bootleg reimplements the chip's work. For Arkanoid: the
+second 109-byte copy and its comparison, the refresh-register writes into the credits and score addends, and the
+ball-speed and boot-check differences of MAME's substitute MCU image. For Kramer's Draw Poker HI-LO: the exact
+trigger, Stand and Cancel held together as a final hand of two pair or better is scored. For Red Baron: its POKEY
+check and reboot, and its copyright sum folded into the buffer swap, both armed from the high-score table. For Bagman:
+the Valadon credit screen and the blanked call in the three Moon Cresta bootlegs (limited search). For Galaxy Wars:
+the sum over the maker's name, its 32-game delay and coin lock, and what the Star Wars and Taito sets did with it; for
+Space Panic: its nine sums, the title characters used as start addresses, their effects, `panic4`'s patched compares
+and the hidden second name (both limited search: MAME's driver sources and a short web search (23 December 2026); not
+found in the sources checked).
 
 Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 
