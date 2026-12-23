@@ -1127,7 +1127,7 @@ Which copies pay out: [docs/bootleg-results.md](docs/bootleg-results.md#which-co
 
 ## Was this policy?
 
-Interpretation: on the evidence so far, the deliberate free-credit traps were a tactic of 1979–81, when copied boards were everywhere.
+Interpretation: on the evidence so far, in the Taito games covered here the deliberate free-credit traps were a tactic of 1979–81, when copied boards were everywhere.
 Later games punished edited boards quietly or stopped them. The later payouts found come from failed checks, and
 whether anyone meant them as payouts can't be told: Mr. Du!'s, on a real bootleg (see Universal below), and Gyruss's
 free play, on an edited copy (see Konami below).
