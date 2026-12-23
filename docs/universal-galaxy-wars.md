@@ -18,9 +18,8 @@ The two Star Wars bootlegs blanked the name and overwrote the comparison, so the
 <img src="img/galxwars-name-pair.gif" width="720" alt="Galaxy Wars, genuine on the left and a patched copy reading UNIUERSAL on the right: after the 32nd game starts, a second coin gives CREDIT 01 on the genuine side and leaves CREDIT 00 on the patched side">
 
 *Left: genuine `galxwars`. Right: a copy we patched, with the V of UNIVERSAL changed to U (one byte). Same inputs on
-both sides. The game counter is poked to 31 on both, so the game started is the 32nd; everything else is natural. The
-coin inserted at frame 4500 gives CREDIT 01 on the genuine side and nothing on the patched side. The two games drift
-apart after the check first fails. In MAME.*
+both sides, nothing poked: 32 real games, the 32nd starting at frame 111,804. The coin inserted at frame 115,300 gives
+CREDIT 01 on the genuine side and leaves CREDIT 00 on the patched side. In MAME.*
 
 ## The check
 
@@ -76,8 +75,8 @@ the protection: the name sum still runs after 32 games but its result is ignored
 
 | Run | Result |
 |---|---|
-| Counter poked (`$23FF` set to `$1F` once at frame 100; everything else natural) | genuine: keeps playing and taking coins (34 games). Patched: the title reads UNIUERSAL, the game in progress finishes, then no coin is accepted |
-| Natural (32 real game starts, nothing poked) | patched: the check first fails at frame 74,610, just after the 32nd start (frame 74,603); credits then only fall. Genuine: no failure in 42 games |
+| The GIF's run (32 real game starts, one coin and one start every 3,600 frames, nothing poked) | the 32nd game starts at frame 111,804. A coin at frame 115,300 gives CREDIT 01 on the genuine side; the patched side stays at CREDIT 00, and its title reads UNIUERSAL |
+| A longer run (nothing poked) | patched: the check first fails at frame 74,610, just after the 32nd start (frame 74,603); credits then only fall. Genuine: no failure in 42 games |
 
 ## Rerun
 
@@ -104,6 +103,6 @@ its pages were not checked.
 
 - MAME 0.285, emulation only, not real hardware.
 - The patched copy is one we made (`$0492`, V to U). It is not a dumped bootleg.
-- The GIF and most runs poke the game counter; the natural run did not.
+- The GIF and the `galxwars` runs above poke nothing.
 - The other sets' behaviour is read from their code, and their check was run with the counter poked. Their coin-path
   port check was not examined.

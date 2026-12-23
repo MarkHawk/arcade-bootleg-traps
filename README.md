@@ -209,9 +209,9 @@ game counter, and `galxwarst2` keeps UNIVERSAL but shows a Taito line and always
 
 <img src="docs/img/galxwars-name-pair.gif" width="720" alt="Galaxy Wars, genuine on the left and a patched copy reading UNIUERSAL on the right: after the 32nd game starts, a second coin gives CREDIT 01 on the genuine side and leaves CREDIT 00 on the patched side">
 
-*Left: genuine `galxwars`. Right: a copy we patched, V of UNIVERSAL changed to U. Same inputs on both sides; the game
-counter is poked to 31 on both, so the game started is the 32nd. The coin at frame 4500 counts on the genuine side and
-not on the patched side. A natural run of 32 starts, nothing poked, failed the same way in MAME.*
+*Left: genuine `galxwars`. Right: a copy we patched, V of UNIVERSAL changed to U. Same inputs on both sides, nothing
+poked: 32 real games. The coin inserted at frame 115,300 gives CREDIT 01 on the genuine side and leaves CREDIT 00 on
+the patched side. In MAME.*
 
 Full details: [docs/universal-galaxy-wars.md](docs/universal-galaxy-wars.md).
 
@@ -1117,8 +1117,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   the random roll at the first natural chance of a diamond; the spawn, the pick-up and the award were natural (a run
   with nothing written found three diamonds in about 155 emulated hours, none usable). "With chip" means MAME's chip.
   One of the two sums (check A) is from the code only.
-- Galaxy Wars: MAME 0.285. A patched copy we made (V to U). The GIF pokes the game counter; a natural run of 32 starts
-  did not. The other sets were run with the counter poked, and their coin-path port check was not examined.
+- Galaxy Wars: MAME 0.285. A patched copy we made (V to U). The GIF and the runs of that copy poke nothing. The other sets were run with the counter poked, and their coin-path port check was not examined.
 - Space Panic: MAME 0.285. Two patched copies we made. Only the whole-program and title sums were made to fail; the
   other effects are read from the code, and the sum at `$2944` never ran.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
