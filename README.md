@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers thirty-three arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers thirty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -43,6 +43,7 @@ It covers thirty-three arcade games from 1979 to 1986 (plus Hoei's Mayday, a rew
 | [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) | Previously known: the MCU and the bootlegs. **★ New:** the TAITO text check and slow ROM sum that make every second life free, the bootleggers' NOP. |
 | [**Tiger Heli**](docs/tiger-heli.md) | Toaplan / Taito | 1985 | three 68705 checks: a power-on test, a random check that arms a delayed sound-CPU reset, and a data round trip that stops "1UP" blinking | four bootlegs dealt with all three; `tigerhb1` added a copy check of its own that halts it at the 16th miss in MAME | [GIF](#tiger-heli-toaplan--taito-1985) | Previously known: the 68705 and MAME's "seems patched" comments. **New research:** how each bootleg handles the three checks. **★ New:** `tigerhb1`'s own copy check (limited search). |
 | [**Choplifter**](docs/choplifter.md) | Sega | 1985 | an 8751 microcontroller that halts the Z80 and checks its ROM in three layers: a sum (wrong: the game never starts), a CRC (wrong alone: one RAM byte incremented every 1,513 frames) and a data check (wrong: a random jump, then a crash) | Sega's own unprotected build moves the work into Z80 code; the bootleg rewrote it as a short Z80 routine and answers the checks | [GIF](#choplifter-sega-1985) | Previously known: the 8751 hookup (PR #2074, `system1.cpp`) and the 315-5151 decap. **★ New:** what the three check layers do and how the bootleg answers them. |
+| [**Go Go Mr. Yamaguchi**](docs/taito-go-go-mr-yamaguchi.md) | Kaneko / Taito | 1985 | a [sum](#terms-used) over the TAITO CORP line; if it is wrong, the game jumps to a random address in play and restarts | no bootleg known in MAME (simulated here) | [GIF](#go-go-mr-yamaguchi-kaneko--taito-1985) | Previously known: reads MAME's `tsamurai.cpp` marks "protection?", a different thing. **★ New (limited search):** the name sum and the random jump. |
 | [**Arkanoid**](docs/arkanoid.md) | Taito | 1986 | a 68705 [MCU](#terms-used) test at power-on, then a Z80 comparison of two copies of the same 109 bytes; on a mismatch the Z80's refresh register is written into the credits and two score addends (forced in MAME) | none of 14 bootlegs kept it passing with matching edits to both copies: 3 kept the MCU, 9 replaced the comparison, the 2 Tayto sets removed its mismatch branch | [GIF](#arkanoid-taito-1986) | Previously known: the MCU protection and MAME's substitute MCU (`arkanoid.cpp`). **★ New:** the duplicate-code comparison and its credit and score writes; the bootleg MCU's ball-speed reply. |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
@@ -921,6 +922,23 @@ in play; right disturbed by earlier failed checks): only the freeze on the right
 
 Full details: [docs/choplifter.md](docs/choplifter.md).
 
+## Go Go Mr. Yamaguchi (Kaneko / Taito, 1985)
+
+**★ New (limited search):** Go Go Mr. Yamaguchi (Yuke Yuke Yamaguchi-kun) sums the 21 bytes of its **TAITO CORP** line at the
+title. If the sum is wrong, then during play it takes the Z80's [refresh register](#terms-used) as an address and **jumps
+there**. Where that lands is chance; in MAME the game restarted.
+
+MAME's driver separately marks four reads on this board "protection?". They are not this check. MAME has only this one set,
+so the demonstration is a patched copy.
+
+<img src="docs/img/yamagchi-restart-pair.gif" width="720" alt="Go Go Mr. Yamaguchi, genuine on the left and a patched copy on the right: the genuine side plays on while the copy drops out of play and restarts at its title screen">
+
+*Left: genuine `yamagchi`. Right: a copy we patched, with an A of TAITO changed to B and one spare byte to balance it. Same
+inputs on both sides, nothing poked. Frames 3,550 to 3,950: the copy restarts at frame 3,680 while the genuine side plays
+on. In MAME.*
+
+Full details: [docs/taito-go-go-mr-yamaguchi.md](docs/taito-go-go-mr-yamaguchi.md).
+
 ## Arkanoid (Taito, 1986)
 
 Arkanoid's Z80 streams its own ROM to a 68705 [MCU](#terms-used) at power-on and checks two replies ("BAD HARDWARE" if
@@ -1308,6 +1326,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - The Tin Star: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is not known. `tinstara` is code only.
 - Victorious Nine: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is unknown.
 - Buggy Challenge: MAME 0.285. A patched copy we made, nothing poked; pedal and wheel worked by a script. A still, no GIF. Its slow ROM sum never finished, so that sum's effect is unknown. `buggychlt` is code only.
+- Go Go Mr. Yamaguchi: MAME 0.285. A patched copy we made, nothing poked. The penalty jumps to a changing address, so other runs could end differently.
 - Donkey Kong Jr.: scripted play reached screen 1 only; `dkingjrv` is not in the 0.277 sets.
 - Elevator Action: MAME 0.285. The trap demo changes two ROM bytes (`$34F0`, `$7C70`) and plays naturally. The penalty
   sum (frame 113,294, about 32 minutes in) was seen to fire, but the scene its flag changes was not reached, so its

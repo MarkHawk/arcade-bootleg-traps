@@ -227,6 +227,7 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | The Tin Star (Taito, 1983) | `tinstar`; also `tinstara` | [taito-tin-star.md](taito-tin-star.md) |
 | Victorious Nine (Taito, 1984) | `victnine` | [taito-victorious-nine.md](taito-victorious-nine.md) |
 | Buggy Challenge (Taito, 1984) | `buggychl`; also `buggychlt` (Tecfri licence) | [taito-buggy-challenge.md](taito-buggy-challenge.md) |
+| Go Go Mr. Yamaguchi (Kaneko / Taito, 1985) | `yamagchi` | [taito-go-go-mr-yamaguchi.md](taito-go-go-mr-yamaguchi.md) |
 
 ---
 
