@@ -24,7 +24,7 @@ It covers thirty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Red Baron**](docs/atari-red-baron.md) | Atari | 1980 | two silent checks that arm only once the high-score table fills: a RANDOM that doesn't behave like a genuine POKEY's stalls the game until the watchdog reboots it; an altered copyright line breaks frames in play | no bootleg known in MAME (forced in MAME here) | [GIF](#red-baron-atari-1980) | **★ New:** both checks tied to the high-score table (limited search). |
 | [**Space Panic**](docs/universal-space-panic.md) | Universal | 1980 | nine sums over the program and title, some starting from the title's own characters; unplayable game or black screen (in MAME); ownership mark: a hidden second name | no bootleg known in MAME (simulated here) | [GIF](#space-panic-universal-1980) | **★ New:** the sums, the characters used as addresses and the hidden name (limited search). |
 | [**Sengoku no Jieitai / No Man's Land**](docs/universal-no-mans-land.md) | Universal | 1980 | reads the drawn maker's line back off the screen; if it is wrong, the **enemy** tanks are taken away one by one, at random moments | no bootleg known in MAME (simulated here) | [GIF](#sengoku-no-jieitai--no-mans-land-universal-1980) | **★ New (limited search):** the check and the vanishing enemy tanks. |
-| [**Space Attack II**](docs/space-attack-ii.md) | bootleg (Video Games UK) | 1980 | a slow [sum](#terms-used) over its whole 8 KB ROM, not a name check; if it is wrong, the game resets after about 4.5 minutes, again and again | the check came with Super Invaders, which it copies; the bootleg updated the wanted byte, so it passes in MAME. Space Invaders Part Four blanked it | [no picture](#space-attack-ii-video-games-uk-bootleg-1980) | Previously known: that it is a bootleg of Super Invaders (MAME's `8080bw.cpp`). **★ New (limited search):** the sum, the reset and where it came from. |
+| [**Space Attack II**](docs/space-attack-ii.md) | bootleg (Video Games UK) | 1980 | a slow [sum](#terms-used) over its whole 8 KB ROM, not a name check; if it is wrong, the screen fills with stripes and the game resets after about 4.5 minutes | the check came with Super Invaders, which it copies; the bootleg updated the wanted byte, so it passes in MAME. Space Invaders Part Four blanked it | [GIF](#space-attack-ii-video-games-uk-bootleg-1980) | Previously known: that it is a bootleg of Super Invaders (MAME's `8080bw.cpp`). **★ New (limited search):** the sum, the reset and where it came from. |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) | Previously known: the hidden message. **★ New:** the silent checksums and the 64-event delay. |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) | Previously known: the checks in Williams' source. **New research:** checking the shipped ROMs and the power-up fault. |
 | [**Grand Champion**](docs/taito-grand-champion.md) | Taito | 1981 | a [sum](#terms-used) over the maker's line at every start; if it is wrong, the **player gets a free credit** each time and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#grand-champion-taito-1981) | **★ New (limited search):** the name sum and the free credit. |
@@ -493,14 +493,20 @@ Full details: [docs/universal-no-mans-land.md](docs/universal-no-mans-land.md).
 
 MAME's driver already lists Space Attack II (`spaceat2`) as a bootleg of Super Invaders (`sinvzen`, Zenitone-Microsec).
 **★ New (limited search):** it sums its own **whole 8 KB ROM**, one byte at a time. This is a ROM sum, **not a name
-check**: with a letter of TAITO changed and the sum balanced, nothing happens. If the sum is wrong, the game resets after
-about 4.5 minutes, and then does it again.
+check**: with a letter of TAITO changed and the sum balanced, nothing happens. If the sum is wrong, after about
+4.5 minutes the screen fills with stripes and the game resets.
 
 **The bootleg did not add the check. It came with Super Invaders**, which has the same routine at the same address. The
 bootleg only updated the wanted byte, from `$1B` to `$17`, to suit its own changes. Who wrote the check is not known.
 Space Invaders, the parent set in MAME, does not have it, and `invader4`, copied from Space Attack II, blanks it.
 
-Both resets were seen in MAME, on patched copies of `spaceat2` and `sinvzen`. There is no picture for this one.
+The reset was seen in MAME on patched copies of both `spaceat2` and `sinvzen`.
+
+<img src="docs/img/spaceat2-reset-pair.gif" width="720" alt="Space Attack II, genuine on the left and a patched copy on the right: the genuine game plays on while the copy fills with stripes, then restarts at the title page with the score, high score and credits at zero">
+
+*Left: the untouched `spaceat2`. Right: a patched copy we made, with one spare ROM byte changed (`$0C47`). Same inputs on
+both sides, nothing poked. Frames 16,080 to 17,040: the sum fails at frame 16,299 and the screen fills with stripes, then
+the game resets at frame 16,553 and the score, high score and six credits are lost. In MAME.*
 
 Full details: [docs/space-attack-ii.md](docs/space-attack-ii.md).
 
@@ -1388,7 +1394,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   other effects are read from the code, and the sum at `$2944` never ran.
 - Cosmic Alien: MAME 0.285. Patched copies we made of `cosmica1` and `cosmica`, nothing poked. The other three sets are code only.
 - Sengoku no Jieitai / No Man's Land: MAME 0.285. A patched copy we made, nothing poked. `nomnlndg` is code only.
-- Space Attack II: MAME 0.285. Patched copies we made of `spaceat2` and `sinvzen`, nothing poked. No picture. `invader4` is code only.
+- Space Attack II: MAME 0.285. Patched copies we made of `spaceat2` and `sinvzen`, nothing poked. `invader4` is code only.
 - Grand Champion: MAME 0.285. A patched copy we made, nothing poked. `grchampa`'s two checks are code only: that set kept resetting after a coin in MAME, even unpatched.
 - Front Line: MAME 0.285. A patched copy we made, nothing poked. One of its effects (`$58E2`) is code only, and the slow ROM sums' own penalties were not seen. `frontlina` was not run.
 - The Tin Star: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is not known. `tinstara` is code only.

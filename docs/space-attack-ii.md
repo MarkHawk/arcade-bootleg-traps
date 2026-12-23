@@ -10,12 +10,16 @@ and are the same in `sinvzen`. MAME 0.285.
 
 MAME's driver already lists Space Attack II as a bootleg of Super Invaders (see
 [Prior art](#prior-art-and-sources-checked)). **★ New (limited search):** the game slowly sums its own **whole 8 KB ROM**.
-If the sum is wrong, it resets after about 4.5 minutes, and then does it again.
+If the sum is wrong, after about 4.5 minutes the screen fills with stripes and the game resets.
 
 This is a ROM sum, **not a name check**. And **the bootleg did not add it: it came with Super Invaders.** The bootleg only
 updated the byte the sum is compared with, to suit its own changes. **Who wrote the check is not known.**
 
-There is no picture of this one.
+<img src="img/spaceat2-reset-pair.gif" width="720" alt="Space Attack II, genuine on the left and a patched copy on the right: the genuine game plays on while the copy fills with stripes, then restarts at the title page with the score, high score and credits at zero">
+
+*Left: the untouched `spaceat2`. Right: a patched copy we made, with one spare ROM byte changed (`$0C47`). Same inputs on
+both sides, nothing poked. Frames 16,080 to 17,040: the sum fails at frame 16,299 and the screen fills with stripes, then
+the game resets at frame 16,553 and the score, high score and six credits are lost. In MAME.*
 
 ## The check
 
@@ -53,9 +57,9 @@ Nothing was poked. All the copies are ones we patched.
 
 | Set | Copy | Result |
 |---|---|---|
-| `spaceat2` | one spare byte changed (`$0C47`) | reset at frame 16,299, and again at 16,553 |
+| `spaceat2` | one spare byte changed (`$0C47`) | sum fails at frame 16,299, stripes, then reset at 16,553 |
 | `spaceat2` | a letter of TAITO changed, balanced in a spare byte | no reset; same pictures as the genuine set |
-| `sinvzen` | the same spare byte changed | reset at frame 12,597, and again at 12,851 |
+| `sinvzen` | the same spare byte changed | sum fails at frame 12,597, then reset at 12,851 |
 
 The second row is what rules out a name check. The frame of the reset depends on the inputs.
 
@@ -65,7 +69,7 @@ The scripts for this page are kept outside this repo for now, so there is no dem
 `scripts/mame.sh`, with a ROM folder that holds only the patched copy:
 1. Build a copy of `spaceat2` with `$0C47` changed to `$01` (offset `$0447` of `spaceatt.g`).
 2. Insert a coin and play, or leave it running, for about five minutes.
-3. The game resets.
+3. The screen fills with stripes, and about four seconds later the game resets.
 
 ## Prior art and sources checked
 
