@@ -102,6 +102,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/mandinga.md` | game |
 | `docs/tiger-heli.md` | game |
 | `docs/choplifter.md` | game |
+| `docs/space-attack-ii.md` | game |
 | `docs/universal-no-mans-land.md` | game |
 | `docs/universal-cosmic-alien.md` | game |
 | `docs/bootleg-results.md` | research |
