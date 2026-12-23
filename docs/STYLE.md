@@ -102,6 +102,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/mandinga.md` | game |
 | `docs/tiger-heli.md` | game |
 | `docs/choplifter.md` | game |
+| `docs/taito-daikaiju-no-gyakushu.md` | game |
 | `docs/taito-slap-fight.md` | game |
 | `docs/taito-go-go-mr-yamaguchi.md` | game |
 | `docs/taito-buggy-challenge.md` | game |
@@ -233,6 +234,7 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/williams-stargate.md` | `no-section: The bootlegs` | there is no Stargate bootleg in MAME (said in the metadata and In short) |
 | `docs/universal-space-panic.md` | `no-section: The bootlegs` | no set of Space Panic is marked as a bootleg in MAME (said in the metadata) |
 | `docs/konami-time-pilot-84.md` | `no-section: The bootlegs` | no bootleg of Time Pilot '84 is known in MAME (said under the metadata) |
+| `docs/taito-daikaiju-no-gyakushu.md` | `no-section: The bootlegs` | Daikaiju no Gyakushu has one set in MAME and no bootleg (said in the metadata) |
 | `docs/taito-go-go-mr-yamaguchi.md` | `no-section: The bootlegs` | Go Go Mr. Yamaguchi has one set in MAME and no bootleg (said in the metadata) |
 | `docs/taito-buggy-challenge.md` | `no-section: The bootlegs` | no set of Buggy Challenge is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-buggy-challenge.md` | `width: buggychl-fuel-pair.png 460` | a tall still of three pairs, at its own width; 720 would enlarge it |
