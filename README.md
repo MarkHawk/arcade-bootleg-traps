@@ -832,6 +832,11 @@ some 15 seconds of each life. Other changes give free credits or set the score b
 The checks also guard each other. The routine is not Donkey Kong's, though the two programs share general code. MAME has no
 bootleg of it, so the demonstration is a patched copy.
 
+[Sources credit](https://en.wikipedia.org/wiki/Congo_Bongo) Ikegami Tsushinki with development work on the game. The code itself names
+nobody, but the graphics hold the Ikegami logo, as do Donkey Kong's and Zaxxon's. The logo was already known
+([Game Developer Research Institute](https://gdri.smspower.org/wiki/index.php/About:Research_Methods)). In Congo Bongo it was seen
+only on a page of the operator's test mode. It does not say who wrote the checks.
+
 <img src="docs/img/congo-reset-pair.gif" width="720" alt="Congo Bongo, genuine on the left and a patched copy on the right, two coins and one Start in each: the genuine side plays the first tower with one credit left, while the copy resets just before the tower appears, shows no credits and goes back to its demo">
 
 *Left: genuine `congo`. Right: a copy we patched, with one digit changed so that the line reads SEGA 1943. Same inputs on both
@@ -1677,7 +1682,7 @@ driver sources): the name checks of Cosmic Alien, Sengoku no Jieitai / No Man's 
 Victorious Nine, Buggy Challenge and Go Go Mr. Yamaguchi; the ROM sums of Daikaiju no Gyakushu, Slap Fight and Space Attack II;
 their penalties; how the sums are switched off in Slap Fight's bootlegs; and what Space Attack II did with its sum.
 For Congo Bongo / Tip Top (limited search: December 2026, and the comments in MAME's driver source): the seven checks and
-their penalties. Sources credit Ikegami Tsushinki with at least part of the program; that was not checked here.
+their penalties. The Ikegami Tsushinki logo in the graphics was already known (Game Developer Research Institute).
 
 For Williams' hidden screens (limited search: short web searches on 19 and 24 December 2026, the latter mostly result
 summaries, and the sources listed on [its page](docs/williams-ownership-screens.md#prior-art-and-sources-checked)): the
@@ -1687,6 +1692,8 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
 
 ## References
 
+- Congo Bongo: Game Developer Research Institute, [Research Methods](https://gdri.smspower.org/wiki/index.php/About:Research_Methods) (the
+  Ikegami Tsushinki logo), and Wikipedia, [Congo Bongo](https://en.wikipedia.org/wiki/Congo_Bongo) (the development credit)
 - [The Cutting Room Floor: Space Invaders (Arcade)](https://tcrf.net/Space_Invaders_(Arcade)), the "TAITO COP" easter egg
 - [Computer Archeology: Space Invaders](https://www.computerarcheology.com/Arcade/SpaceInvaders/), hardware and original
   code, and also the "TAITO COP" button sequences

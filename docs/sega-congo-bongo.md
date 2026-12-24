@@ -16,7 +16,9 @@ the game looks normal until someone pays. Then, as the first playfield is about 
 every credit in it is lost**. Other changes make the game **run slower and slower**, give away **free credits**, or set the
 **score back to 0** after the last tower.
 
-Sources credit Ikegami Tsushinki with at least part of the program. That was not checked for this page.
+[Sources credit](https://en.wikipedia.org/wiki/Congo_Bongo) Ikegami Tsushinki with development work on the game. The graphics fit that: they hold a small
+logo, the letters ITC in an oval, which the [Game Developer Research Institute](https://gdri.smspower.org/wiki/index.php/About:Research_Methods)
+had already identified as Ikegami's. See [The logo in the graphics](#the-logo-in-the-graphics).
 
 <img src="img/congo-reset-pair.gif" width="720" alt="Congo Bongo, genuine on the left and a patched copy on the right, two coins and one Start in each: the genuine side plays the first tower with one credit left, while the copy resets just before the tower appears, shows no credits and goes back to its demo">
 
@@ -69,9 +71,26 @@ in Donkey Kong, and 1,059 are in Zaxxon. In 37 other games tried, the most was 6
 messages, scores, the flashing player label. The code for letters and digits is the same as well.
 
 Interpretation: shared routines suggest that the programs share some of their authors or were built from a common library. Copying
-from one to the other is another reading. The code names nobody.
+from one to the other is another reading. The code itself names nobody, but the graphics hold the Ikegami logo, and so do
+Donkey Kong's and Zaxxon's. The logo does not say who wrote the checks.
 
 No check like this was found in Zaxxon (four Sega sets and the bootleg `zaxxonb`), Super Zaxxon or Future Spy.
+
+## The logo in the graphics
+
+**Already known:** the [Game Developer Research Institute](https://gdri.smspower.org/wiki/index.php/About:Research_Methods) says that the Ikegami
+Tsushinki logo is in the tiles of Donkey Kong, Congo Bongo and Zaxxon. The tiles were decoded for this page, and it is there
+in all of them. It is two tiles wide and the same in each game, pixel for pixel.
+
+| Sets | ROM region in MAME | Tiles |
+|---|---|---|
+| `congo`, `congoa`, `tiptop` (the same ROM) | `gfx_tx` | `$4B` and `$4C` |
+| `zaxxon` | `gfx_tx` | `$4B` and `$4C` |
+| `dkong` | `gfx1` | `$4B` and `$4C` |
+
+In Congo Bongo a player does not see it. None of the game's 27 stored messages uses the two tiles, and they never came up in
+the demo or in some 11 minutes of scripted play in each of `congo` and `tiptop`. They do reach the screen in the operator's
+test mode: one page lists all 256 text tiles in order (`$7B27`), with the logo's halves one above the other, not joined.
 
 ## In MAME
 
@@ -109,6 +128,8 @@ The scripts for this page are kept outside this repo for now, so there is no dem
 Published, and not claimed here:
 - The boards and sets: MAME 0.285's [`zaxxon.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/zaxxon.cpp). It
   does not mention the checks on this page.
+- The logo: Game Developer Research Institute, [Research Methods](https://gdri.smspower.org/wiki/index.php/About:Research_Methods).
+- The development credit: Wikipedia, [Congo Bongo](https://en.wikipedia.org/wiki/Congo_Bongo), which cites Ken Horowitz and Masumi Akagi.
 
 Not found in the sources checked (limited search): the seven checks and their penalties. Sources checked: a limited search in December 2026
 and the comments in MAME 0.285's driver source (`zaxxon.cpp`). The Cutting Room Floor doesn't permit automated access, so
@@ -120,5 +141,6 @@ its pages were not checked.
 - The patched copies are ones we made. They are not dumped bootlegs.
 - The reset in the GIF ran from a patched ROM file. For the other tests the byte was changed in MAME's memory before the program started.
 - The reset and the slowdown were seen with nothing poked. The tests on towers 3 and 4 set the tower number and the game step by poke, and one also set the score.
+- The logo was looked for in the text and background tiles, not the sprites. Play reached only part of the game, so "never came up" covers what was run.
 - The checks on the letters E and G, and the random round, are code only.
 - No search of the code can rule out a check it does not recognise. That applies to Zaxxon, Super Zaxxon and Future Spy.
