@@ -2,7 +2,7 @@
 
 Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers thirty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers forty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -27,6 +27,7 @@ It covers thirty-six arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Space Attack II**](docs/space-attack-ii.md) | bootleg (Video Games UK) | 1980 | a slow [sum](#terms-used) over its whole 8 KB ROM, not a name check; if it is wrong, the screen fills with stripes and the game resets after about 4.5 minutes | the check came with Super Invaders, which it copies; the bootleg updated the wanted byte, so it passes in MAME. Space Invaders Part Four blanked it | [GIF](#space-attack-ii-video-games-uk-bootleg-1980) | Previously known: that it is a bootleg of Super Invaders (MAME's `8080bw.cpp`). **★ New (limited search):** the sum, the reset and where it came from. |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) | Previously known: the hidden message. **★ New:** the silent checksums and the 64-event delay. |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) | Previously known: the checks in Williams' source. **New research:** checking the shipped ROMs and the power-up fault. |
+| [**Williams' hidden screens**](docs/williams-ownership-screens.md) (Stargate, Robotron, Joust, Splat!, Bubbles, Sinistar, Blaster, Inferno, Joust 2) | Williams | 1981–86 | ownership mark: a screen naming Williams that the controls bring up; Sinistar's source calls its counter the "court check" | not looked at | [eggs repo](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#williams-hidden-screens) | Previously known: the Bubbles, Joust, Robotron, Stargate and Sinistar steps. **★ New:** the court check comment and the wider pattern (limited search). |
 | [**Grand Champion**](docs/taito-grand-champion.md) | Taito | 1981 | a [sum](#terms-used) over the maker's line at every start; if it is wrong, the **player gets a free credit** each time and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#grand-champion-taito-1981) | **★ New (limited search):** the name sum and the free credit. |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) | Previously known: the protection device. **★ New:** the three software checks and how the bootlegs handled them. |
@@ -64,6 +65,7 @@ Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input record
 Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
 memory, not in a file.
 Bagman's ownership mark was checked in MAME 0.285 with recordings of real inputs, which are kept outside this repo.
+So were Williams' hidden screens, with real inputs and nothing poked.
 
 Which of these were published before, and which weren't found in the sources checked: see [Prior art](#prior-art). Limits: see [Caveats](#caveats).
 
@@ -125,13 +127,14 @@ makes every Start *add* 26 credits. Mostly, instead of locking up a copied board
 whoever is operating it. **Red Baron** is the exception: its POKEY check reboots the board, and its copyright sum
 breaks the picture, both only once the high-score table has filled since power-on.
 
-**Williams (1980–81).** **Defender**'s published logo trap writes random bytes into the game's variables if the
+**Williams (1980–86).** **Defender**'s published logo trap writes random bytes into the game's variables if the
 WILLIAMS logo is changed. None of its bootlegs in MAME trips it: the five that carry it kept the last 10 bytes of the
 handwriting, so it still ends where the check expects, and the eight built on the White label version copied code that
 never had it. **Stargate** (1981) hides two ROM sums whose failure corrupts a random byte; its own code also trips one
 once at power-up. Hoei's **Mayday** (1980), a reworked White-label Defender, has a protection read-back of its own;
 without an answer to it, the game freezes in MAME. Interpretation: Williams' traps spoil a copied game quietly rather
-than stopping it.
+than stopping it. Nine Williams games also carry a [hidden screen](docs/williams-ownership-screens.md) that names the
+maker; Sinistar's source calls its counter the "court check".
 
 **Super Invaders and its copies (1980).** **Space Attack II**, a bootleg, resets if its 8 KB ROM has been changed. It did not add
 that check: it came with Super Invaders (Zenitone-Microsec), and the bootleg updated the wanted byte. Who wrote it is not known.
@@ -1173,7 +1176,8 @@ free play, on an edited copy (see Konami below).
 - **Williams:** sabotage rather than payouts. Defender (1980) has its published logo trap in the Red, Blue, Green and
   T.T sets but not in the White label. Interpretation: if the White label is the earlier code, the trap was added after
   it; the sources checked do not date the White label, so the other reading, that a later release dropped it, cannot
-  be excluded. Stargate (1981) goes further, with two disguised ROM sums over the program and four sites that corrupt a
+  be excluded. Its [hidden screens](docs/williams-ownership-screens.md) of 1981 to 1986 are a different thing: they
+  prove ownership and punish nothing. Stargate (1981) goes further, with two disguised ROM sums over the program and four sites that corrupt a
   random byte when they fail. Interpretation: that looks like a move from one check on the logo to broader hidden
   checks on the whole program; whether it was a deliberate policy cannot be told from two games.
 - **Kramer:** the hidden notice survived in a copy and later supplied evidence of copying in court.
@@ -1329,6 +1333,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 
 ## Caveats
 
+- Williams' hidden screens: in MAME only, nothing poked. That they were meant as proof of ownership is shown by the
+  source for Sinistar and is interpretation for the other games.
 - Confirmed by disassembly and emulation, **not yet on real hardware**.
 - The Taito Z80 games are scanned statically (no Z80 emulator here); the Z80 games added later (Mr. Do!, Donkey Kong
   Jr., Popeye, Gyruss's main CPU and Elevator Action) were run in MAME.
@@ -1461,6 +1467,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   sum used when credits are deducted, and the check that stops the saucer sounds after 100,000 points and is never
   cleared. The measured effects above (each Start adds 26 credits; the game stops at the second bonus tank) and Desert
   Wars being unaffected are all this repo adds.
+- **Williams' hidden screens (1981–86)**: see [the sources on that page](docs/williams-ownership-screens.md#prior-art-and-sources-checked). Dan Gibson put forward the ownership idea for Bubbles.
 - **Defender (Williams, 1980)**: the logo trap is in Williams' source code
   ([mwenge/defender](https://github.com/mwenge/defender)). It was found from **Aaron Bottegal**'s disassembly
   ([AaronBottegal/Defender-Source-Code](https://github.com/AaronBottegal/Defender-Source-Code)) and described in a
@@ -1642,6 +1649,10 @@ For the eleven games added in December 2026 (limited search: a short web search 
 driver sources): the name checks of Cosmic Alien, Sengoku no Jieitai / No Man's Land, Grand Champion, Front Line, The Tin Star,
 Victorious Nine, Buggy Challenge and Go Go Mr. Yamaguchi; the ROM sums of Daikaiju no Gyakushu, Slap Fight and Space Attack II;
 their penalties; how the sums are switched off in Slap Fight's bootlegs; and what Space Attack II did with its sum.
+
+For Williams' hidden screens (limited search: short web searches on 19 and 24 December 2026, the latter mostly result
+summaries, and the sources listed on [its page](docs/williams-ownership-screens.md#prior-art-and-sources-checked)): the
+"court check" comments and the pattern across the games.
 
 Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 
