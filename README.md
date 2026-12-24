@@ -1,8 +1,8 @@
 # Bootleg boards that gave away free games: hidden anti-piracy traps and ownership marks in 1979–86 arcade code
 
-Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo and Williams, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
+Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams and Sega, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers forty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers forty-five arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, and the Spanish Mandinga bootlegs of Konami's Amidar): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -38,6 +38,7 @@ It covers forty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) | Previously known: ROM checks and the Venus patch (2015). **★ New:** the fuller list of checks, free play and the missing Venus sound (see Prior art about the unchecked 2015 attachment). |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) | Previously known: the MCU and the bootleg crack. **★ New:** the code it supplies, the '8' and the bootleg's graphics glitch. |
 | [**The Tin Star**](docs/taito-tin-star.md) | Taito | 1983 | a [sum](#terms-used) over the name TAITO; if it is wrong, the game jumps into the wrong code as play starts, resets and stops at BAD HW | no bootleg known in MAME (simulated here) | [GIF](#the-tin-star-taito-1983) | **★ New (limited search):** the name sum and the crash. |
+| [**Congo Bongo / Tip Top**](docs/sega-congo-bongo.md) | Sega | 1983 | seven checks around the "© SEGA 1983" line and each other; one changed digit **resets the machine and loses every credit** as a game starts, other changes slow the game down, give free credits or wipe the score | no bootleg known in MAME (simulated here) | [GIF](#congo-bongo--tip-top-sega-1983) | **★ New (limited search):** the seven checks and their penalties. |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) | Previously known: sabotage in earlier games. **★ New:** the accusation, screen flip, control swap and lost lives in '84 (limited search). |
 | [**Victorious Nine**](docs/taito-victorious-nine.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO during the first inning; if it is wrong, play freezes | no bootleg known in MAME (simulated here) | [GIF](#victorious-nine-taito-1984) | **★ New (limited search):** the name sum and the freeze. |
 | [**Buggy Challenge**](docs/taito-buggy-challenge.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO; if it is wrong, the **player gains fuel** at every jump or hit, so a coin lasts longer and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#buggy-challenge-taito-1984) | **★ New (limited search):** the name sum and the extra fuel. |
@@ -59,7 +60,8 @@ and every run logs the bytes MAME actually loaded. Galaxy Wars, Cosmic Guerilla,
 0.285, with Lua scripts and recordings that are kept outside this repo for now; their pages say what was poked, patched or forced.
 So were the eleven games added in December 2026 (Cosmic Alien, Sengoku no Jieitai / No Man's Land, Space Attack II, Grand Champion,
 Front Line, The Tin Star, Victorious Nine, Buggy Challenge, Go Go Mr. Yamaguchi, Slap Fight and Daikaiju no Gyakushu): on
-patched copies made here, with nothing poked. Slap Fight's bootleg `slapfighb1` was run untouched.
+patched copies made here, with nothing poked. Slap Fight's bootleg `slapfighb1` was run untouched. Congo Bongo / Tip Top,
+added in the same month, was run on patched copies too; its tests on the later towers were poked.
 
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
 Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
@@ -154,7 +156,9 @@ in normal play.
 Mandinga bootlegs `mandingac` and `mandingarf` added one: a boot ROM that sums their own on-screen text. Interpretation:
 a bootleg protecting itself from re-badging; the alternative is a plain ROM test carried by the conversion's loader.
 
-**Sega (1985).** **Choplifter**'s microcontroller checks the Z80's ROM in three layers, from a hang to a slow, almost invisible
+**Sega (1983–85).** **Congo Bongo / Tip Top** (1983) has seven checks that guard the SEGA line, the code that draws it and
+each other. A changed digit resets the machine as a game starts; other changes slow the game, give free credits or wipe the score.
+**Choplifter** (1985) uses a chip instead: its microcontroller checks the Z80's ROM in three layers, from a hang to a slow, almost invisible
 drift. Sega's own unprotected build and the bootleg both moved the chip's work into Z80 code; the bootleg still answers the
 checks. Interpretation: the layers read as graded severity, but the lightest does almost nothing in practice.
 
@@ -190,7 +194,7 @@ alternate frames, takes your lives, or prints an accusation.
 - **Label colours (Defender):** Williams' Defender ROM sets are named by the colour of their chip labels: Red, Blue,
   Green and White. MAME has one set for each, plus "T.T Defender" (`defenderj`), 36 bytes from Red.
 - **CPUs:** the **8080** (Taito and Midway Space Invaders hardware, Space Attack II included), the **TMS9980A** (Universal's Cosmic Guerilla), the **6502** (Atari), the **6809** (Konami, Williams'
-  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, the ten Z80 games added in December 2026, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
+  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, the eleven Z80 games added in December 2026, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
   encrypted opcodes).
 
 ---
@@ -818,6 +822,24 @@ at about frame 1,361 and stops at BAD HW. In MAME.*
 
 Full details: [docs/taito-tin-star.md](docs/taito-tin-star.md).
 
+## Congo Bongo / Tip Top (Sega, 1983)
+
+**★ New (limited search):** Congo Bongo guards its "© SEGA 1983" line with seven checks. Change one digit of the year and
+the game looks normal until someone pays. As the first playfield is about to appear, **the whole machine resets and every credit
+in it is lost**. If the code that draws the line is changed instead, the game **runs slower and slower**: half speed after
+some 15 seconds of each life. Other changes give free credits or set the score back to 0 after the last tower.
+
+The checks also guard each other. The routine is not Donkey Kong's, though the two programs share general code. MAME has no
+bootleg of it, so the demonstration is a patched copy.
+
+<img src="docs/img/congo-reset-pair.gif" width="720" alt="Congo Bongo, genuine on the left and a patched copy on the right, two coins and one Start in each: the genuine side plays the first tower with one credit left, while the copy resets just before the tower appears, shows no credits and goes back to its demo">
+
+*Left: genuine `congo`. Right: a copy we patched, with one digit changed so that the line reads SEGA 1943. Same inputs on both
+sides, nothing poked: two coins, then 1 Player Start. At frame 1,052 the copy resets. One credit was used and one was
+left; both are gone. The genuine set plays on with one credit. The credits in the bar are read from RAM. In MAME.*
+
+Full details: [docs/sega-congo-bongo.md](docs/sega-congo-bongo.md).
+
 ## Time Pilot '84 (Konami, 1984)
 
 Time Pilot '84 checksums its copyright, "© KONAMI", and a stored message, "THIS IS AN ILLEGAL DUPLICATE OF KONAMI'S
@@ -1198,6 +1220,9 @@ free play, on an edited copy (see Konami below).
   device and adds three ROM sums: test mode at power-on, random lives after a high-score entry, and a lost credit.
   Interpretation: Donkey Kong Jr.'s routine looks like Donkey Kong's re-pointed at new bytes, and its E kit carries a
   copy that was re-pointed without its constant being updated.
+- **Sega:** two games, two methods. Congo Bongo / Tip Top (1983) hides seven checks in its own program and fails by reset, slowdown,
+  a wiped score or free credits; Choplifter (1985) puts its checks in a microcontroller. Interpretation: the free credits
+  look like a way to hurt the operator, but they need a change that few copiers would make.
 - **Konami:** copyright checks, mostly rather than payouts, from 1982 to 1984. The original Time Pilot (1982) already had a
   dense set of them, with event-triggered checks, many checksums and palette checks, failing by reset, hang or garbage
   graphics ([TCRF](https://tcrf.net/Time_Pilot_(Arcade))). In 1983 Track & Field locked up edited boards instead of paying out on copies, adding hidden
@@ -1407,6 +1432,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Grand Champion: MAME 0.285. A patched copy we made, nothing poked. `grchampa`'s two checks are code only: that set kept resetting after a coin in MAME, even unpatched.
 - Front Line: MAME 0.285. A patched copy we made, nothing poked. One of its effects (`$58E2`) is code only, and the slow ROM sums' own penalties were not seen. `frontlina` was not run.
 - The Tin Star: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is not known. `tinstara` is code only.
+- Congo Bongo / Tip Top: MAME 0.285. Patched copies we made. The reset and the slowdown poke nothing; the tests on towers 3 and 4 set the tower and the game step by poke. The letters E and G and the random round are code only.
 - Victorious Nine: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is unknown.
 - Buggy Challenge: MAME 0.285. A patched copy we made, nothing poked; pedal and wheel worked by a script. The GIF's two sides are different drives. Its slow ROM sum never finished, so that sum's effect is unknown. `buggychlt` is code only.
 - Go Go Mr. Yamaguchi: MAME 0.285. A patched copy we made, nothing poked. The penalty jumps to a changing address, so other runs could end differently.
@@ -1439,7 +1465,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   monitor was not tested.
 - TCRF: The Cutting Room Floor doesn't permit automated access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla, Space Panic or the eleven games added in December 2026, so "not found in the sources
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla, Space Panic or the twelve games added in December 2026, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
@@ -1450,7 +1476,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy
   Wars and Space Panic: MAME's driver sources and a short web search (23 December 2026); not found in the sources
   checked. For the eleven games added in December 2026: the same two, a short web search (23 December 2026) and the comments in
-  each game's MAME driver source. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
+  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
   I'd love to hear it.
 
 ## Prior art
@@ -1650,6 +1676,8 @@ For the eleven games added in December 2026 (limited search: a short web search 
 driver sources): the name checks of Cosmic Alien, Sengoku no Jieitai / No Man's Land, Grand Champion, Front Line, The Tin Star,
 Victorious Nine, Buggy Challenge and Go Go Mr. Yamaguchi; the ROM sums of Daikaiju no Gyakushu, Slap Fight and Space Attack II;
 their penalties; how the sums are switched off in Slap Fight's bootlegs; and what Space Attack II did with its sum.
+For Congo Bongo / Tip Top (limited search: December 2026, and the comments in MAME's driver source): the seven checks and
+their penalties. Sources credit Ikegami Tsushinki with at least part of the program; that was not checked here.
 
 For Williams' hidden screens (limited search: short web searches on 19 and 24 December 2026, the latter mostly result
 summaries, and the sources listed on [its page](docs/williams-ownership-screens.md#prior-art-and-sources-checked)): the
@@ -1682,6 +1710,7 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
   [`system1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/system1.cpp),
   [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp),
   [`grchamp.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/grchamp.cpp),
+  [`zaxxon.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/zaxxon.cpp),
   [`flstory.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/flstory.cpp),
   [`buggychl.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/buggychl.cpp),
   [`tsamurai.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/tsamurai.cpp),
