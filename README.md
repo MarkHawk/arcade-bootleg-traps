@@ -27,7 +27,7 @@ It covers forty-four arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewor
 | [**Space Attack II**](docs/space-attack-ii.md) | bootleg (Video Games UK) | 1980 | a slow [sum](#terms-used) over its whole 8 KB ROM, not a name check; if it is wrong, the screen fills with stripes and the game resets after about 4.5 minutes | the check came with Super Invaders, which it copies; the bootleg updated the wanted byte, so it passes in MAME. Space Invaders Part Four blanked it | [GIF](#space-attack-ii-video-games-uk-bootleg-1980) | Previously known: that it is a bootleg of Super Invaders (MAME's `8080bw.cpp`). **★ New (limited search):** the sum, the reset and where it came from. |
 | [**Space Dungeon**](docs/taito-space-dungeon.md) | Taito America | 1981 | silent checksums over code, one delayed to the 64th event; enemies or the thief drawn wrongly; the "STOLEN" message is never shown | no bootleg known in MAME | [GIF](#space-dungeon-taito-america-1981) | Previously known: the hidden message. **★ New:** the silent checksums and the 64-event delay. |
 | [**Stargate**](docs/williams-stargate.md) | Williams | 1981 | two disguised ROM sums; a failed one corrupts a random byte of the game's variables; a genuine board also trips one once at power-up, in MAME | no bootleg known in MAME (simulated here) | [table](#stargate-williams-1981) | Previously known: the checks in Williams' source. **New research:** checking the shipped ROMs and the power-up fault. |
-| [**Williams' hidden screens**](docs/williams-ownership-screens.md) (Stargate, Robotron, Joust, Splat!, Bubbles, Sinistar, Blaster, Inferno, Joust 2) | Williams | 1981–86 | ownership mark: a screen naming Williams that the controls bring up; Sinistar's source calls its counter the "court check" | not looked at | [eggs repo](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#williams-hidden-screens) | Previously known: the Bubbles, Joust, Robotron, Stargate and Sinistar steps. **★ New:** the court check comment and the wider pattern (limited search). |
+| [**Williams' hidden screens**](docs/williams-ownership-screens.md) (Stargate, Robotron, Joust, Splat!, Bubbles, Sinistar, Blaster, Inferno, Joust 2) | Williams | 1981–86 | ownership mark: a screen naming Williams that the controls bring up; the source of Sinistar, Robotron and Stargate ties theirs to court or copying | not looked at | [eggs repo](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#williams-hidden-screens) | Previously known: the Bubbles, Joust, Robotron, Stargate and Sinistar steps. **★ New:** the game-by-game list and the source comments (limited search). |
 | [**Grand Champion**](docs/taito-grand-champion.md) | Taito | 1981 | a [sum](#terms-used) over the maker's line at every start; if it is wrong, the **player gets a free credit** each time and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#grand-champion-taito-1981) | **★ New (limited search):** the name sum and the free credit. |
 | [**Donkey Kong Jr.**](docs/nintendo-donkey-kong-jr.md) | Nintendo | 1982 | a changed copyright tile breaks the vine table: Jr. can't hold a vine | all eight working bootlegs pass: five dodged it (letters blanked in the graphics [ROM](#terms-used), or the screen address moved); three left the copyright line alone | [GIF](#donkey-kong-jr-nintendo-1982) | Previously known: the piracy check. **New research:** how the bootlegs dodged it and the fault in the E kit. |
 | [**Popeye**](docs/nintendo-popeye.md) | Nintendo | 1982 | a device decodes the level data; three software sums on top (test mode, random lives, a lost credit) | two bootlegs imitated the device with a 32-byte PROM and switched off the power-on and high-score ROM sums | [GIF](#popeye-nintendo-1982) | Previously known: the protection device. **★ New:** the three software checks and how the bootlegs handled them. |
@@ -134,7 +134,7 @@ never had it. **Stargate** (1981) hides two ROM sums whose failure corrupts a ra
 once at power-up. Hoei's **Mayday** (1980), a reworked White-label Defender, has a protection read-back of its own;
 without an answer to it, the game freezes in MAME. Interpretation: Williams' traps spoil a copied game quietly rather
 than stopping it. Nine Williams games also carry a [hidden screen](docs/williams-ownership-screens.md) that names the
-maker; Sinistar's source calls its counter the "court check".
+maker; the source of Sinistar, Robotron and Stargate ties theirs to court or copying.
 
 **Super Invaders and its copies (1980).** **Space Attack II**, a bootleg, resets if its 8 KB ROM has been changed. It did not add
 that check: it came with Super Invaders (Zenitone-Microsec), and the bootleg updated the wanted byte. Who wrote it is not known.
@@ -1334,8 +1334,8 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 
 ## Caveats
 
-- Williams' hidden screens: in MAME only, nothing poked. That they were meant as proof of ownership is shown by the
-  source for Sinistar and is interpretation for the other games.
+- Williams' hidden screens: in MAME only, nothing poked. That they were meant as proof of ownership is supported by the
+  source of Sinistar, Robotron and Stargate and is interpretation for the other six games.
 - Confirmed by disassembly and emulation, **not yet on real hardware**.
 - The Taito Z80 games are scanned statically (no Z80 emulator here); the Z80 games added later (Mr. Do!, Donkey Kong
   Jr., Popeye, Gyruss's main CPU and Elevator Action) were run in MAME.
@@ -1468,7 +1468,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   sum used when credits are deducted, and the check that stops the saucer sounds after 100,000 points and is never
   cleared. The measured effects above (each Start adds 26 credits; the game stops at the second bonus tank) and Desert
   Wars being unaffected are all this repo adds.
-- **Williams' hidden screens (1981–86)**: see [the sources on that page](docs/williams-ownership-screens.md#prior-art-and-sources-checked). Dan Gibson put forward the ownership idea for Bubbles.
+- **Williams' hidden screens (1981–86)**: see [the sources on that page](docs/williams-ownership-screens.md#prior-art-and-sources-checked). Dan Gibson, as reported by Time Extension, put forward the ownership idea for Bubbles.
 - **Defender (Williams, 1980)**: the logo trap is in Williams' source code
   ([mwenge/defender](https://github.com/mwenge/defender)). It was found from **Aaron Bottegal**'s disassembly
   ([AaronBottegal/Defender-Source-Code](https://github.com/AaronBottegal/Defender-Source-Code)) and described in a
@@ -1653,7 +1653,7 @@ their penalties; how the sums are switched off in Slap Fight's bootlegs; and wha
 
 For Williams' hidden screens (limited search: short web searches on 19 and 24 December 2026, the latter mostly result
 summaries, and the sources listed on [its page](docs/williams-ownership-screens.md#prior-art-and-sources-checked)): the
-"court check" comments and the pattern across the games.
+game-by-game list and the "court check" and "ripoff" source comments.
 
 Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer List of Videogames / Museum of the Game (arcade-museum.com), arcade-history.com, MobyGames, Lost in Translation (exotica.org.uk), StrategyWiki, shmups.wiki and the shmups forum, Hardcore Gaming 101, and search-engine summaries of The Cutting Room Floor and the Atari Compendium (pages not opened). GameFAQs and KLOV/UKVAC forum threads were not searched individually.
 

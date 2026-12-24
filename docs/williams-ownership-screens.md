@@ -6,9 +6,9 @@
 
 Ten Williams games have a screen that the controls bring up. Nine of them show Williams' name. The tenth, Narc, is a design team credit and is left out here. The steps and pictures are in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#williams-hidden-screens).
 
-Dan Gibson, who published the Bubbles steps in November 2026, put forward the idea that its screen is there to prove ownership.
+Dan Gibson, as reported by Time Extension in November 2026, put forward the idea that the Bubbles screen is there to prove ownership.
 
-**★ New: the source comment that says what one of these screens was for, and the pattern across the other games (limited search).** Sinistar's own source code calls its hidden counter the "court check". That shows the purpose for Sinistar. Extending it to the other games is interpretation. No evidence was found of any of these screens being used in a court case.
+**★ New: the game-by-game list and the source comments (limited search).** Three games have direct evidence in their own source code. Sinistar calls its hidden counter the "court check". Robotron's and Stargate's source ties their screens to copying, with the word "ripoff". For the other six it is interpretation. The idea that Williams games commonly have such screens is not new, and another reason has been given for them: see [another explanation](#another-explanation). No evidence was found of any of these screens being used in a court case.
 
 ## Sinistar calls it a court check
 
@@ -42,24 +42,38 @@ Interpretation: these are short for "Trojan horse" and "Trojan message". Sinista
 | Inferno | 1984 | Williams, copyright | the text is scrambled |
 | Joust 2 | 1986 | Williams, copyright | the text is scrambled |
 
-The public source for Robotron (`RRS22.ASM`) and Stargate (`YF14.SRC`) heads the routine "RIPOFF CHECK".
+Robotron's and Stargate's own public source ties their screens to copying:
 
-Interpretation: a notice that a copier would not find by searching the ROM, and that the maker can bring up on any board, suits a way of proving that a copy runs Williams' code. That is shown for Sinistar. For the rest it is the likeliest reading, not a proven one: a programmer's signature would look much the same.
+| Game | File | What the comment says |
+|---|---|---|
+| Robotron: 2084 | `RRS22.ASM` | "RIPOFF CHECK", over the routine |
+| Stargate | `YF14.SRC` | "RIPOFF CHECK", over the routine |
+| Stargate | `SD51.SRC`, line 1011 | "CHECK FOR RIPOFF MESSGE", at the test that brings up the screen |
+
+Interpretation: a notice that a copier would not find by searching the ROM, and that the maker can bring up on any board, suits a way of proving that a copy runs Williams' code. Sinistar, Robotron and Stargate have direct evidence for that in their source. For Joust, Splat!, Bubbles, Blaster, Inferno and Joust 2 it is interpretation.
 
 Nothing like it was found in Defender, Mystic Marathon, Turkey Shoot or Lotto Fun. None of these screens punishes a copy. Williams' traps of that kind are in [Defender](williams-defender.md) and [Stargate](williams-stargate.md).
+
+## Another explanation
+
+A 2009 Arcade Museum forum thread, "Stargate easter egg (hidden screen)", already says that most Williams games have such screens. It gives a different reason: to credit programmers whom Williams would not name. It was seen in a search summary only.
+
+Stargate, Robotron, Blaster and one of Sinistar's screens do name people. The other five (Joust, Splat!, Bubbles, Inferno and Joust 2) name only Williams.
 
 ## Prior art and sources checked
 
 Published, and not claimed here:
 
-- Dan Gibson, YouTube video description, 23 November 2026: the Bubbles steps and the ownership idea.
+- Dan Gibson, YouTube video description, 23 November 2026: the Bubbles steps.
+- Time Extension (November 2026): Dan Gibson's idea that the Bubbles screen proves ownership.
+- Arcade Museum forum, "Stargate easter egg (hidden screen)" (2009), seen in a search summary only: most Williams games have such screens, as credits for programmers.
 - Sean Riddle, "Williams Easter Eggs" (1997): the Robotron and Stargate screens and their steps.
 - Glen (nowhereman999), "Joust on a CoCo 3?" (2020): the Joust checks from the source.
 - Arcade Punks (28 November 2026), quoting SynaMax: Blaster has the same easter egg code.
 - Tyler Schoenke's Sinistar page: Jeff Vavasour's Sinistar steps.
 - The source code itself, published by historicalsource.
 
-Not found in the sources checked (limited search): any account of Sinistar's "court check" comments, or of these screens as a pattern across Williams' games. No court use of a screen was found either. Sources checked: `history.dat` (mame-extra 0.250), the MAME 0.279 cheat files, the comments in MAME's Williams driver, the public source for Joust, Robotron, Stargate, Sinistar and Defender, and short web searches on 19 and 24 December 2026. Those of 24 December were mostly result summaries. The Cutting Room Floor pages were not opened.
+Not found in the sources checked (limited search): a game-by-game list of these screens, or any account of the "court check" and "ripoff" source comments. No court use of a screen was found either. Sources checked: `history.dat` (mame-extra 0.250), the MAME 0.279 cheat files, the comments in MAME's Williams driver, the public source for Joust, Robotron, Stargate, Sinistar and Defender, and short web searches on 19 and 24 December 2026. Those of 24 December were mostly result summaries. The Cutting Room Floor pages were not opened.
 
 ## Caveats
 
