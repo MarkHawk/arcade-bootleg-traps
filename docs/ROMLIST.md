@@ -196,7 +196,7 @@ separate 68705 dump in the MAME set.
 
 ## 5. Later games from other makers (added November 2026)
 
-Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and the Galaxy Wars, Cosmic Guerilla and Space Panic pages and the last twelve rows, added in December 2026, a demo). MAME 0.285 with 0.277 sets.
+Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and the Galaxy Wars, Cosmic Guerilla and Space Panic pages and the last sixteen rows, added in December 2026, a demo). MAME 0.285 with 0.277 sets.
 
 | Game | Sets | Doc |
 |---|---|---|
@@ -227,6 +227,10 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | Front Line (Taito, 1982) | `frontlin`; also `frontlina` | [taito-front-line.md](taito-front-line.md) |
 | The Tin Star (Taito, 1983) | `tinstar`; also `tinstara` | [taito-tin-star.md](taito-tin-star.md) |
 | Congo Bongo / Tip Top (Sega, 1983) | `congo`; also `congoa`, `tiptop` | [sega-congo-bongo.md](sega-congo-bongo.md) |
+| Astro Fighter (Data East, 1979) | `astrof`; also `astrof2`, `astrof3`, `astroft`, and the bootlegs `abattle`, `abattle2`, `acombat`, `acombat3`, `acombat4`, `acombato`, `afire`, `asterion`, `astroff`, `astroff2`, `sstarbtl`, `strfight` | [data-east-astro-fighter.md](data-east-astro-fighter.md) |
+| 18 Holes Pro Golf (Data East, 1981) | `progolf`; also `progolfa` | [data-east-18-holes-pro-golf.md](data-east-18-holes-pro-golf.md) |
+| Minky Monkey (Technos Japan, 1982) | `mmonkey`; also `mmonkeyj` | [technos-minky-monkey.md](technos-minky-monkey.md) |
+| Mouser (UPL, 1983) | `mouser`; also `mouserc` | [upl-mouser.md](upl-mouser.md) |
 | Victorious Nine (Taito, 1984) | `victnine` | [taito-victorious-nine.md](taito-victorious-nine.md) |
 | Buggy Challenge (Taito, 1984) | `buggychl`; also `buggychlt` (Tecfri licence) | [taito-buggy-challenge.md](taito-buggy-challenge.md) |
 | Go Go Mr. Yamaguchi (Kaneko / Taito, 1985) | `yamagchi` | [taito-go-go-mr-yamaguchi.md](taito-go-go-mr-yamaguchi.md) |
