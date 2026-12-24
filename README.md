@@ -1176,10 +1176,11 @@ free play, on an edited copy (see Konami below).
 - **Williams:** sabotage rather than payouts. Defender (1980) has its published logo trap in the Red, Blue, Green and
   T.T sets but not in the White label. Interpretation: if the White label is the earlier code, the trap was added after
   it; the sources checked do not date the White label, so the other reading, that a later release dropped it, cannot
-  be excluded. Its [hidden screens](docs/williams-ownership-screens.md) of 1981 to 1986 are a different thing: they
-  prove ownership and punish nothing. Stargate (1981) goes further, with two disguised ROM sums over the program and four sites that corrupt a
+  be excluded. Stargate (1981) goes further, with two disguised ROM sums over the program and four sites that corrupt a
   random byte when they fail. Interpretation: that looks like a move from one check on the logo to broader hidden
-  checks on the whole program; whether it was a deliberate policy cannot be told from two games.
+  checks on the whole program; whether it was a deliberate policy cannot be told from two games. Its
+  [hidden screens](docs/williams-ownership-screens.md) of 1981 to 1986 are a different thing: they name the maker
+  and punish nothing.
 - **Kramer:** the hidden notice survived in a copy and later supplied evidence of copying in court.
 - **Universal:** Galaxy Wars (1979) already punishes late and quietly, with a coin lock after 31 games, and Cosmic
   Guerilla (1979) goes for the coins too, by chance, at a game over. Cosmic Alien (1979) and Sengoku no Jieitai / No Man's Land
