@@ -89,6 +89,8 @@ side effect of squeezing new code into the freed receive routine.
 
 ## The bootleg's own check (`tigerhb1`)
 
+The Spanish [Mandinga](mandinga.md) and [Moon Cresta](moon-cresta-bootlegs.md) bootlegs have checks of their own too.
+
 **What the code does.** The routine at `$0F9C` is called from the site-B code. It writes `$77`, `$7F` and `$7C` to `$E803`, with
 strobes on I/O ports `$0E` and `$0F` between, and reads back after each. Each read masked with `$F1` must equal **`$71`,
 `$71`, `$70`, `$71`**. A plain latch would give `$71`, `$71`, `$71`, `$70`. So bits 4 to 7 read back as written, and bit 0 is

@@ -345,14 +345,16 @@ local `.inp` stay in `kramer/out/`, with image copies in `docs/img/`.
 The pages added for 1985–86 and the Mandinga page ([arkanoid.md](arkanoid.md),
 [return-of-the-invaders.md](return-of-the-invaders.md), [tiger-heli.md](tiger-heli.md), [choplifter.md](choplifter.md),
 [mandinga.md](mandinga.md)), and the Universal pages added later ([universal-galaxy-wars.md](universal-galaxy-wars.md),
-[universal-cosmic-guerilla.md](universal-cosmic-guerilla.md), [universal-space-panic.md](universal-space-panic.md)), have no demo script in this repo yet. Nor do the sixteen added in December 2026
+[universal-cosmic-guerilla.md](universal-cosmic-guerilla.md), [universal-space-panic.md](universal-space-panic.md)), have no demo script in this repo yet. Nor do the twenty-one added in December 2026
 ([universal-cosmic-alien.md](universal-cosmic-alien.md), [universal-no-mans-land.md](universal-no-mans-land.md),
 [space-attack-ii.md](space-attack-ii.md), [taito-grand-champion.md](taito-grand-champion.md), [taito-front-line.md](taito-front-line.md),
 [taito-tin-star.md](taito-tin-star.md), [taito-victorious-nine.md](taito-victorious-nine.md),
 [taito-buggy-challenge.md](taito-buggy-challenge.md), [taito-go-go-mr-yamaguchi.md](taito-go-go-mr-yamaguchi.md),
 [taito-slap-fight.md](taito-slap-fight.md), [taito-daikaiju-no-gyakushu.md](taito-daikaiju-no-gyakushu.md),
 [sega-congo-bongo.md](sega-congo-bongo.md), [data-east-astro-fighter.md](data-east-astro-fighter.md),
-[data-east-18-holes-pro-golf.md](data-east-18-holes-pro-golf.md), [technos-minky-monkey.md](technos-minky-monkey.md) and [upl-mouser.md](upl-mouser.md)). Their Lua scripts and recordings are
+[data-east-18-holes-pro-golf.md](data-east-18-holes-pro-golf.md), [technos-minky-monkey.md](technos-minky-monkey.md), [upl-mouser.md](upl-mouser.md),
+[nichibutsu-crazy-climber.md](nichibutsu-crazy-climber.md), [nichibutsu-moon-shuttle.md](nichibutsu-moon-shuttle.md),
+[nichibutsu-gomoku.md](nichibutsu-gomoku.md), [nichibutsu-soldier-girl-amazon.md](nichibutsu-soldier-girl-amazon.md) and [moon-cresta-bootlegs.md](moon-cresta-bootlegs.md)). Their Lua scripts and recordings are
 kept outside it, so each page's Rerun section gives the steps to repeat by hand through `scripts/mame.sh`. The sets they
 need are in [ROMLIST.md](ROMLIST.md#5-later-games-from-other-makers-added-november-2026).
 

@@ -231,6 +231,11 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | 18 Holes Pro Golf (Data East, 1981) | `progolf`; also `progolfa` | [data-east-18-holes-pro-golf.md](data-east-18-holes-pro-golf.md) |
 | Minky Monkey (Technos Japan, 1982) | `mmonkey`; also `mmonkeyj` | [technos-minky-monkey.md](technos-minky-monkey.md) |
 | Mouser (UPL, 1983) | `mouser`; also `mouserc` | [upl-mouser.md](upl-mouser.md) |
+| Crazy Climber (Nichibutsu, 1980) | ★ `cclimberj`; also `cclimber`, `cclimbera`; bootlegs `ccboot`, `ccboot2`, `ccbootmm`, `ccbootmr`, `cclimbroper`, `cclimbrrod` | [nichibutsu-crazy-climber.md](nichibutsu-crazy-climber.md) |
+| Moon Cresta copies (Spanish bootlegs, 1980) | ★ `mooncreg`, `mooncptc`, `mooncreg2`; also `mooncrsl`, `mooncrecm`, `mooncrstso`, `meteora`, `smooncrs`, `mutacion`, `ataqandr`, `sirio2`, `floritas`, `floritasm`, `mooncrs4`, `spcdrag`, `sstarcrs` (all in `mooncrst.zip` in a merged set) | [moon-cresta-bootlegs.md](moon-cresta-bootlegs.md) |
+| Moon Shuttle (Nichibutsu, 1981) | `mshuttle`; also `mshuttle2`, `mshuttlea`, `mshuttlej`, `mshuttlej2` | [nichibutsu-moon-shuttle.md](nichibutsu-moon-shuttle.md) |
+| Gomoku Narabe Renju (Nichibutsu, 1981) | `gomoku` | [nichibutsu-gomoku.md](nichibutsu-gomoku.md) |
+| Soldier Girl Amazon (Nichibutsu, 1986) | `amazon`; also `amazont`, `amatelas` | [nichibutsu-soldier-girl-amazon.md](nichibutsu-soldier-girl-amazon.md) |
 | Victorious Nine (Taito, 1984) | `victnine` | [taito-victorious-nine.md](taito-victorious-nine.md) |
 | Buggy Challenge (Taito, 1984) | `buggychl`; also `buggychlt` (Tecfri licence) | [taito-buggy-challenge.md](taito-buggy-challenge.md) |
 | Go Go Mr. Yamaguchi (Kaneko / Taito, 1985) | `yamagchi` | [taito-go-go-mr-yamaguchi.md](taito-go-go-mr-yamaguchi.md) |

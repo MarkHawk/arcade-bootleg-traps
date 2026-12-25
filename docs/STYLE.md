@@ -113,6 +113,11 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/data-east-18-holes-pro-golf.md` | game |
 | `docs/technos-minky-monkey.md` | game |
 | `docs/upl-mouser.md` | game |
+| `docs/moon-cresta-bootlegs.md` | game |
+| `docs/nichibutsu-crazy-climber.md` | game |
+| `docs/nichibutsu-moon-shuttle.md` | game |
+| `docs/nichibutsu-gomoku.md` | game |
+| `docs/nichibutsu-soldier-girl-amazon.md` | game |
 | `docs/taito-front-line.md` | game |
 | `docs/taito-grand-champion.md` | game |
 | `docs/space-attack-ii.md` | game |
@@ -249,6 +254,9 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/data-east-18-holes-pro-golf.md` | `no-section: The bootlegs` | no set of the 18 Holes Pro Golf board is marked as a bootleg in MAME (said in the metadata) |
 | `docs/technos-minky-monkey.md` | `no-section: The bootlegs` | no set of Minky Monkey is marked as a bootleg in MAME (said in the metadata) |
 | `docs/upl-mouser.md` | `no-section: The bootlegs` | no set of Mouser is marked as a bootleg in MAME (said in the metadata) |
+| `docs/nichibutsu-moon-shuttle.md` | `no-section: The bootlegs` | no set of Moon Shuttle is marked as a bootleg in MAME (said in the metadata) |
+| `docs/nichibutsu-gomoku.md` | `no-section: The bootlegs` | Gomoku Narabe Renju has one set in MAME and no bootleg (said in the metadata) |
+| `docs/nichibutsu-soldier-girl-amazon.md` | `no-section: The bootlegs` | no set of Soldier Girl Amazon is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-front-line.md` | `no-section: The bootlegs` | no set of Front Line is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-grand-champion.md` | `no-section: The bootlegs` | no set of Grand Champion is marked as a bootleg in MAME (said in the metadata) |
 | `docs/universal-no-mans-land.md` | `no-section: The bootlegs` | no set of the game is marked as a bootleg in MAME (said in the metadata) |
