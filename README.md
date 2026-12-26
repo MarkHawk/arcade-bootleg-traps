@@ -1876,7 +1876,9 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   bootleg", without naming the board. The
   [UKVAC repair discussion](https://www.ukvac.com/forum/threads/need-some-help-on-arkanoid-bootleg.67854/) and
   [FinalBurn Neo's driver](https://github.com/finalburnneo/FBNeo/blob/master/src/burn/drv/taito/d_arkanoid.cpp) cover the
-  boot countdown and Paddle 2's reply. None describes the duplicate comparison. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
+  boot countdown and Paddle 2's reply. None of these describes the duplicate comparison.
+  mills5 [reported on 12 October 2026](https://bsky.app/profile/mills5.bsky.social/post/3mxooptdlcc2f) that failing the game's anti-tamper check shows hidden developer credits
+  after GAME OVER, then freezes; whether that is the check described here is not known. The Cutting Room Floor doesn't permit automated access, so its pages were not checked.
 - **Mandinga (Amidar bootlegs, 1982)**: MAME's `galaxian.cpp` and `scobra.cpp` note that no Amidar set runs on Amidar
   hardware as the schematics describe and model the Scramble protection PAL ("Logic is not exactly known"), and mark the
   `mandingarf` boot ROM as taken from `mandingac`. A forum thread on the

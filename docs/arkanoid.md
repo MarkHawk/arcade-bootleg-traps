@@ -226,6 +226,8 @@ Published, and not claimed here:
   documents Paddle 2's "BAD HARDWARE" reply.
 - David Haywood's [Fall of the M68705](https://mamedev.emulab.it/haze/2017/06/22/fall-of-the-m68705/) (2017) on the
   Arkanoid MCU dumps.
+- mills5 [reported on 12 October 2026](https://bsky.app/profile/mills5.bsky.social/post/3mxooptdlcc2f) that failing the game's anti-tamper check shows hidden developer credits
+  after GAME OVER, then freezes. Whether that is the check described here is not known.
 
 Not found in the sources checked: the second 109-byte copy and its comparison, the writes of the refresh register to the
 credit counter and the score addends, the ability to spend those credits, and the `$05` against `$06` ball-speed reply
