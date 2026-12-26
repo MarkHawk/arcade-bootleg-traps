@@ -54,7 +54,8 @@ Going through every remaining credit write in that report by hand turned up two 
 built on the same idea as Lunar Rescue: a copy check that quietly gives free credits instead of stopping the game.
 
 - [Asteroids Deluxe](asteroids-deluxe.md), revisions 1 and 2: a changed copyright line arms a 1-in-3 chance of
-  2 free credits at every game over on the high-score table. Not found documented.
+  2 free credits at every game over on the high-score table. Previously known: it is commented in
+  [Atari's source code](https://github.com/historicalsource/asteroids-deluxe).
 - [Centipede](centipede.md): free credits at every game start on a board without a genuine POKEY. Already
   documented; of the six bootlegs that replaced the POKEY, three patched it out and three left it alone.
 

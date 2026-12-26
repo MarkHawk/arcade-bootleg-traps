@@ -10,6 +10,11 @@ MAME 0.277 sets.
 
 ## In short
 
+**Previously known (Atari's source code):** [Atari's own source](https://github.com/historicalsource/asteroids-deluxe), public since October 2021, comments the trap
+(`DSTRD0.MAC`) as a copyright error that gives two free games one time in three. A [disassembly](https://github.com/tcottrill/Asteroids-Deluxe-Full-Disassembly-and-C-Port) from
+September 2026 explains it too. What this repo adds: it is seen working in MAME, how often it paid, and that revision 3
+has none of it.
+
 Asteroids Deluxe keeps **two copies** of its copyright line, "© 1980 ATARI INC". It draws the one at `$7603` on
 screen and never displays the other, at `$7845`. When a game ends with a **new top score**, it redraws the line
 from the hidden copy in a compare-only mode and checks every byte against what's on screen. A bootlegger who put
@@ -174,9 +179,13 @@ a high-score entry; about one game in three, credits go up by 2. More commands:
 
 ## Prior art and sources checked
 
-This list was written after the fact, from the sources the README names (its Prior art and Caveats) and the ones this doc already cites. It is not a log of searches made at the time.
+Published, and not claimed here:
 
-Not found in the sources checked: that the trap runs, that it is tied to a copy check, and that it pays out (README, Prior art).
+- The credit trap: [Atari's source code](https://github.com/historicalsource/asteroids-deluxe) (`DSTRD0.MAC`), public since October 2021, comments it as a copyright
+  error that gives two free games one time in three.
+- A [disassembly](https://github.com/tcottrill/Asteroids-Deluxe-Full-Disassembly-and-C-Port) from September 2026 explains it too.
+
+The list below was written after the fact, from the sources the README names (its Prior art and Caveats) and the ones this doc already cites. It is not a log of searches made at the time.
 
 Sources checked: MAME's driver notes, arcade-history.com, Atari Compendium and The Cutting Room Floor. The
 commented 6502 disassemblies at [6502disassembly.com](https://6502disassembly.com/) cover Asteroids, not

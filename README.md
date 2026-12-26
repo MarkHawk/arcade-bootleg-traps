@@ -17,7 +17,7 @@ It covers sixty-three arcade games from 1979 to 1989 (plus Hoei's Mayday, a rewo
 | [**Cosmic Guerilla**](docs/universal-cosmic-guerilla.md) | Universal | 1979 | a [sum](#terms-used) over the program at every game over; on a failure, half the time, the coin counter is set to `$FFFF` and the player's money is lost (in MAME, on two bytes MAME rewrites) | the Spanish bootleg has the branch to the check replaced; who replaced it is not known | [GIF](#cosmic-guerilla-universal-1979) | **★ New (limited search):** the self-check, its penalty, and that it causes the stall. The stall itself was already known to MAME's developers. |
 | [**Cosmic Alien**](docs/universal-cosmic-alien.md) | Universal | 1979 | reads the maker's name back off the screen: the U in the first version, all nine letters in version II; if it is wrong, the player's gun never fires | no bootleg known in MAME (simulated here) | [GIF](#cosmic-alien-universal-1979) | **★ New (limited search):** the check in both versions and the dead gun. |
 | [**Astro Fighter**](docs/data-east-astro-fighter.md) | Data East | 1979 | two bytes of the "©DECO" logo picture; if the first is wrong, **shot enemies come back**; if the second is wrong, the stack is moved at the mother ship, with nothing to see | six bootlegs (Astro Combat, Astro Fire, Asterion) missed the second check, with no visible effect in MAME; five changed both checks to suit, and one cut them out | [GIF](#astro-fighter-data-east-1979) | **★ New (limited search):** both checks, their penalties and what each bootleg did. |
-| [**Asteroids Deluxe**](docs/asteroids-deluxe.md), revisions 1 and 2 | Atari | 1980 | an altered copyright line gives 2 credits at about 1 in 3 qualifying high-score game overs (simulated here) | no dumped bootleg with its copyright changed is known (simulated here) | [still](#asteroids-deluxe-atari-1980) | **★ New:** the high-score credit trap in revisions 1 and 2, and its removal in revision 3. |
+| [**Asteroids Deluxe**](docs/asteroids-deluxe.md), revisions 1 and 2 | Atari | 1980 | an altered copyright line gives 2 credits at about 1 in 3 qualifying high-score game overs (simulated here) | no dumped bootleg with its copyright changed is known (simulated here) | [still](#asteroids-deluxe-atari-1980) | Previously known: the high-score credit trap (Atari's source code). **New research:** seen working in MAME, how often it paid, and that revision 3 has none of it. |
 | [**Centipede**](docs/centipede.md) | Atari | 1980 | no genuine [POKEY](#terms-used) sound chip: extra credits at every game start | six bootlegs without a POKEY: three removed or neutralised the check, three left it in | [still](#centipede-atari-1980) | Previously known: the POKEY check. **New research:** what the six bootlegs did about it. |
 | [**Battlezone**](docs/atari-battlezone.md) | Atari | 1980 | a sum over the drawn copyright is the price of a game; altered, each Start adds 26 credits, and the second bonus tank stops the game (checks published by McFadden) | Desert Wars kept the copyright: unaffected | [GIF](#battlezone-atari-1980) | Previously known: both checks (McFadden). **New research:** what they do in MAME and why Desert Wars is unaffected. |
 | [**Defender**](docs/williams-defender.md), with Hoei's Mayday | Williams | 1980 | if the WILLIAMS logo ends somewhere else or loses its red, random bytes of the game's variables get overwritten in play (published); Mayday (Hoei): a read-back the board must answer | five bootlegs kept the logo's last 10 bytes and pass in MAME; the eight built on the White label never had the trap; without the answer, Mayday freezes in MAME | [still](#defender-williams-1980) | Previously known: Defender's logo trap and Mayday's protection. **New research:** the Defender bootlegs. **★ New:** what Mayday checks. |
@@ -356,6 +356,11 @@ stage and its game is over. The inputs were aimed for the genuine game, so part 
 Full details: [docs/data-east-astro-fighter.md](docs/data-east-astro-fighter.md).
 
 ## Asteroids Deluxe (Atari, 1980)
+
+**Previously known (Atari's source code):** [Atari's own source](https://github.com/historicalsource/asteroids-deluxe), public since October 2021, comments the trap
+(`DSTRD0.MAC`) as a copyright error that gives two free games one time in three. A [disassembly](https://github.com/tcottrill/Asteroids-Deluxe-Full-Disassembly-and-C-Port) from
+September 2026 explains it too. What this repo adds: it is seen working in MAME, how often it paid, and that revision 3
+has none of it.
 
 Asteroids Deluxe keeps **two copies** of its copyright line, "© 1980 ATARI INC": it draws one on screen and never
 displays the other. When a game ends with a **new top score**, it checks every byte on screen against the hidden
@@ -1743,6 +1748,9 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   evidence in court that the bootleg *Magic Worm* was copied from its code
   ([Arcade Blogger](https://arcadeblogger.com/2019/06/29/atari-centipedes-hidden-code-trap/),
   [6502disassembly.com](https://6502disassembly.com/va-centipede/Centipede_rev4.html)).
+- **Asteroids Deluxe (Atari, 1980)**: the credit trap is in [Atari's source code](https://github.com/historicalsource/asteroids-deluxe) (`DSTRD0.MAC`), public since
+  October 2021, with a comment calling it a copyright error that gives two free games one time in three. A
+  [disassembly](https://github.com/tcottrill/Asteroids-Deluxe-Full-Disassembly-and-C-Port) from September 2026 explains it too.
 - **Battlezone (Atari, 1980)**: **Andy McFadden's commented disassembly**
   ([6502disassembly.com](https://6502disassembly.com/va-battlezone/)) documents both of its copyright checks: the
   sum used when credits are deducted, and the check that stops the saucer sounds after 100,000 points and is never
@@ -1899,7 +1907,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   sets or in General Computer's own games (Ms. Pac-Man, Jr. Pac-Man, Food Fight, Quantum, Super Missile Attack), see
   [the hunt](docs/kick-me-hunt.md).
 
-Not found in the sources checked: that the Lunar Rescue, Part II and Asteroids Deluxe traps actually run, that they're
+Not found in the sources checked: that the Lunar Rescue and Part II traps actually run, that they're
 tied to a copy check, and that the Lunar Rescue one pays out on real bootlegs (Destination Earth, Escape from Mars,
 one version of Moon Lander). For the later games: Mr. Do!'s sums over its protection code and Mr. Du!'s 41 credits;
 Popeye's three ROM sums and what its bootlegs did about them; how Donkey Kong Jr.'s bootlegs dodged its check, and the
