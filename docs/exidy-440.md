@@ -10,12 +10,13 @@ MAME sets `crossbow`, `cheyenne`, `combat`, `catch22`, `cracksht`, `claypign`, `
 
 Exidy sold a run of games on one board, so an old game could be turned into a new one by changing the ROMs. Exidy's program checks for that.
 
-**Previously known:** a check of the board's **wiring**, and protection chips on three games (MAME's `exidy440.cpp`). The Cutting Room Floor also shows the
-odd messages in Crackshot, Clay Pigeon and Top Secret, reached with a cheat.
+**Previously known:** a check of the board's **wiring**, and protection chips on three games (MAME's `exidy440.cpp`). There is also a second error, set off by
+the **settings chip** that keeps the high scores. The Cutting Room Floor has cheats for five games (Cheyenne, Combat, Crackshot, Clay Pigeon and Top Secret) that write
+the bytes 01, 02, 03 and 04 into the chip to raise that error, and it shows the odd messages that can follow, most of them to someone called Benny.
 
-**★ New (limited search):** a second lock, in the **settings chip**. Each game signs the chip that keeps its high scores. Later games look for the signatures
-of earlier ones, and stop with `HARDWARE DOWN` if they find one. **An owner who fits new ROMs and corrects the wiring can still be locked out by the old
-chip.** A hidden switch line releases the lock, wipes the scores and, in most games, greets someone called Benny.
+**★ New (limited search):** where those bytes come from, and what that means for a real board. They are the **signature of an earlier game**, Crossbow. Each game up to
+Who Dunit signs its chip, and later games refuse a chip signed by certain earlier ones. **So an owner who fits new ROMs and corrects the wiring can still be locked out by the
+old chip**, with nothing tampered with. A hidden switch line releases the lock and wipes the scores, and in MAME a blank chip clears it.
 
 **★ New (limited search):** in 14 of the 16 sets the **year in the copyright notice is part of the program**. The game turns it into a jump to the wiring check.
 
@@ -28,7 +29,7 @@ either side, nothing poked. The left side passes its tests and reaches its demo;
 
 Both locks show the same `HARDWARE DOWN` screen. Only the last character differs.
 
-| Game | Wiring error (known) | Settings chip error (new here) |
+| Game | Wiring error | Settings chip error |
 |---|---|---|
 | Cheyenne | 5 | **7** |
 | Combat, Catch-22 | 1 | **3** |
@@ -48,7 +49,8 @@ tried on hardware.** A blank chip loses the high scores and the gun alignment, a
 
 ## The settings chip lock
 
-Each signature is four bytes, written into the chip the first time a game starts on it.
+Each signature is four bytes, written into the chip the first time a game starts on it. Crossbow's four bytes were already published, as a cheat that raises the error
+(only the first byte for Cheyenne and Combat). That they are a signature, and the rest of this table, come from the ROMs.
 
 | Signature (value at chip address) | Signed by | Stops |
 |---|---|---|
@@ -164,15 +166,23 @@ MAME's menus have no name for the hidden line, so it cannot be closed by hand th
 Published, and not claimed here:
 - The wiring check, its error codes and the board changes behind them, and the protection chips of Clay Pigeon, Showdown and Yukon: MAME 0.285's
   [`exidy440.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/exidy/exidy440.cpp).
-- The messages in Crackshot, Clay Pigeon and Top Secret, reached with a cheat: The Cutting Room Floor (seen by a person, not by this repo's tools, because the site
-  doesn't permit automated access).
+- The settings chip error and the messages in five games, Cheyenne, Combat, Crackshot, Clay Pigeon and Top Secret: The Cutting Room Floor. Its first cheat writes 01, 02, 03 and
+  04 to the chip at `$000`, `$028`, `$1C2` and `$1FF` (only the first byte for Cheyenne and Combat), which brings up the error. For Top Secret at least, a second cheat blanks
+  two pieces of the program to force the message. This is as summarised in web search results, December 2026; the pages themselves were not opened.
+- Owners' reports of these errors on converted boards: three Arcade Museum forum threads, listed under [Caveats](#caveats).
 
-Not found in the sources checked (limited search, December 2026): the signatures in the settings chip as the cause of the second error, the lines that release it, and
-the copyright year used as a jump.
+Not found in the sources checked (limited search, December 2026): that the published bytes are an earlier game's signature; the table of which game signs and which refuses;
+that a swapped chip raises the error on boards with nothing poked; the switch line that releases it; that a blank chip clears it; and the copyright year used as a jump.
 
 ## Caveats
 
 - MAME 0.285, emulation only, not real hardware. The blank chip cure above all needs trying on a board.
 - MAME does not name the release lines on the gun games. A script wrote them into the input recordings. How they are wired on a cabinet was not looked at.
 - The copies with a changed year or name, and with changed expected chip values, are ones we made. They are not dumped bootlegs.
-- No bootleg of these games is known in MAME, so whether anyone met either trap is not known from this work.
+- No bootleg of these games is known in MAME. Owners do report errors that match the tables above:
+  - Cheyenne ROMs on a Crossbow board: [error 5, then 7](https://forums.arcade-museum.com/threads/convert-crossbow-pcb-to-cheyenne.373470/). In MAME that pair gives 5 with the
+    wiring wrong and 7 with it right.
+  - Chiller ROMs on Crackshot boards: "error 0", in [one thread](https://forums.arcade-museum.com/threads/exidy-440-board-conversion.173375/) and
+    [another](https://forums.arcade-museum.com/threads/chiller-error-0.437167/). In MAME that pair gives the letter O.
+
+  Interpretation: the 7 and the "0" are probably this lock. The threads were seen as search summaries only, December 2026; the pages themselves were not opened.
