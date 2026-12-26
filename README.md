@@ -2,7 +2,7 @@
 
 Some 1979–89 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams, Sega, Data East, UPL and Nichibutsu, by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega, and from 1984 to 1989 Exidy boards that refuse another game's settings chip. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers sixty-three arcade games from 1979 to 1989 (plus Hoei's Mayday, a reworked Defender, the Spanish Mandinga bootlegs of Konami's Amidar, and the Spanish bootlegs of Nichibutsu's Moon Cresta): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers sixty-seven arcade games from 1979 to 1989 (plus Hoei's Mayday, a reworked Defender, the Spanish Mandinga bootlegs of Konami's Amidar, and the Spanish bootlegs of Nichibutsu's Moon Cresta): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -41,12 +41,14 @@ It covers sixty-three arcade games from 1979 to 1989 (plus Hoei's Mayday, a rewo
 | [**Bagman**](#bagman-valadon-automation-1982) | Valadon Automation | 1982 | ownership mark: a hidden maker's credit on a button and coin chord during play, after which the game freezes | three bootlegs on Moon Cresta hardware keep the code but blank the call, in MAME | [GIF](#bagman-valadon-automation-1982) | **★ New:** the credit screen and the blanked call (limited search). |
 | [**Front Line**](docs/taito-front-line.md) | Taito | 1982 | reads TAITO back off the screen and sums it, plus two slow ROM [sums](#terms-used); a wrong name turns the last digit of the score into a letter | no bootleg known in MAME (simulated here) | [GIF](#front-line-taito-1982) | **★ New (limited search):** the name sum, the ROM sums and the spoiled score. |
 | [**Minky Monkey**](docs/technos-minky-monkey.md) | Technos Japan | 1982 | a [sum](#terms-used) over the whole screen while the staff page is up; if it is wrong, the game starts again every 24 seconds and never reaches its demo | no bootleg known in MAME (simulated here) | [GIF](#minky-monkey-technos-japan-1982) | **★ New (limited search):** the screen sum and the restart. |
+| [**Check Man**](docs/zilec-check-man.md) | Zilec-Zenitone | 1982 | compares one hidden letter of ZILEC with a second copy as each game starts; if it is wrong, **the credit is taken and the game never starts** | no bootleg known in MAME (simulated here) | [GIF](#check-man-zilec-zenitone-1982) | **★ New (limited search):** the letter check and the lost credit. |
 | [**Track & Field**](docs/konami-track-and-field.md) | Konami | 1983 | an edited copyright line, the code that draws it or one data byte locks the board, some checks only after 50, 1,500 or 4,000 games | Atlant Olimpic (1996) trips check 6 in MAME and freezes at the attract demo | [GIF](#track--field-konami-1983) | Previously known: earlier Konami checks, and the hidden "©KONAMI 1983" ownership mark with its steps (cmonkey, UKVAC, 2016). **Previously known (cmonkey, UKVAC, 2016):** its trigger. **★ New:** the game counters, permanent arming and the Atlant Olimpic failure. |
 | [**Gyruss**](docs/konami-gyruss.md) | Konami | 1983 | 29 ROM sums and 5 read-backs of the drawn "© KONAMI" on the main Z80, running all the time; failure resets, hangs or derails the game; a copyright edit with the sums fixed gives free play (simulated here) | Venus removed or patched nearly every check: none acts in MAME, but its mid-distance kills are silent; gyrussb's balanced patch trips nothing | [GIF](#gyruss-konami-1983) | Previously known: ROM checks and the Venus patch (2015). **★ New:** the fuller list of checks, free play and the missing Venus sound (see Prior art about the unchecked 2015 attachment). |
 | [**Elevator Action**](docs/taito-elevator-action.md) | Taito | 1983 | a 68705 [MCU](#terms-used) supplies Z80 code and checks a heartbeat; ROM sums stop the game or, after 6 min 55 s, make the MCU write an "8" on screen | `elevatorb` stores the MCU's code in a ROM and removes every check; plays the same in MAME, with a graphics glitch from its patched sum, seen once in natural play in MAME | [GIF](#elevator-action-taito-1983) | Previously known: the MCU and the bootleg crack. **★ New:** the code it supplies, the '8' and the bootleg's graphics glitch. |
 | [**The Tin Star**](docs/taito-tin-star.md) | Taito | 1983 | a [sum](#terms-used) over the name TAITO; if it is wrong, the game jumps into the wrong code as play starts, resets and stops at BAD HW | no bootleg known in MAME (simulated here) | [GIF](#the-tin-star-taito-1983) | **★ New (limited search):** the name sum and the crash. |
 | [**Congo Bongo / Tip Top**](docs/sega-congo-bongo.md) | Sega | 1983 | seven checks around the "© SEGA 1983" line and each other; one changed digit **resets the machine and loses every credit** as a game starts, other changes slow the game down, give free credits or wipe the score | no bootleg known in MAME (simulated here) | [GIF](#congo-bongo--tip-top-sega-1983) | **★ New (limited search):** the seven checks and their penalties. |
 | [**Mouser**](docs/upl-mouser.md) | UPL | 1983 | a [sum](#terms-used) over six letters of the maker's line; if it is wrong, **nobody can climb the ladders** | no bootleg known in MAME (simulated here) | [GIF](#mouser-upl-1983) | **★ New (limited search):** the name sum and the dead ladders. |
+| [**Exerion**](docs/jaleco-exerion.md) | Jaleco | 1983 | several checks on the program and the drawn JALECO line, some of them late in play; failures reset the game or, from a top score of 80,000, set 255 credits | none trips a check: two removed most penalties, one removed them all | [GIF](#exerion-jaleco-1983) | Previously known: the checks and penalties, in MAME's [`exerion.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/exerion.cpp) (notes by Stephh). **Added here:** what three more bootlegs did, and a demonstration. |
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) | Previously known: sabotage in earlier games. **★ New:** the accusation, screen flip, control swap and lost lives in '84 (limited search). |
 | [**Victorious Nine**](docs/taito-victorious-nine.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO during the first inning; if it is wrong, play freezes | no bootleg known in MAME (simulated here) | [GIF](#victorious-nine-taito-1984) | **★ New (limited search):** the name sum and the freeze. |
 | [**Buggy Challenge**](docs/taito-buggy-challenge.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO; if it is wrong, the **player gains fuel** at every jump or hit, so a coin lasts longer and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#buggy-challenge-taito-1984) | **★ New (limited search):** the name sum and the extra fuel. |
@@ -59,6 +61,8 @@ It covers sixty-three arcade games from 1979 to 1989 (plus Hoei's Mayday, a rewo
 | [**Slap Fight**](docs/taito-slap-fight.md) | Toaplan / Taito | 1986 | four slow ROM [sums](#terms-used), not a name check; the first to fail gives a brief glitch, the second stops the game about 13 minutes in (the other two: code only) | all four bootleg sets looked at have the checks switched off. In `slapfighb1` the sums still run and all four fail in MAME, but nothing acts on them; the other three are from the code | [GIF](#slap-fight-toaplan--taito-1986) | Previously known: the 68705 (MAME's `slapfght.cpp`). **★ New (limited search):** the four sums, the stop and how the bootlegs' checks are switched off. |
 | [**Daikaiju no Gyakushu**](docs/taito-daikaiju-no-gyakushu.md) | Taito | 1986 | seven ROM [sums](#terms-used) that step through the ROM differently, not a name check; one of them, about a minute in, makes play freeze or restart (the others: code only) | no bootleg known in MAME (simulated here) | [GIF](#daikaiju-no-gyakushu-taito-1986) | **★ New (limited search):** the seven sums and the freeze. |
 | [**Soldier Girl Amazon**](docs/nichibutsu-soldier-girl-amazon.md) | Nichibutsu | 1986 | a protection chip supplies 16 bytes of the program; if they do not add up, **the player, enemies and shots are never drawn** | no bootleg known in MAME (simulated here) | [GIF](#soldier-girl-amazon-nichibutsu-1986) | **★ New (limited search):** the sum over the chip's code and the invisible game. |
+| [**Exerizer / Sky Fox**](docs/jaleco-exerizer.md) | Jaleco | 1987 | four small [sums](#terms-used) added up at every game from the 17th since switch-on; if they are wrong, the **player gets 248 lives** and the operator loses | `exerizerb` keeps the checks and passes | [GIF](#exerizer--sky-fox-jaleco-1987) | Prior art not checked. |
+| [**P-47**](docs/jaleco-p-47.md) | NMK / Jaleco | 1988 | a [sum](#terms-used) of the whole program at switch-on, and a second one over the first when Start is pressed; a wrong one stops the game at a black screen, or makes **Start do nothing** | `p47bl` has the same main program and passes | [GIF](#p-47-nmk--jaleco-1988) | Prior art not checked. |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
 `scripts/verify.py` (Taito) and `atari/verify_atari.py` (Atari), and every free-credit trap is shown working in an
@@ -72,7 +76,8 @@ So were the eleven games added in December 2026 (Cosmic Alien, Sengoku no Jieita
 Front Line, The Tin Star, Victorious Nine, Buggy Challenge, Go Go Mr. Yamaguchi, Slap Fight and Daikaiju no Gyakushu): on
 patched copies made here, with nothing poked. Slap Fight's bootleg `slapfighb1` was run untouched. Congo Bongo / Tip Top,
 added in the same month, was run on patched copies too; its tests on the later towers were poked. So were Astro Fighter, 18 Holes
-Pro Golf, Minky Monkey and Mouser, with nothing poked. Astro Combat, a bootleg of Astro Fighter, was run untouched; a second, longer run of it had the
+Pro Golf, Minky Monkey and Mouser, with nothing poked. Check Man, Exerizer and P-47 were run on patched copies with nothing poked, apart from a second test of Exerizer; Exerion was run on a
+patched copy with the top score poked. Astro Combat, a bootleg of Astro Fighter, was run untouched; a second, longer run of it had the
 fuel and ships poked. The Nichibutsu games (Crazy Climber, Moon Shuttle, Gomoku Narabe Renju and Soldier Girl Amazon) were run on patched copies as well, with
 nothing poked. Of the Moon Cresta bootlegs, `mooncreg` was run untouched with real inputs, and the others on patched copies.
 The Exidy 440 games were run untouched on other games' settings chips, with nothing poked; the hidden release line was written into the input recordings by a script,
@@ -184,6 +189,9 @@ in normal play.
 **Technos Japan (1982).** **Minky Monkey** sums the whole screen while its staff page is up. A changed letter makes the game start
 again, over and over, before its demo.
 
+**Zilec-Zenitone (1982).** **Check Man** keeps a second, hidden copy of its maker's name and compares one letter of it at each start. A wrong
+letter costs the player the credit.
+
 **Spanish Amidar bootlegs (1982).** Konami's own Amidar and Video Hustler have no copy check that was found. The
 Mandinga bootlegs `mandingac` and `mandingarf` added one: a boot ROM that sums their own on-screen text. Interpretation:
 a bootleg protecting itself from re-badging; the alternative is a plain ROM test carried by the conversion's loader.
@@ -196,6 +204,10 @@ checks. Interpretation: the layers read as graded severity, but the lightest doe
 
 **UPL (1983).** **Mouser** sums letters of UNIVERSAL PLAYLAND from its title page. A changed letter leaves the ladders drawn but
 impossible to climb. Later UPL games were searched too and no name check like it was found; that search was weaker.
+
+**Jaleco (1983–88).** **Exerion** (1983) spreads its checks from switch-on to late in play. **Exerizer / Sky Fox** (1987) waits for the
+seventeenth game and then hands out 248 lives. **P-47** (1988, made by NMK) sums its whole program at switch-on and refuses to start a game if the
+sum itself was touched. No bootleg of the three trips a check.
 
 **Valadon Automation (1982).** Bagman carries a hidden maker's credit that a player's inputs bring up. Three bootlegs on Moon Cresta hardware blank the call to it.
 
@@ -233,7 +245,7 @@ conversions, or whole boards, rather than let an old board be turned into a new 
 - **Label colours (Defender):** Williams' Defender ROM sets are named by the colour of their chip labels: Red, Blue,
   Green and White. MAME has one set for each, plus "T.T Defender" (`defenderj`), 36 bytes from Red.
 - **CPUs:** the **8080** (Taito and Midway Space Invaders hardware, Space Attack II included), the **TMS9980A** (Universal's Cosmic Guerilla), the **6502** (Atari, and Data East's Astro Fighter; 18 Holes Pro Golf and Minky Monkey use versions with scrambled opcodes), the **6809** (Konami, Williams'
-  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part) and the **Z80** (Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, the twelve Z80 games added in December 2026, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
+  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part), the **68000** (P-47) and the **Z80** (Check Man, Exerion, Exerizer, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, the twelve Z80 games added in December 2026, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
   encrypted opcodes).
 
 ---
@@ -867,6 +879,20 @@ either side, nothing poked. The genuine game goes on to its demo. The copy start
 
 Full details: [docs/technos-minky-monkey.md](docs/technos-minky-monkey.md).
 
+## Check Man (Zilec-Zenitone, 1982)
+
+**★ New (limited search):** as each new game starts, Check Man compares one letter of the name ZILEC, stored in its program, with a second,
+disguised copy. If they differ, **the credit is taken and the game doesn't start**.
+
+MAME has no bootleg of it, so the demonstration is a patched copy. Jaleco's licensed set, `checkmanj`, makes the same comparison but does nothing with the answer.
+
+<img src="docs/img/checkman-zilec-pair.gif" width="720" alt="Check Man after the same coin and Start, genuine on the left and a patched copy on the right: the genuine game starts, while the copy shows CREDITS 00 and goes on with its demo">
+
+*Left: genuine `checkman`. Right: a copy we patched, with the hidden name ZILE changed. The same coin and Start on both sides, nothing
+poked. The genuine game starts. The copy takes the credit and goes back to its attract mode. In MAME.*
+
+Full details: [docs/zilec-check-man.md](docs/zilec-check-man.md).
+
 ## Track & Field (Konami, 1983)
 
 Konami's protection works the other way round from the Taito and Atari payouts: it catches pirates who **edit** the
@@ -1027,6 +1053,23 @@ inputs on both sides, nothing poked: Right to the first ladder, then Up. At fram
 copy's cat is still at the bottom. In MAME.*
 
 Full details: [docs/upl-mouser.md](docs/upl-mouser.md).
+
+## Exerion (Jaleco, 1983)
+
+**Previously known (MAME's [`exerion.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/exerion.cpp), notes by Stephh):** Exerion has several checks on its program and on the drawn JALECO line. Some run
+at switch-on, others only when a player does well. Most reset the game. One, at each new ship once the top score is 80,000 or more, sets the
+credits to 255.
+
+**What this repo adds:** what the bootlegs `exerionb2`, `exerionba` and `irion` did with the checks, which the notes don't cover, and a demonstration on a
+patched copy. The two `exerion` bootlegs kept some checks and turned the penalties of others into plain returns. `irion` removed them all. No bootleg trips one (from the code).
+
+<img src="docs/img/exerion-credits-pair.gif" width="720" alt="Exerion after a game over, genuine on the left and a patched copy on the right: the genuine side shows its title and score table, while the copy stays on PUSH 1 PLAYER OR 2 PLAYERS BUTTON">
+
+*Left: genuine `exerion`. Right: a copy we patched, with one unused byte changed. The same coin and Start on both sides. The top score was
+poked to 80,000 on both sides before the game; everything after that is the game's own. The copy has 255 credits in memory and never goes
+back to its title. In MAME.*
+
+Full details: [docs/jaleco-exerion.md](docs/jaleco-exerion.md).
 
 ## Time Pilot '84 (Konami, 1984)
 
@@ -1280,6 +1323,35 @@ a coin at frame 600 and Start at frame 800. The player can be seen on the left; 
 
 Full details: [docs/nichibutsu-soldier-girl-amazon.md](docs/nichibutsu-soldier-girl-amazon.md).
 
+## Exerizer / Sky Fox (Jaleco, 1987)
+
+**Prior art not checked.** Exerizer counts the games played since switch-on. From the seventeenth, each new game first sums four small pieces of the
+program, two of them holding its own checking code. If the total is wrong, **the player gets 248 lives instead of 3**. Interpretation: a tester who tries a copied
+board a few times would see nothing wrong, and its new owner would lose money on it.
+
+The bootleg `exerizerb` keeps the code unchanged and passes. The demonstration is a patched copy.
+
+<img src="docs/img/exerizer-lives-pair.gif" width="720" alt="Exerizer's seventeenth game, genuine on the left with two spare ships that run out, and a patched copy on the right with five spare ships that never go down">
+
+*Left: genuine `exerizer`. Right: a copy we patched, with one unused byte changed. Seventeen coins and seventeen Starts on both sides,
+nothing poked. The genuine game is over after its three ships. The copy starts with 248 and still shows five spares at the end. In MAME.*
+
+Full details: [docs/jaleco-exerizer.md](docs/jaleco-exerizer.md).
+
+## P-47 (NMK / Jaleco, 1988)
+
+**Prior art not checked.** P-47 adds up its whole program at switch-on. If the total is wrong, the screen goes black and stays black. When Start is pressed, a
+second sum checks the code of the first. If that code was touched, **Start does nothing**, and the credit stays on the screen.
+
+The bootleg `p47bl` has the same main program, byte for byte, so it passes both. The demonstration is a patched copy.
+
+<img src="docs/img/p47-start-pair.gif" width="720" alt="P-47 after the same coin and Start, genuine on the left and a patched copy on the right: the genuine game is in its first stage, while the copy is still on the title with CREDIT 1">
+
+*Left: genuine `p47`. Right: a copy we patched, with one byte of the first sum's code changed and the sum put right again. The same coin
+and Start on both sides, nothing poked. The copy keeps the credit and stays on its title. In MAME.*
+
+Full details: [docs/jaleco-p-47.md](docs/jaleco-p-47.md).
+
 ## Hidden credits and messages
 
 Hidden credits, greetings and jokes that are not anti-copy checks belong in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs). Ownership marks remain here, with player-triggered examples listed in its [eggs table](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#eggs-table).
@@ -1395,6 +1467,11 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | `arkangc`, `arkblock`, `arkgcbl`, `arkangc2`, `arkbloc2`, `arkbloc3`, `arkgcbla`, `block2`, `paddle2` | Arkanoid | no MCU; first copy replaced with their own start-up code, comparison replaced | **dodged**: the credit and score writes are skipped |
 | `slapfighb1` | Slap Fight | the four slow ROM sums still run and all four fail, but the `ret z` after each compare is now `ret` | protection removed: untouched, it ran to frame 110,000 in MAME and nothing happened |
 | `slapfighb2`, `slapfighb3`, `slapfighm` | Slap Fight | the adding is blanked, or every sum passes (from the code) | protection removed |
+| `exerionb` | Exerion | patched most of the checks out (MAME's notes) | protection removed |
+| `exerionb2`, `exerionba` (Assa) | Exerion | kept two checks, which still pass; turned the penalties of four others into returns (from the code) | protection removed; nothing tripped |
+| `irion` (Irion) | Exerion | patched every check out (from the code) | protection removed |
+| `exerizerb` | Exerizer | kept both checks and the bytes they sum (from the code) | nothing tripped |
+| `p47bl` | P-47 | kept the main program byte for byte | nothing tripped |
 | `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
 
 So three bootlegs outside Taito's family tripped a check in MAME with something to show for it: Mr. Du!, which pays out, Atlant Olimpic, which freezes, and
@@ -1476,6 +1553,9 @@ free play, on an edited copy (see Konami below).
 - **Data East, Technos Japan and UPL:** four games, four different penalties. Astro Fighter (1979) brings shot enemies back, 18 Holes Pro Golf
   (1981) gives extra tries, Minky Monkey (1982) keeps starting again and Mouser (1983) takes the ladders away. All four guard the maker's name
   or logo, not the program. Interpretation: Pro Golf's extra tries cost the operator, as Taito's free credits did, but may be only a side effect.
+- **Zilec-Zenitone:** one game. Check Man (1982) takes the player's credit, as Nichibutsu's Moon Shuttle did the year before.
+- **Jaleco:** no single method. Exerion (1983) mostly resets, but gives 255 credits to a good player; Exerizer (1987) gives 248 lives after sixteen games; P-47
+  (1988) simply stops. Interpretation: the two gifts cost the operator, as Taito's did, and both wait until a board is in use.
 - **Nichibutsu:** name checks that touch the credits. Crazy Climber (1980) gives them away; Moon Shuttle and Gomoku Narabe Renju (1981) take them. Soldier Girl
   Amazon (1986) moves to a chip and spoils the picture. Interpretation: the first costs the operator and the next two the player, so the aim may have changed.
 - **Bootleggers:** Spanish copiers of Moon Cresta and Amidar, and the makers of Tiger Heli's `tigerhb1`, added checks of their own. The Moon Cresta ones guard the copier's
@@ -1697,6 +1777,10 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - 18 Holes Pro Golf: MAME 0.285. Patched copies we made, nothing poked. The 170 tries were not played out.
 - Minky Monkey: MAME 0.285. Patched copies we made, no inputs, nothing poked. Only the attract mode was run.
 - Mouser: MAME 0.285. A patched copy we made, nothing poked. `mouserc` was run as it is, not patched.
+- Check Man: MAME 0.285. A patched copy we made, nothing poked. `checkmanj` is code only.
+- Exerion: MAME 0.285. A patched copy we made, with the top score poked to 80,000. The other checks and all the bootlegs are code only.
+- Exerizer / Sky Fox: MAME 0.285. A patched copy we made. The lives poke nothing. The second check was shown with the bonus page and its counters poked. `skyfox` and `exerizerb` are code only.
+- P-47: MAME 0.285. Patched copies of `p47` we made, nothing poked. The other sets are code only.
 - Crazy Climber: MAME 0.285. A patched copy of `cclimberj` we made, nothing poked. `cclimber` and `cclimbera` are code only. The Operamatic and Rodmar penalty is code only: 20 scripted games did not reach the score it needs.
 - Moon Cresta copies: MAME 0.285. `mooncreg` was run untouched, with nothing poked. The `mooncptc` and `mooncreg2` results are on patched copies we made; the low input line was simulated. `mooncrsl` was armed by poke, and passes. `mutacion` is code only.
 - Moon Shuttle and Gomoku Narabe Renju: MAME 0.285. Patched copies we made, nothing poked. Moon Shuttle's other four sets were run as they are, not patched.
@@ -1747,7 +1831,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy
   Wars and Space Panic: MAME's driver sources and a short web search (23 December 2026); not found in the sources
   checked. For the eleven games added in December 2026: the same two, a short web search (23 December 2026) and the comments in
-  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For the Exidy 440 games: a limited search in December 2026 and the notes in MAME's driver source. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
+  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For the Exidy 440 games: a limited search in December 2026 and the notes in MAME's driver source. For Check Man: a limited search in December 2026. For Exerion: MAME's driver notes. For Exerizer and P-47 no search has been made yet. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
   I'd love to hear it.
 
 ## Prior art
@@ -1969,6 +2053,8 @@ For Congo Bongo / Tip Top (limited search: December 2026, and the comments in MA
 their penalties. The Ikegami Tsushinki logo in the graphics was already known (Game Developer Research Institute).
 For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser (limited search: December 2026): the name and logo checks, their
 penalties, and what each Astro Fighter bootleg did with them.
+For Check Man (limited search: December 2026): the letter check and the lost credit. For Exerion: only what `exerionb2`, `exerionba` and `irion` did; the checks themselves are in
+Stephh's notes in MAME's driver source. For Exerizer / Sky Fox and P-47, prior art has not been checked, so nothing is claimed.
 For Moon Shuttle, Gomoku Narabe Renju, Soldier Girl Amazon and the Spanish Moon Cresta copies (limited search: December 2026): the checks, their penalties, and how
 Electrogame's is armed. For Crazy Climber: only what the bootlegs did with its known check.
 For the Exidy 440 games (limited search: December 2026, and the notes in MAME's driver source): that the bytes behind the settings chip error are an earlier game's signature, which game signs and which
@@ -2011,6 +2097,9 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
   [`progolf.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/dataeast/progolf.cpp),
   [`btime.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/dataeast/btime.cpp),
   [`mouser.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/upl/mouser.cpp),
+  [`exerion.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/exerion.cpp),
+  [`skyfox.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/skyfox.cpp),
+  [`megasys1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/megasys1.cpp),
   [`cclimber.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/cclimber.cpp),
   [`gomoku.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/gomoku.cpp),
   [`terracre.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/terracre.cpp),

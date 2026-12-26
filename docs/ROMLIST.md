@@ -231,6 +231,10 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | 18 Holes Pro Golf (Data East, 1981) | `progolf`; also `progolfa` | [data-east-18-holes-pro-golf.md](data-east-18-holes-pro-golf.md) |
 | Minky Monkey (Technos Japan, 1982) | `mmonkey`; also `mmonkeyj` | [technos-minky-monkey.md](technos-minky-monkey.md) |
 | Mouser (UPL, 1983) | `mouser`; also `mouserc` | [upl-mouser.md](upl-mouser.md) |
+| Check Man (Zilec-Zenitone, 1982) | `checkman`; also `checkmanj` (Jaleco licence) | [zilec-check-man.md](zilec-check-man.md) |
+| Exerion (Jaleco, 1983) | `exerion`; also `exeriont` (Taito America licence), and the bootlegs `exerionb`, `exerionb2`, `exerionba`, `irion` | [jaleco-exerion.md](jaleco-exerion.md) |
+| Exerizer / Sky Fox (Jaleco, 1987) | `exerizer` (inside `skyfox.zip` in a merged set); also `skyfox` (Nichibutsu USA licence) and the bootleg `exerizerb` | [jaleco-exerizer.md](jaleco-exerizer.md) |
+| P-47 (NMK / Jaleco, 1988) | `p47`; also `p47a`, `p47j`, `p47je` and the bootleg `p47bl` | [jaleco-p-47.md](jaleco-p-47.md) |
 | Crazy Climber (Nichibutsu, 1980) | ★ `cclimberj`; also `cclimber`, `cclimbera`; bootlegs `ccboot`, `ccboot2`, `ccbootmm`, `ccbootmr`, `cclimbroper`, `cclimbrrod` | [nichibutsu-crazy-climber.md](nichibutsu-crazy-climber.md) |
 | Moon Cresta copies (Spanish bootlegs, 1980) | ★ `mooncreg`, `mooncptc`, `mooncreg2`; also `mooncrsl`, `mooncrecm`, `mooncrstso`, `meteora`, `smooncrs`, `mutacion`, `ataqandr`, `sirio2`, `floritas`, `floritasm`, `mooncrs4`, `spcdrag`, `sstarcrs` (all in `mooncrst.zip` in a merged set) | [moon-cresta-bootlegs.md](moon-cresta-bootlegs.md) |
 | Moon Shuttle (Nichibutsu, 1981) | `mshuttle`; also `mshuttle2`, `mshuttlea`, `mshuttlej`, `mshuttlej2` | [nichibutsu-moon-shuttle.md](nichibutsu-moon-shuttle.md) |
