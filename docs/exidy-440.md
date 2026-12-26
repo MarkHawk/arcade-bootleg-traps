@@ -174,7 +174,7 @@ Published, and not claimed here:
 - Owners' reports of these errors on converted boards: three Arcade Museum forum threads, listed under [Caveats](#caveats).
 - In an [Arcade Museum forum thread](https://forums.arcade-museum.com/threads/exidy-crossbow-pcb-owners-please-confirm-blue-jumper-wire-locations.444809/#post-4001204) (May 2019), read in full,
   two owners cleared "error 0" on Chiller conversions, one by
-erasing the settings chip and one by overwriting it. They did not know why it worked. Their practical tip: if a burner cannot erase the 2804, write it full of `$FF`.
+  erasing the settings chip and one by overwriting it. They did not know why it worked. Their practical tip: if a burner cannot erase the 2804, write it full of `$FF`.
 
 Not found in the sources checked (limited search, December 2026): that the published bytes are an earlier game's signature; the table of which game signs and which refuses;
 the switch line that releases it; and the copyright year used as a jump.
