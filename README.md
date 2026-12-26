@@ -22,7 +22,7 @@ It covers sixty-three arcade games from 1979 to 1989 (plus Hoei's Mayday, a rewo
 | [**Battlezone**](docs/atari-battlezone.md) | Atari | 1980 | a sum over the drawn copyright is the price of a game; altered, each Start adds 26 credits, and the second bonus tank stops the game (checks published by McFadden) | Desert Wars kept the copyright: unaffected | [GIF](#battlezone-atari-1980) | Previously known: both checks (McFadden). **New research:** what they do in MAME and why Desert Wars is unaffected. |
 | [**Defender**](docs/williams-defender.md), with Hoei's Mayday | Williams | 1980 | if the WILLIAMS logo ends somewhere else or loses its red, random bytes of the game's variables get overwritten in play (published); Mayday (Hoei): a read-back the board must answer | five bootlegs kept the logo's last 10 bytes and pass in MAME; the eight built on the White label never had the trap; without the answer, Mayday freezes in MAME | [still](#defender-williams-1980) | Previously known: Defender's logo trap and Mayday's protection. **New research:** the Defender bootlegs. **★ New:** what Mayday checks. |
 | [**Draw Poker HI-LO / HI-LO Double Up Joker Poker**](docs/kramer-draw-poker.md) | M. Kramer | 1980 | hidden notice appears when Stand + Cancel are held as two pair or better is scored | `krampcb5` retains the notice and trigger in MAME. Joker Poker 54 identity unestablished | [GIF](#draw-poker-hi-lo--hi-lo-double-up-joker-poker-m-kramer-1980) | Previously known: the hidden notice (1986). **★ New trigger (the court opinion and Atari Compendium describe the notice after an abnormal button sequence; buttons and hand not published):** Stand + Cancel held as a hand of two pair or better is scored. **★ New:** which dumped bootleg has it. |
-| [**Red Baron**](docs/atari-red-baron.md) | Atari | 1980 | two silent checks that arm only once the high-score table fills: a RANDOM that doesn't behave like a genuine POKEY's stalls the game until the watchdog reboots it; an altered copyright line breaks frames in play | no bootleg known in MAME (forced in MAME here) | [GIF](#red-baron-atari-1980) | Previously known: the two checks (Atari's source code). **★ New (limited search):** when each check arms, and what the player sees when it fails. |
+| [**Red Baron**](docs/atari-red-baron.md) | Atari | 1980 | two silent checks that arm only once the high-score table fills: a RANDOM that doesn't behave like a genuine POKEY's stalls the game until the watchdog reboots it; an altered copyright line breaks frames in play | no bootleg known in MAME (forced in MAME here) | [GIF](#red-baron-atari-1980) | Previously known: the two checks and when they arm (Atari's source code). **★ New (limited search):** what the player sees when each fails, in MAME. |
 | [**Space Panic**](docs/universal-space-panic.md) | Universal | 1980 | nine sums over the program and title, some starting from the title's own characters; unplayable game or black screen (in MAME); ownership mark: a hidden second name | no bootleg known in MAME (simulated here) | [GIF](#space-panic-universal-1980) | **★ New:** the sums, the characters used as addresses and the hidden name (limited search). |
 | [**Sengoku no Jieitai / No Man's Land**](docs/universal-no-mans-land.md) | Universal | 1980 | reads the drawn maker's line back off the screen; if it is wrong, the **enemy** tanks are taken away one by one, at random moments | no bootleg known in MAME (simulated here) | [GIF](#sengoku-no-jieitai--no-mans-land-universal-1980) | **★ New (limited search):** the check and the vanishing enemy tanks. |
 | [**Space Attack II**](docs/space-attack-ii.md) | bootleg (Video Games UK) | 1980 | a slow [sum](#terms-used) over its whole 8 KB ROM, not a name check; if it is wrong, the screen fills with stripes and the game resets after about 4.5 minutes | the check came with Super Invaders, which it copies; the bootleg updated the wanted byte, so it passes in MAME. Space Invaders Part Four blanked it | [GIF](#space-attack-ii-video-games-uk-bootleg-1980) | Previously known: that it is a bootleg of Super Invaders (MAME's `8080bw.cpp`). **★ New (limited search):** the sum, the reset and where it came from. |
@@ -497,9 +497,14 @@ Full details, code trace and evidence: [docs/kramer-draw-poker.md](docs/kramer-d
 ## Red Baron (Atari, 1980)
 
 **Previously known (Atari's source code):** Red Baron has two silent checks, and [Atari's source](https://github.com/historicalsource/red-baron) labels both
-(`RBARON.MAC`: the POKEY protect counters and the copyright check).
+(`RBARON.MAC`: the POKEY protect counters and the copyright check). The source also shows when they arm: the POKEY
+check waits for the 7th high-score entry, and the copyright check tests the 5th.
 
-**★ New (limited search):** when each check arms, and what the player sees when it fails.
+**★ New (limited search):** what the player sees when each check fails, in MAME: a stall and a watchdog reboot for the
+POKEY check, broken frames for the copyright check.
+
+What this repo adds: that too, and the 1,000-point threshold, how many new scores it takes after power-on to reach it,
+and that no comment in the source explains why the copyright check waits.
 
 Both are disarmed at every power-up because
 the game's EAROM keeps only the top three of its seven high-score entries. The first tests the [POKEY](#terms-used):
@@ -1667,7 +1672,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Red Baron: no bootleg in MAME; both checks forced in MAME on the genuine set. The POKEY runs poked the arming byte
   `$0174` to 01 and forced either the check's result or RANDOM (`$18` in play; that run's fail was the game's own).
   The copyright run changed ROM byte `$32CA` (`$6E` to `$44`) in MAME's memory and poked the score to 5,000 in each
-  game; the 5th entry filled naturally. The watchdog timing is MAME's. Atari's source code labels both checks. The
+  game; the 5th entry filled naturally. The watchdog timing is MAME's. Atari's source code labels both checks and shows when they arm. The
   other sources checked were history.dat and MAME's driver comments; TCRF was not checked.
 - Space Dungeon: one scripted-play seed; the delayed check was shown with its counter poked to 63, the 64th event
   natural (in the attract demo).
@@ -1757,7 +1762,7 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   October 2021, with a comment calling it a copyright error that gives two free games one time in three. A
   [disassembly](https://github.com/tcottrill/Asteroids-Deluxe-Full-Disassembly-and-C-Port) from September 2026 explains it too.
 - **Red Baron (Atari, 1980)**: [Atari's source code](https://github.com/historicalsource/red-baron) (`RBARON.MAC`) labels the POKEY protect counters and the
-  copyright check.
+  copyright check, and shows the high-score entries they wait for: the 7th and the 5th.
 - **Battlezone (Atari, 1980)**: **Andy McFadden's commented disassembly**
   ([6502disassembly.com](https://6502disassembly.com/va-battlezone/)) documents both of its copyright checks: the
   sum used when credits are deducted, and the check that stops the saucer sounds after 100,000 points and is never
@@ -1945,8 +1950,7 @@ device check and its 16-failure halt. For Choplifter: what the 8751's firmware c
 second 109-byte copy and its comparison, the refresh-register writes into the credits and score addends, and the
 ball-speed and boot-check differences of MAME's substitute MCU image. For Kramer's Draw Poker HI-LO: the exact
 trigger, Stand and Cancel held together as a final hand of two pair or better is scored. For Red Baron (limited search):
-when each of its two checks arms, and what the player sees when one fails; the checks themselves are labelled in
-Atari's source code. For Bagman:
+what the player sees when each of its two checks fails; the checks and when they arm are in Atari's source code. For Bagman:
 the Valadon credit screen and the blanked call in the three Moon Cresta bootlegs (limited search). For Galaxy Wars:
 the sum over the maker's name, its 32-game delay and coin lock, and what the Star Wars and Taito sets did with it; for
 Space Panic: its nine sums, the title characters used as start addresses, their effects, `panic4`'s patched compares and faster air bar

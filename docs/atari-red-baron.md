@@ -13,10 +13,15 @@ back zero. Everything below depends on that.
 ## In short
 
 **Previously known (Atari's source code):** [Atari's source](https://github.com/historicalsource/red-baron) labels both checks (`RBARON.MAC`: the POKEY
-protect counters and the copyright check).
+protect counters and the copyright check). The source also shows when they arm: the POKEY check waits for the 7th
+high-score entry ("WAIT FOR 7 HIGH SCORES"), and the copyright check tests the 5th.
 
-**★ New (limited search):** when each check arms, and what the player sees when it fails (see
-[Prior art](#prior-art-and-sources-checked)).
+**★ New (limited search):** what the player sees when each check fails, in MAME: a stall and a watchdog reboot for the
+POKEY check, broken frames for the copyright check (see [Prior art](#prior-art-and-sources-checked)).
+
+What this repo adds: that too, and the 1,000-point threshold, how many new scores it takes after power-on to reach it
+(four for the POKEY check, two for the copyright check, in MAME), and that no comment in the source explains why the
+copyright check waits.
 
 Red Baron has two silent checks, both tied to the high-score table and both disarmed at every power-up.
 
@@ -224,12 +229,12 @@ and one for the copyright sum (`$32CA` changed or not, armed by play). Adding th
 ## Prior art and sources checked
 
 Published, and not claimed here: the two checks themselves, labelled in [Atari's source code](https://github.com/historicalsource/red-baron) (`RBARON.MAC`: the
-POKEY protect counters and the copyright check); Centipede's frozen-RANDOM check ([6502disassembly.com](https://6502disassembly.com/va-centipede/Centipede_rev4.html),
+POKEY protect counters and the copyright check) and when they arm (the 7th and 5th high-score entries); Centipede's frozen-RANDOM check ([6502disassembly.com](https://6502disassembly.com/va-centipede/Centipede_rev4.html),
 see [Centipede](centipede.md)) and Asteroids Deluxe's copyright check ([also in Atari's source](asteroids-deluxe.md)) are the
 nearest relatives; neither is Red Baron's code.
 
-Not found in the sources checked (limited search): when each check arms (the 7th table entry for the POKEY check, the
-5th for the copyright sum), and what the player sees when it fails (the reboot and the broken frames).
+Not found in the sources checked (limited search): what the player sees when each check fails (the stall and watchdog
+reboot, and the broken frames).
 
 Sources checked: history.dat (mame-extra 0.250), Red Baron entry: nothing about a POKEY check, a protection or a
 reboot. MAME's driver source comments (`bzone.cpp`, `redbaron.cpp`): nothing about either check. This repo's own
