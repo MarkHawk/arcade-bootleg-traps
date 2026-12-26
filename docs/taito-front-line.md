@@ -66,6 +66,8 @@ The scripts for this page are kept outside this repo for now, so there is no dem
 Published, and not claimed here:
 - That the board has a 68705 protection chip: MAME 0.285's [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp).
   It does not mention the checks on this page.
+- Related work: in December 2026 MAME fixed a timing fault that sent the game into its "anti-piracy mode"
+  ([commit a3d8e865c1e0](https://github.com/mamedev/mame/commit/a3d8e865c1e0)).
 
 Not found in the sources checked (limited search): the sum over the drawn name, the two slow ROM sums and the letters in the score. Sources checked: a short web search
 (23 December 2026) and the comments in MAME 0.285's driver source (`taitosj.cpp`). The Cutting Room Floor doesn't permit

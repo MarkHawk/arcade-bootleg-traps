@@ -1822,6 +1822,8 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
   [`slapfght.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/toaplan/slapfght.cpp) and
   [`taitosj.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/taitosj.cpp). The sums are not
   mentioned there.
+- **Front Line (Taito, 1982)**: related work: in December 2026 MAME fixed a timing fault that sent the game into its
+  "anti-piracy mode" ([commit a3d8e865c1e0](https://github.com/mamedev/mame/commit/a3d8e865c1e0)).
 - **Popeye (Nintendo, 1982)**: the protection device, and the reset without it, are described at
   [jammarcade.net](https://jammarcade.net/popeye-tech-info/) (2017) and in MAME's driver.
 - **Track & Field (Konami, 1983)**, above, works like Donkey Kong's check (the copyright line, and a stopped game) and
