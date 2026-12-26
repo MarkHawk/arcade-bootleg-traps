@@ -7,7 +7,7 @@ How to add a new game to this repo so it matches the existing sections, and how 
 
 ## Language
 
-- UK English (colour, licence, neutralised). No em dashes anywhere: use a colon, a comma, or two sentences. The one dash in use is a spaced en dash between a doc's title and its tagline (see Doc), and en dashes in year ranges (1979–86).
+- UK English (colour, licence, neutralised). No em dashes anywhere: use a colon, a comma, or two sentences. The one dash in use is a spaced en dash between a doc's title and its tagline (see Doc), and en dashes in year ranges (1979–89).
 - Plain words first. Explain a term the first time it appears in a section, or link it to [Terms used](../README.md#terms-used). Add new terms to that list.
 - Short sentences. One idea per sentence where possible.
 - Set names in backticks (`mrdu`), game names in plain text, a bootleg's on-screen name in bold the first time (**Mr. Du!**).
@@ -118,6 +118,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/nichibutsu-moon-shuttle.md` | game |
 | `docs/nichibutsu-gomoku.md` | game |
 | `docs/nichibutsu-soldier-girl-amazon.md` | game |
+| `docs/exidy-440.md` | game |
 | `docs/taito-front-line.md` | game |
 | `docs/taito-grand-champion.md` | game |
 | `docs/space-attack-ii.md` | game |
@@ -257,6 +258,7 @@ script made it. The caption, the doc and Caveats use the same wording for anythi
 | `docs/nichibutsu-moon-shuttle.md` | `no-section: The bootlegs` | no set of Moon Shuttle is marked as a bootleg in MAME (said in the metadata) |
 | `docs/nichibutsu-gomoku.md` | `no-section: The bootlegs` | Gomoku Narabe Renju has one set in MAME and no bootleg (said in the metadata) |
 | `docs/nichibutsu-soldier-girl-amazon.md` | `no-section: The bootlegs` | no set of Soldier Girl Amazon is marked as a bootleg in MAME (said in the metadata) |
+| `docs/exidy-440.md` | `no-section: The bootlegs` | no set on the Exidy 440 board is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-front-line.md` | `no-section: The bootlegs` | no set of Front Line is marked as a bootleg in MAME (said in the metadata) |
 | `docs/taito-grand-champion.md` | `no-section: The bootlegs` | no set of Grand Champion is marked as a bootleg in MAME (said in the metadata) |
 | `docs/universal-no-mans-land.md` | `no-section: The bootlegs` | no set of the game is marked as a bootleg in MAME (said in the metadata) |

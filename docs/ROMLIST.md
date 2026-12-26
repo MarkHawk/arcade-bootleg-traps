@@ -238,6 +238,7 @@ Not on the 8080 board; each has its own doc (and, apart from the 1985–86 and t
 | Soldier Girl Amazon (Nichibutsu, 1986) | `amazon`; also `amazont`, `amatelas` | [nichibutsu-soldier-girl-amazon.md](nichibutsu-soldier-girl-amazon.md) |
 | Victorious Nine (Taito, 1984) | `victnine` | [taito-victorious-nine.md](taito-victorious-nine.md) |
 | Buggy Challenge (Taito, 1984) | `buggychl`; also `buggychlt` (Tecfri licence) | [taito-buggy-challenge.md](taito-buggy-challenge.md) |
+| Exidy 440 games (Exidy, 1983–89) | ★ `crossbow`, `combat`, `chiller`, `claypign`; also `cheyenne`, `catch22`, `cracksht`, `topsecex`, `hitnmiss`, `hitnmiss2`, `whodunit`, `whodunit8`, `showdown`, `showdown4`, `yukon`, `yukon1` | [exidy-440.md](exidy-440.md) |
 | Go Go Mr. Yamaguchi (Kaneko / Taito, 1985) | `yamagchi` | [taito-go-go-mr-yamaguchi.md](taito-go-go-mr-yamaguchi.md) |
 | Slap Fight / Alcon (Toaplan / Taito, 1986) | `slapfigh`; also `alcon`, `slapfigha`; bootlegs `slapfighb1`, `slapfighb2`, `slapfighb3`, `slapfighm` | [taito-slap-fight.md](taito-slap-fight.md) |
 | Daikaiju no Gyakushu (Taito, 1986) | `daikaiju` | [taito-daikaiju-no-gyakushu.md](taito-daikaiju-no-gyakushu.md) |

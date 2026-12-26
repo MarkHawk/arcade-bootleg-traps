@@ -1,8 +1,8 @@
-# Bootleg boards that gave away free games: hidden anti-piracy traps and ownership marks in 1979–86 arcade code
+# Bootleg boards that gave away free games: hidden anti-piracy traps and ownership marks in 1979–89 arcade code
 
-Some 1979–86 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams, Sega, Data East, UPL and Nichibutsu, and by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
+Some 1979–89 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams, Sega, Data East, UPL and Nichibutsu, by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega, and from 1984 to 1989 Exidy boards that refuse another game's settings chip. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers fifty-three arcade games from 1979 to 1986 (plus Hoei's Mayday, a reworked Defender, the Spanish Mandinga bootlegs of Konami's Amidar, and the Spanish bootlegs of Nichibutsu's Moon Cresta): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers sixty-three arcade games from 1979 to 1989 (plus Hoei's Mayday, a reworked Defender, the Spanish Mandinga bootlegs of Konami's Amidar, and the Spanish bootlegs of Nichibutsu's Moon Cresta): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -50,6 +50,7 @@ It covers fifty-three arcade games from 1979 to 1986 (plus Hoei's Mayday, a rewo
 | [**Time Pilot '84**](docs/konami-time-pilot-84.md) | Konami | 1984 | an edited "© KONAMI" or stored message: the check that runs every frame flips the screen and swaps the controls on alternate frames, two other checks take all the lives, and the rare checks on the copyright print an accusation | no bootleg known (simulated here) | [GIF](#time-pilot-84-konami-1984) | Previously known: sabotage in earlier games. **★ New:** the accusation, screen flip, control swap and lost lives in '84 (limited search). |
 | [**Victorious Nine**](docs/taito-victorious-nine.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO during the first inning; if it is wrong, play freezes | no bootleg known in MAME (simulated here) | [GIF](#victorious-nine-taito-1984) | **★ New (limited search):** the name sum and the freeze. |
 | [**Buggy Challenge**](docs/taito-buggy-challenge.md) | Taito | 1984 | a [sum](#terms-used) over the drawn name TAITO; if it is wrong, the **player gains fuel** at every jump or hit, so a coin lasts longer and the operator loses | no bootleg known in MAME (simulated here) | [GIF](#buggy-challenge-taito-1984) | **★ New (limited search):** the name sum and the extra fuel. |
+| [**Exidy 440 games**](docs/exidy-440.md) (Cheyenne, Combat / Catch-22, Crackshot, Clay Pigeon, Chiller, Top Secret, Hit 'n Miss, Who Dunit, Showdown, Yukon) | Exidy | 1984–89 | a game that finds **an earlier game's signature in the settings chip** stops with HARDWARE DOWN; a hidden switch line releases it, wipes the scores and greets "Benny". The year in the copyright notice is turned into a jump to a wiring check | no bootleg known in MAME (a swapped chip and patched copies here) | [GIF](#exidy-440-games-exidy-198489) | Previously known: the wiring check and three protection chips (MAME's `exidy440.cpp`), and the messages (The Cutting Room Floor). **★ New (limited search):** what sets off the chip lock, its release, and the year used as a jump. |
 | [**Return of the Invaders**](docs/return-of-the-invaders.md) | Taito | 1985 | two checks feed one penalty: five tiles read off the screen must spell TAITO, and a slow ROM sum takes about 50 minutes of play; if either fails, every second lost life is free; a 68705 also answers three lighter checks | all four no-MCU bootlegs fail the checks and NOP exactly the three bytes that act on them; Video Dens (Madrid) also changed the copyright | [GIF](#return-of-the-invaders-taito-1985) | Previously known: the MCU and the bootlegs. **★ New:** the TAITO text check and slow ROM sum that make every second life free, the bootleggers' NOP. |
 | [**Tiger Heli**](docs/tiger-heli.md) | Toaplan / Taito | 1985 | three 68705 checks: a power-on test, a random check that arms a delayed sound-CPU reset, and a data round trip that stops "1UP" blinking | four bootlegs dealt with all three; `tigerhb1` added a copy check of its own that halts it at the 16th miss in MAME | [GIF](#tiger-heli-toaplan--taito-1985) | Previously known: the 68705 and MAME's "seems patched" comments. **New research:** how each bootleg handles the three checks. **★ New:** `tigerhb1`'s own copy check (limited search). |
 | [**Choplifter**](docs/choplifter.md) | Sega | 1985 | an 8751 microcontroller that halts the Z80 and checks its ROM in three layers: a sum (wrong: the game never starts), a CRC (wrong alone: one RAM byte incremented every 1,513 frames) and a data check (wrong: a random jump, then a crash) | Sega's own unprotected build moves the work into Z80 code; the bootleg rewrote it as a short Z80 routine and answers the checks | [GIF](#choplifter-sega-1985) | Previously known: the 8751 hookup (PR #2074, `system1.cpp`) and the 315-5151 decap. **★ New:** what the three check layers do and how the bootleg answers them. |
@@ -74,6 +75,8 @@ added in the same month, was run on patched copies too; its tests on the later t
 Pro Golf, Minky Monkey and Mouser, with nothing poked. Astro Combat, a bootleg of Astro Fighter, was run untouched; a second, longer run of it had the
 fuel and ships poked. The Nichibutsu games (Crazy Climber, Moon Shuttle, Gomoku Narabe Renju and Soldier Girl Amazon) were run on patched copies as well, with
 nothing poked. Of the Moon Cresta bootlegs, `mooncreg` was run untouched with real inputs, and the others on patched copies.
+The Exidy 440 games were run untouched on other games' settings chips, with nothing poked; the hidden release line was written into the input recordings by a script,
+and the copyright year was tested on patched copies.
 
 Kramer's Draw Poker HI-LO was also checked in MAME 0.285, including input recording and independent playback.
 Red Baron was checked in MAME 0.285 with Lua scripts, its forced reads and its one-letter change made in MAME's
@@ -204,6 +207,10 @@ copyright edit with the ROM sums fixed leaves the board on free play. Interpreta
 can't be told. Its bootleg **Venus** removed nearly every check and lost one sound effect to a sound number hidden in the
 copyright year. **Time Pilot '84** doesn't lock up: depending on the check, it flips the screen and swaps the controls on
 alternate frames, takes your lives, or prints an accusation.
+
+**Exidy (1984–89).** Exidy's lock reacts to Exidy's own older boards: a game stops if the settings chip was signed by an earlier Exidy game, or if the
+board is wired for one. From Combat (1985) on, the year in the copyright notice is turned into the jump that starts the wiring check. Interpretation: the aim was to sell
+conversions, or whole boards, rather than let an old board be turned into a new game with a set of copied ROMs.
 
 ## Terms used
 
@@ -1062,6 +1069,25 @@ changed to suit), which behaved like the genuine set. In MAME.*
 
 Full details: [docs/taito-buggy-challenge.md](docs/taito-buggy-challenge.md).
 
+## Exidy 440 games (Exidy, 1984–89)
+
+**Previously known:** Exidy's games on this board check its **wiring**, with an error code for each game, and three of them use a protection chip (MAME's
+`exidy440.cpp`). The Cutting Room Floor shows some of the odd messages, reached with a cheat.
+
+**★ New (limited search):** there is a second lock. Each game signs the **settings chip** that holds its scores, and nine later games stop with `HARDWARE DOWN` if they find an
+earlier game's signature. So a board with new ROMs and the right wiring can still refuse to start. By the code, **a blank chip clears it**; that worked in MAME for all 11
+sets, and has **not been tried on hardware**. A hidden switch line also clears it, and most of the games then say hello to a "Benny" the ROMs never explain.
+
+**★ New (limited search):** the copyright notice's **year is also program code**. The game does sums on the four digits and runs them as a jump to the wiring check. Change the last
+digit to an 8, and the board is dead at power-on. MAME has no bootleg of these games, so the demonstrations are a swapped chip and patched copies.
+
+<img src="docs/img/claypign-chip-pair.gif" width="720" alt="Clay Pigeon, on the left with its own settings chip going through its tests to the title and demo, on the right the same ROMs with a chip signed by Chiller, stopped at HARDWARE DOWN: ERROR A">
+
+*Left: `claypign` with its own settings chip. Right: the same ROMs with the chip contents that `chiller` leaves after its first start. No input on
+either side, nothing poked. The left side passes its tests and reaches its demo; the right side stops at ERROR A. In MAME.*
+
+Full details, with both sets of error codes side by side: [docs/exidy-440.md](docs/exidy-440.md).
+
 ## Return of the Invaders (Taito, 1985)
 
 Return of the Invaders has two checks that feed one penalty. At boot, five tiles read back off the screen must spell
@@ -1435,6 +1461,8 @@ free play, on an edited copy (see Konami below).
   Amazon (1986) moves to a chip and spoils the picture. Interpretation: the first costs the operator and the next two the player, so the aim may have changed.
 - **Bootleggers:** Spanish copiers of Moon Cresta and Amidar, and the makers of Tiger Heli's `tigerhb1`, added checks of their own. The Moon Cresta ones guard the copier's
   name. Interpretation: once a copy sold, it needed protecting from the next copier.
+- **Exidy:** a lock against conversions rather than a punishment. It stops the game openly, with an error code, and has a way out for whoever knows the hidden line. Interpretation: that
+  suggests Exidy expected to open some of these boards itself.
 - **Konami:** copyright checks, mostly rather than payouts, from 1982 to 1984. The original Time Pilot (1982) already had a
   dense set of them, with event-triggered checks, many checksums and palette checks, failing by reset, hang or garbage
   graphics ([TCRF](https://tcrf.net/Time_Pilot_(Arcade))). In 1983 Track & Field locked up edited boards instead of paying out on copies, adding hidden
@@ -1654,6 +1682,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Moon Cresta copies: MAME 0.285. `mooncreg` was run untouched, with nothing poked. The `mooncptc` and `mooncreg2` results are on patched copies we made; the low input line was simulated. `mooncrsl` was armed by poke, and passes. `mutacion` is code only.
 - Moon Shuttle and Gomoku Narabe Renju: MAME 0.285. Patched copies we made, nothing poked. Moon Shuttle's other four sets were run as they are, not patched.
 - Soldier Girl Amazon: MAME 0.285. A patched copy we made, with one byte of the protection chip's data changed, nothing poked. `amazont` and `amatelas` are code only.
+- Exidy 440 games: MAME 0.285. Genuine sets run on other games' chip contents, nothing poked. The release line has no name in MAME on the gun games, so a script wrote it into the recordings. The year and name changes are patched copies we made. The blank chip cure has not been tried on hardware. `showdown4` does not start in MAME.
 - Cassette games: program bytes changed in memory, not proven on an altered tape. Some sets are code only.
 - Congo Bongo / Tip Top: MAME 0.285. Patched copies we made. The reset and the slowdown poke nothing; the tests on towers 3 and 4 set the tower and the game step by poke. The letters E and G and the random round are code only.
 - Victorious Nine: MAME 0.285. A patched copy we made, nothing poked. Its slow ROM sum never finished, so that sum's effect is unknown.
@@ -1699,7 +1728,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy
   Wars and Space Panic: MAME's driver sources and a short web search (23 December 2026); not found in the sources
   checked. For the eleven games added in December 2026: the same two, a short web search (23 December 2026) and the comments in
-  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
+  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For the Exidy 440 games: a limited search in December 2026 and the notes in MAME's driver source. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
   I'd love to hear it.
 
 ## Prior art
@@ -1761,6 +1790,8 @@ TCRF pages consulted earlier, before TCRF's policy on automated access was known
 - **Crazy Climber (Nichibutsu, 1980)**: the check on NIHON BUSSAN is credited to Kerry Stillin, on the Atari Compendium (the page was not opened for this repo).
 - **Moon Cresta copies (1980)**: MAME's [`galaxian.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/galaxian/galaxian.cpp) says that `mooncrsl` and `mooncreg2`
   crash if one input reads low, and that it "could be protection (or a bad hack)". The name checks are not mentioned there.
+- **Exidy 440 games (1984–89)**: MAME's [`exidy440.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/exidy/exidy440.cpp) lists the wiring check with its error codes, and the
+  protection chips of Clay Pigeon, Showdown and Yukon. The Cutting Room Floor shows the messages in Crackshot, Clay Pigeon and Top Secret, reached with a cheat (seen by a person, not by this repo's tools).
 - **Space Attack II (bootleg, 1980)**: that it is a bootleg of Super Invaders, and Space Invaders Part Four a bootleg of it, is in
   MAME's [`8080bw.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/midw8080/8080bw.cpp). The sum is
   not mentioned there.
@@ -1908,6 +1939,8 @@ For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser (limited search: D
 penalties, and what each Astro Fighter bootleg did with them.
 For Moon Shuttle, Gomoku Narabe Renju, Soldier Girl Amazon and the Spanish Moon Cresta copies (limited search: December 2026): the checks, their penalties, and how
 Electrogame's is armed. For Crazy Climber: only what the bootlegs did with its known check.
+For the Exidy 440 games (limited search: December 2026, and the notes in MAME's driver source): the signatures in the settings chip as the cause of the second error, the lines
+that release it, and the copyright year used as a jump.
 
 For Williams' hidden screens (limited search: short web searches on 19 and 24 December 2026, the latter mostly result
 summaries, and the sources listed on [its page](docs/williams-ownership-screens.md#prior-art-and-sources-checked)): the
@@ -1951,6 +1984,7 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
   [`terracre.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/terracre.cpp),
   [`nb1412m2.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/nb1412m2.cpp),
   [`galaxian.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/galaxian/galaxian.cpp),
+  [`exidy440.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/exidy/exidy440.cpp),
   [`zaxxon.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/sega/zaxxon.cpp),
   [`flstory.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/flstory.cpp),
   [`buggychl.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/taito/buggychl.cpp),
