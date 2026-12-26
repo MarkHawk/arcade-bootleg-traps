@@ -12,7 +12,11 @@ back zero. Everything below depends on that.
 
 ## In short
 
-Neither check was found in the sources checked (see [Prior art](#prior-art-and-sources-checked)).
+**Previously known (Atari's source code):** [Atari's source](https://github.com/historicalsource/red-baron) labels both checks (`RBARON.MAC`: the POKEY
+protect counters and the copyright check).
+
+**★ New (limited search):** when each check arms, and what the player sees when it fails (see
+[Prior art](#prior-art-and-sources-checked)).
 
 Red Baron has two silent checks, both tied to the high-score table and both disarmed at every power-up.
 
@@ -219,16 +223,17 @@ and one for the copyright sum (`$32CA` changed or not, armed by play). Adding th
 
 ## Prior art and sources checked
 
-Published, and not claimed here: Centipede's frozen-RANDOM check ([6502disassembly.com](https://6502disassembly.com/va-centipede/Centipede_rev4.html),
-see [Centipede](centipede.md)) and Asteroids Deluxe's copyright check ([this repo](asteroids-deluxe.md)) are the
+Published, and not claimed here: the two checks themselves, labelled in [Atari's source code](https://github.com/historicalsource/red-baron) (`RBARON.MAC`: the
+POKEY protect counters and the copyright check); Centipede's frozen-RANDOM check ([6502disassembly.com](https://6502disassembly.com/va-centipede/Centipede_rev4.html),
+see [Centipede](centipede.md)) and Asteroids Deluxe's copyright check ([also in Atari's source](asteroids-deluxe.md)) are the
 nearest relatives; neither is Red Baron's code.
 
-Not found in the sources checked: Red Baron's POKEY check, its arming from the 7th table entry and its reboot; the
-copyright sum folded into the buffer swap, and its arming from the 5th entry.
+Not found in the sources checked (limited search): when each check arms (the 7th table entry for the POKEY check, the
+5th for the copyright sum), and what the player sees when it fails (the reboot and the broken frames).
 
 Sources checked: history.dat (mame-extra 0.250), Red Baron entry: nothing about a POKEY check, a protection or a
 reboot. MAME's driver source comments (`bzone.cpp`, `redbaron.cpp`): nothing about either check. This repo's own
-notes. No local copy of mameinfo.dat was found, and no web sources were searched. The Cutting Room Floor doesn't permit automated access, so its pages were not checked. Corrections welcome.
+notes, and Atari's source code. No local copy of mameinfo.dat was found, and no other web sources were searched. The Cutting Room Floor doesn't permit automated access, so its pages were not checked. Corrections welcome.
 
 ## Caveats
 
