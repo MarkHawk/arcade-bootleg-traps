@@ -202,5 +202,7 @@ test as this board's power-on ROM test. Nothing about Time Pilot '84 itself was 
   not run.
 - The comparison with the original Time Pilot is from TCRF's Time Pilot page, not from running that game.
 - I also looked at two other Konami 6809 games, Hyper Sports and Road Fighter. Hyper Sports has no copy check, only
-  the already known initials egg. Road Fighter has a coin counter and key checks in battery-backed RAM, but they only
-  act if an input line that is low on every board in MAME is wired high; on a normal board they never run.
+  the already known initials egg. In Road Fighter, mills5 reported
+  [several anti-piracy checks](https://bsky.app/profile/mills5.bsky.social/post/3mxl2c2su622x) on 11 October 2026. My
+  look was not complete: the coin counter and key checks in battery-backed RAM that I saw only act if an input line
+  that is low on every board in MAME is wired high, so on a normal board they never run.
