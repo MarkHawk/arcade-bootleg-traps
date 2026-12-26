@@ -7,7 +7,7 @@ Addresses are CPU addresses in `exerizer`, and the first check is at the same pl
 
 ## In short
 
-**Prior art not checked.** Exerizer counts the games started since switch-on. From the seventeenth, each new game first adds up four small pieces of
+**★ New (limited search):** Exerizer counts the games started since switch-on. From the seventeenth, each new game first adds up four small pieces of
 the program. If the [sum](../README.md#terms-used) is wrong, **the player gets 248 lives instead of 3**. A second check, on a bonus page, stops the game.
 
 <img src="img/exerizer-lives-pair.gif" width="720" alt="Exerizer's seventeenth game, genuine on the left with two spare ships that run out, and a patched copy on the right with five spare ships that never go down">
@@ -64,8 +64,8 @@ For the bonus page, change `exerizer/1.2v:0542:00:01` instead.
 Published, and not claimed here:
 - The board and sets: MAME 0.285's [`skyfox.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/skyfox.cpp).
 
-Nothing is claimed as unpublished. No search for earlier reports of these checks has been made. The Cutting Room
-Floor doesn't permit automated access, so its pages were not checked.
+Not found in the sources checked (limited search): the two checks, the 248 lives and the stop after the bonus page. A limited search was made on 26 December 2026: the web and MAME's driver
+source. The Cutting Room Floor doesn't permit automated access, so its pages were not opened for this repo.
 
 ## Caveats
 

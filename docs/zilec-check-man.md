@@ -54,8 +54,8 @@ The scripts for this page are kept outside this repo for now, so there is no dem
 Published, and not claimed here:
 - The board, the sets and the scrambling: MAME 0.285's [`galaxian.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/galaxian/galaxian.cpp).
 
-Not found in the sources checked (limited search): the letter check and the lost credit. A limited search was made in December 2026. The Cutting Room
-Floor doesn't permit automated access, so its pages were not checked.
+Not found in the sources checked (limited search): the letter check and the lost credit. A limited search was made on 26 December 2026: the web and MAME's driver
+source. The Cutting Room Floor doesn't permit automated access, so its pages were not opened for this repo.
 
 ## Caveats
 

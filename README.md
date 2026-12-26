@@ -61,8 +61,8 @@ It covers sixty-seven arcade games from 1979 to 1989 (plus Hoei's Mayday, a rewo
 | [**Slap Fight**](docs/taito-slap-fight.md) | Toaplan / Taito | 1986 | four slow ROM [sums](#terms-used), not a name check; the first to fail gives a brief glitch, the second stops the game about 13 minutes in (the other two: code only) | all four bootleg sets looked at have the checks switched off. In `slapfighb1` the sums still run and all four fail in MAME, but nothing acts on them; the other three are from the code | [GIF](#slap-fight-toaplan--taito-1986) | Previously known: the 68705 (MAME's `slapfght.cpp`). **★ New (limited search):** the four sums, the stop and how the bootlegs' checks are switched off. |
 | [**Daikaiju no Gyakushu**](docs/taito-daikaiju-no-gyakushu.md) | Taito | 1986 | seven ROM [sums](#terms-used) that step through the ROM differently, not a name check; one of them, about a minute in, makes play freeze or restart (the others: code only) | no bootleg known in MAME (simulated here) | [GIF](#daikaiju-no-gyakushu-taito-1986) | **★ New (limited search):** the seven sums and the freeze. |
 | [**Soldier Girl Amazon**](docs/nichibutsu-soldier-girl-amazon.md) | Nichibutsu | 1986 | a protection chip supplies 16 bytes of the program; if they do not add up, **the player, enemies and shots are never drawn** | no bootleg known in MAME (simulated here) | [GIF](#soldier-girl-amazon-nichibutsu-1986) | **★ New (limited search):** the sum over the chip's code and the invisible game. |
-| [**Exerizer / Sky Fox**](docs/jaleco-exerizer.md) | Jaleco | 1987 | four small [sums](#terms-used) added up at every game from the 17th since switch-on; if they are wrong, the **player gets 248 lives** and the operator loses | `exerizerb` keeps the checks and passes | [GIF](#exerizer--sky-fox-jaleco-1987) | Prior art not checked. |
-| [**P-47**](docs/jaleco-p-47.md) | NMK / Jaleco | 1988 | a [sum](#terms-used) of the whole program at switch-on, and a second one over the first when Start is pressed; a wrong one stops the game at a black screen, or makes **Start do nothing** | `p47bl` has the same main program and passes | [GIF](#p-47-nmk--jaleco-1988) | Prior art not checked. |
+| [**Exerizer / Sky Fox**](docs/jaleco-exerizer.md) | Jaleco | 1987 | four small [sums](#terms-used) added up at every game from the 17th since switch-on; if they are wrong, the **player gets 248 lives** and the operator loses | `exerizerb` keeps the checks and passes | [GIF](#exerizer--sky-fox-jaleco-1987) | **★ New (limited search):** the two checks, the 248 lives and the stop after the bonus page. |
+| [**P-47**](docs/jaleco-p-47.md) | NMK / Jaleco | 1988 | a [sum](#terms-used) of the whole program at switch-on, and a second one over the first when Start is pressed; a wrong one stops the game at a black screen, or makes **Start do nothing** | `p47bl` has the same main program and passes | [GIF](#p-47-nmk--jaleco-1988) | **★ New (limited search):** the two sums, the black screen and the dead Start. |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
 `scripts/verify.py` (Taito) and `atari/verify_atari.py` (Atari), and every free-credit trap is shown working in an
@@ -1325,7 +1325,7 @@ Full details: [docs/nichibutsu-soldier-girl-amazon.md](docs/nichibutsu-soldier-g
 
 ## Exerizer / Sky Fox (Jaleco, 1987)
 
-**Prior art not checked.** Exerizer counts the games played since switch-on. From the seventeenth, each new game first sums four small pieces of the
+**★ New (limited search):** Exerizer counts the games played since switch-on. From the seventeenth, each new game first sums four small pieces of the
 program, two of them holding its own checking code. If the total is wrong, **the player gets 248 lives instead of 3**. Interpretation: a tester who tries a copied
 board a few times would see nothing wrong, and its new owner would lose money on it.
 
@@ -1340,7 +1340,7 @@ Full details: [docs/jaleco-exerizer.md](docs/jaleco-exerizer.md).
 
 ## P-47 (NMK / Jaleco, 1988)
 
-**Prior art not checked.** P-47 adds up its whole program at switch-on. If the total is wrong, the screen goes black and stays black. When Start is pressed, a
+**★ New (limited search):** P-47 adds up its whole program at switch-on. If the total is wrong, the screen goes black and stays black. When Start is pressed, a
 second sum checks the code of the first. If that code was touched, **Start does nothing**, and the credit stays on the screen.
 
 The bootleg `p47bl` has the same main program, byte for byte, so it passes both. The demonstration is a patched copy.
@@ -1831,7 +1831,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy
   Wars and Space Panic: MAME's driver sources and a short web search (23 December 2026); not found in the sources
   checked. For the eleven games added in December 2026: the same two, a short web search (23 December 2026) and the comments in
-  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For the Exidy 440 games: a limited search in December 2026 and the notes in MAME's driver source. For Check Man: a limited search in December 2026. For Exerion: MAME's driver notes. For Exerizer and P-47 no search has been made yet. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
+  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For the Exidy 440 games: a limited search in December 2026 and the notes in MAME's driver source. For Check Man, Exerizer and P-47: a limited search on 26 December 2026 (the web and MAME's driver source). For Exerion: MAME's driver notes. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
   I'd love to hear it.
 
 ## Prior art
@@ -2053,8 +2053,9 @@ For Congo Bongo / Tip Top (limited search: December 2026, and the comments in MA
 their penalties. The Ikegami Tsushinki logo in the graphics was already known (Game Developer Research Institute).
 For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser (limited search: December 2026): the name and logo checks, their
 penalties, and what each Astro Fighter bootleg did with them.
-For Check Man (limited search: December 2026): the letter check and the lost credit. For Exerion: only what `exerionb2`, `exerionba` and `irion` did; the checks themselves are in
-Stephh's notes in MAME's driver source. For Exerizer / Sky Fox and P-47, prior art has not been checked, so nothing is claimed.
+For Check Man, Exerizer / Sky Fox and P-47 (limited search: 26 December 2026, the web and MAME's driver source): Check Man's letter check and the lost credit; Exerizer's two checks, the 248 lives and
+the stop after the bonus page; P-47's two sums, the black screen and the dead Start. For Exerion: only what `exerionb2`, `exerionba` and `irion` did; the checks themselves are in
+Stephh's notes in MAME's driver source.
 For Moon Shuttle, Gomoku Narabe Renju, Soldier Girl Amazon and the Spanish Moon Cresta copies (limited search: December 2026): the checks, their penalties, and how
 Electrogame's is armed. For Crazy Climber: only what the bootlegs did with its known check.
 For the Exidy 440 games (limited search: December 2026, and the notes in MAME's driver source): that the bytes behind the settings chip error are an earlier game's signature, which game signs and which

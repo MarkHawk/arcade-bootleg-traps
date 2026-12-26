@@ -7,7 +7,7 @@ MAME sets `p47`, `p47a`, `p47j`, `p47je` (Jaleco) and the bootleg `p47bl`. One 6
 
 ## In short
 
-**Prior art not checked.** P-47 adds up its whole program at switch-on, and stops at a black screen if the [sum](../README.md#terms-used) is wrong. When Start is pressed, a second
+**★ New (limited search):** P-47 adds up its whole program at switch-on, and stops at a black screen if the [sum](../README.md#terms-used) is wrong. When Start is pressed, a second
 sum checks the code of the first. If that has been touched, **Start does nothing**.
 
 <img src="img/p47-start-pair.gif" width="720" alt="P-47 after the same coin and Start, genuine on the left and a patched copy on the right: the genuine game is in its first stage, while the copy is still on the title with CREDIT 1">
@@ -53,8 +53,8 @@ The scripts for this page are kept outside this repo for now, so there is no dem
 Published, and not claimed here:
 - The board and sets: MAME 0.285's [`megasys1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/megasys1.cpp).
 
-Nothing is claimed as unpublished. No search for earlier reports of these checks has been made. The Cutting Room
-Floor doesn't permit automated access, so its pages were not checked.
+Not found in the sources checked (limited search): the two sums, the black screen and the dead Start. A limited search was made on 26 December 2026: the web and MAME's driver
+source. The Cutting Room Floor doesn't permit automated access, so its pages were not opened for this repo.
 
 ## Caveats
 
