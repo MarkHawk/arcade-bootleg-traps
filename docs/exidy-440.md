@@ -13,7 +13,8 @@ Exidy sold a run of games on one board, so an old game could be turned into a ne
 **Previously known:** a check of the board's **wiring**, and protection chips on three games (MAME's `exidy440.cpp`). There is also a second error, set off by
 the **settings chip** that keeps the high scores. The Cutting Room Floor has cheats for five games (Cheyenne, Combat, Crackshot, Clay Pigeon and Top Secret) that write
 the bytes 01, 02, 03 and 04 into the chip to raise that error, and it shows the odd messages that can follow, most of them to someone called Benny. **A blank chip clears the error:**
-on 30 May 2019 owners on the [Arcade Museum forum](https://forums.arcade-museum.com/threads/exidy-crossbow-pcb-owners-please-confirm-blue-jumper-wire-locations.444809/#post-4001204) reported clearing "error 0" on Chiller conversions by erasing the chip.
+in an [Arcade Museum forum thread](https://forums.arcade-museum.com/threads/exidy-crossbow-pcb-owners-please-confirm-blue-jumper-wire-locations.444809/#post-4001204) (May 2019), two owners cleared "error 0" on Chiller conversions, one by
+erasing the settings chip and one by overwriting it. They did not know why it worked.
 
 **★ New (limited search):** where those bytes come from, and what that means for a real board. They are the **signature of an earlier game**, Crossbow. Each game up to
 Who Dunit signs its chip, and later games refuse a chip signed by certain earlier ones. **So an owner who fits new ROMs and corrects the wiring can still be locked out by the
@@ -46,7 +47,7 @@ first game, has neither lock. Showdown and Yukon do not look for old signatures.
 
 **What clears the settings chip error: a blank chip.** It is the 2804 at location B11. In MAME, a chip filled with `$FF` or with `$00` started every
 one of the 11 locked sets without an error: the game reports that the chip is initialised, waits for Start and carries on. **Owners report it working for Chiller (see [In short](#in-short)); for the other
-games it has been tried in MAME only.** A blank chip loses the high scores and the gun alignment, and does nothing for a wiring error.
+games it has been tried in MAME only.** Their practical tip: if a burner cannot erase the 2804, write it full of `$FF`. A blank chip loses the high scores and the gun alignment, and does nothing for a wiring error.
 
 ## The settings chip lock
 
@@ -171,7 +172,9 @@ Published, and not claimed here:
   04 to the chip at `$000`, `$028`, `$1C2` and `$1FF` (only the first byte for Cheyenne and Combat), which brings up the error. For Top Secret at least, a second cheat blanks
   two pieces of the program to force the message. This is as summarised in web search results, December 2026; the pages themselves were not opened.
 - Owners' reports of these errors on converted boards: three Arcade Museum forum threads, listed under [Caveats](#caveats).
-- Clearing "error 0" on Chiller conversions by erasing the settings chip: owners on the [Arcade Museum forum](https://forums.arcade-museum.com/threads/exidy-crossbow-pcb-owners-please-confirm-blue-jumper-wire-locations.444809/#post-4001204), 30 May 2019.
+- In an [Arcade Museum forum thread](https://forums.arcade-museum.com/threads/exidy-crossbow-pcb-owners-please-confirm-blue-jumper-wire-locations.444809/#post-4001204) (May 2019), read in full,
+  two owners cleared "error 0" on Chiller conversions, one by
+erasing the settings chip and one by overwriting it. They did not know why it worked. Their practical tip: if a burner cannot erase the 2804, write it full of `$FF`.
 
 Not found in the sources checked (limited search, December 2026): that the published bytes are an earlier game's signature; the table of which game signs and which refuses;
 the switch line that releases it; and the copyright year used as a jump.
@@ -187,4 +190,4 @@ the switch line that releases it; and the copyright year used as a jump.
   - Chiller ROMs on Crackshot boards: "error 0", in [one thread](https://forums.arcade-museum.com/threads/exidy-440-board-conversion.173375/) and
     [another](https://forums.arcade-museum.com/threads/chiller-error-0.437167/). In MAME that pair gives the letter O.
 
-  Interpretation: the 7 and the "0" are probably this lock. The threads were seen as search summaries only, December 2026; the pages themselves were not opened.
+  Interpretation: the 7 and the "0" are probably this lock. The three threads above were seen as search summaries only, December 2026; the pages themselves were not opened. The [May 2019 thread](https://forums.arcade-museum.com/threads/exidy-crossbow-pcb-owners-please-confirm-blue-jumper-wire-locations.444809/#post-4001204) has been read in full.
