@@ -19,7 +19,7 @@ high-score entry ("WAIT FOR 7 HIGH SCORES"), and the copyright check tests the 5
 **★ New (limited search):** what the player sees when each check fails, in MAME: a stall and a watchdog reboot for the
 POKEY check, broken frames for the copyright check (see [Prior art](#prior-art-and-sources-checked)).
 
-What this repo adds: that too, and the 1,000-point threshold, how many new scores it takes after power-on to reach it
+What this repo adds: what the player sees, the 1,000-point threshold, how many new scores it takes after power-on
 (four for the POKEY check, two for the copyright check, in MAME), and that no comment in the source explains why the
 copyright check waits.
 

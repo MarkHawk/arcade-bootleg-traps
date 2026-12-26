@@ -503,8 +503,9 @@ check waits for the 7th high-score entry, and the copyright check tests the 5th.
 **★ New (limited search):** what the player sees when each check fails, in MAME: a stall and a watchdog reboot for the
 POKEY check, broken frames for the copyright check.
 
-What this repo adds: that too, and the 1,000-point threshold, how many new scores it takes after power-on to reach it,
-and that no comment in the source explains why the copyright check waits.
+What this repo adds: what the player sees, the 1,000-point threshold, how many new scores it takes after power-on (four
+for the POKEY check, two for the copyright check, in MAME), and that no comment in the source explains why the
+copyright check waits.
 
 Both are disarmed at every power-up because
 the game's EAROM keeps only the top three of its seven high-score entries. The first tests the [POKEY](#terms-used):
