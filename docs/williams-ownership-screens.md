@@ -42,6 +42,12 @@ Interpretation: these are short for "Trojan horse" and "Trojan message". Sinista
 | Inferno | 1984 | Williams, copyright | the text is scrambled |
 | Joust 2 | 1986 | Williams, copyright | the text is scrambled |
 
+Video: [Splat! on YouTube](https://www.youtube.com/watch?v=NePmuHs9fAg)
+
+Video: [Inferno on YouTube](https://www.youtube.com/watch?v=GRJ7QGn7-28)
+
+Video: [Joust 2 on YouTube](https://www.youtube.com/watch?v=woG8qpqs-4g)
+
 Robotron's and Stargate's own public source ties their screens to copying:
 
 | Game | File | What the comment says |

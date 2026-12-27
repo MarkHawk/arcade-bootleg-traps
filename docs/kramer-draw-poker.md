@@ -33,6 +33,8 @@ Right: Stand + Cancel. All other inputs match. All game state natural, nothing p
 MAME 0.285, frames 300–702. Both sides continue to the Hi-Lo offer after release.
 Made with `kramer/demo_kramer.sh` and `scripts/gif_pair.py`.*
 
+Video: [Joker Poker on YouTube](https://www.youtube.com/watch?v=ZOtipm9JttU)
+
 <img src="img/dphl-kramer-legend.png" width="464" alt="Genuine dphl at frame 545, two pair and the notice M. KRAMER INC. 9-24-80">
 
 *Genuine `dphl`, frame 545 in MAME 0.285. All game state natural, nothing poked.

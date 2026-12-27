@@ -497,6 +497,8 @@ Frames 300–702, from just before scoring to about two seconds after release.
 All game state natural, nothing poked. Made with `kramer/demo_kramer.sh ROM_FOLDER --gif`
 and `scripts/gif_pair.py`.*
 
+Video: [Joker Poker on YouTube](https://www.youtube.com/watch?v=ZOtipm9JttU)
+
 <img src="docs/img/dphl-kramer-legend.png" width="464" alt="Genuine dphl in MAME, showing a two-pair hand with M. KRAMER INC. 9-24-80 beneath the cards">
 
 *Genuine `dphl`, frame 545 in MAME 0.285. Coin, Deal, select the middle card with Hold 3,
@@ -556,6 +558,8 @@ noticed.
 **Ownership mark:** Space Panic also carries a second UNIVERSAL line in scrambled letters. Coin, then hold Button 1 +
 Right + 1P Start, and it appears. It is drawn and never compared (its bytes are covered by the whole-program sum like
 everything else in the ROM) (**★ New**, limited search).
+
+Video: [Space Panic on YouTube](https://www.youtube.com/watch?v=IC7eYiyvp_A) (silent)
 
 <img src="docs/img/panic-title-pair.gif" width="720" alt="Space Panic, genuine on the left and a patched copy reading UNIUERSAL on the right: the genuine game draws its ladders and floors while the patched screen goes black but for one monster">
 
@@ -845,6 +849,8 @@ MAME. Interpretation: the bootleggers removed the maker's proof. The sources che
 
 *`bagman` in MAME, from a recording of real inputs; nothing poked. Control: the same recording without Start and Coin 1
 shows no message.*
+
+Video: [Bagman on YouTube](https://www.youtube.com/watch?v=kZjbU3XqnH0)
 
 The per-set table is in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#bagman--le-bagnard--super-bagman-valadon-automation-1982).
 

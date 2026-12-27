@@ -78,6 +78,8 @@ An [ownership mark](../README.md#terms-used). Insert a coin, then hold Button 1 
 appears, assembled from scrambled letters by the routine at `$1A13`. It is drawn and never compared (its bytes are
 covered by the whole-program sum like everything else in the ROM). Shown with real inputs on all six sets.
 
+Video: [Space Panic on YouTube](https://www.youtube.com/watch?v=IC7eYiyvp_A) (silent)
+
 ## The other sets
 
 `panic2`, `panic3`, `panicger` and `panich` carry the same nine sums (at moved addresses in the last two; `panich` sums
