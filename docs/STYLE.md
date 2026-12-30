@@ -117,6 +117,7 @@ apply. Add a row for each new page. `README.md` is the hub: it is checked as a g
 | `docs/jaleco-exerion.md` | game |
 | `docs/jaleco-exerizer.md` | game |
 | `docs/jaleco-p-47.md` | game |
+| `docs/nmk-task-force-harrier.md` | game |
 | `docs/moon-cresta-bootlegs.md` | game |
 | `docs/nichibutsu-crazy-climber.md` | game |
 | `docs/nichibutsu-moon-shuttle.md` | game |

@@ -1,8 +1,8 @@
 # Bootleg boards that gave away free games: hidden anti-piracy traps and ownership marks in 1979–89 arcade code
 
-Some 1979–89 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams, Sega, Data East, UPL and Nichibutsu, by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega, and from 1984 to 1989 Exidy boards that refuse another game's settings chip. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
+Some 1979–89 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams, Sega, Data East, UPL and Nichibutsu, by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega, from 1984 to 1989 Exidy boards that refuse another game's settings chip, and in 1989 an NMK game whose player can no longer be hit. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
-It covers sixty-seven arcade games from 1979 to 1989 (plus Hoei's Mayday, a reworked Defender, the Spanish Mandinga bootlegs of Konami's Amidar, and the Spanish bootlegs of Nichibutsu's Moon Cresta): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
+It covers sixty-eight arcade games from 1979 to 1989 (plus Hoei's Mayday, a reworked Defender, the Spanish Mandinga bootlegs of Konami's Amidar, and the Spanish bootlegs of Nichibutsu's Moon Cresta): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
 ## The short version
 
@@ -63,6 +63,7 @@ It covers sixty-seven arcade games from 1979 to 1989 (plus Hoei's Mayday, a rewo
 | [**Soldier Girl Amazon**](docs/nichibutsu-soldier-girl-amazon.md) | Nichibutsu | 1986 | a protection chip supplies 16 bytes of the program; if they do not add up, **the player, enemies and shots are never drawn** | no bootleg known in MAME (simulated here) | [GIF](#soldier-girl-amazon-nichibutsu-1986) | **★ New (limited search):** the sum over the chip's code and the invisible game. |
 | [**Exerizer / Sky Fox**](docs/jaleco-exerizer.md) | Jaleco | 1987 | four small [sums](#terms-used) added up at every game from the 17th since switch-on; if they are wrong, the **player gets 248 lives** and the operator loses | `exerizerb` keeps the checks and passes | [GIF](#exerizer--sky-fox-jaleco-1987) | **★ New (limited search):** the two checks, the 248 lives and the stop after the bonus page. |
 | [**P-47**](docs/jaleco-p-47.md) | NMK / Jaleco | 1988 | a [sum](#terms-used) of the whole program at switch-on, and a second one over the first when Start is pressed; a wrong one stops the game at a black screen, or makes **Start do nothing** | `p47bl` has the same main program and passes | [GIF](#p-47-nmk--jaleco-1988) | **★ New (limited search):** the two sums, the black screen and the dead Start. |
+| [**Task Force Harrier**](docs/nmk-task-force-harrier.md) | NMK / UPL | 1989 | looks for a "do nothing" instruction (NOP) in its program at switch-on: if there is one, black screen. Also checks its first talk with the protection chip: if that was altered, **hits on the player stop counting** once the score passes 1,000,000 | `tharrierb` answers the chip with its own replacement, keeps all three checks and passes | [GIF](#task-force-harrier-nmk--upl-1989) | Previously known: the protection chip and its exchange with the game (MAME's `nmk16.cpp`). **★ New (limited search):** the NOP search and its black screen, the check of the chip talk, and the hits that stop counting. |
 
 The Lunar Rescue, Part II, Asteroids Deluxe and Centipede listings in this repo are checked against the real ROMs by
 `scripts/verify.py` (Taito) and `atari/verify_atari.py` (Atari), and every free-credit trap is shown working in an
@@ -76,7 +77,7 @@ So were the eleven games added in December 2026 (Cosmic Alien, Sengoku no Jieita
 Front Line, The Tin Star, Victorious Nine, Buggy Challenge, Go Go Mr. Yamaguchi, Slap Fight and Daikaiju no Gyakushu): on
 patched copies made here, with nothing poked. Slap Fight's bootleg `slapfighb1` was run untouched. Congo Bongo / Tip Top,
 added in the same month, was run on patched copies too; its tests on the later towers were poked. So were Astro Fighter, 18 Holes
-Pro Golf, Minky Monkey and Mouser, with nothing poked. Check Man, Exerizer and P-47 were run on patched copies with nothing poked, apart from a second test of Exerizer; Exerion was run on a
+Pro Golf, Minky Monkey and Mouser, with nothing poked. Check Man, Exerizer and P-47 were run on patched copies with nothing poked, apart from a second test of Exerizer. Task Force Harrier was run on patched copies too: its black screen with nothing poked, its hits with the score poked once. Exerion was run on a
 patched copy with the top score poked. Astro Combat, a bootleg of Astro Fighter, was run untouched; a second, longer run of it had the
 fuel and ships poked. The Nichibutsu games (Crazy Climber, Moon Shuttle, Gomoku Narabe Renju and Soldier Girl Amazon) were run on patched copies as well, with
 nothing poked. Of the Moon Cresta bootlegs, `mooncreg` was run untouched with real inputs, and the others on patched copies.
@@ -202,8 +203,9 @@ each other. A changed digit resets the machine as a game starts; other changes s
 drift. Sega's own unprotected build and the bootleg both moved the chip's work into Z80 code; the bootleg still answers the
 checks. Interpretation: the layers read as graded severity, but the lightest does almost nothing in practice.
 
-**UPL (1983).** **Mouser** sums letters of UNIVERSAL PLAYLAND from its title page. A changed letter leaves the ladders drawn but
+**UPL (1983–89).** **Mouser** (1983) sums letters of UNIVERSAL PLAYLAND from its title page. A changed letter leaves the ladders drawn but
 impossible to climb. Later UPL games were searched too and no name check like it was found; that search was weaker.
+**Task Force Harrier** (1989), made by NMK and sold by UPL, checks its own program instead, not a name: see NMK below.
 
 **Jaleco (1983–88).** **Exerion** (1983) spreads its checks from switch-on to late in play. **Exerizer / Sky Fox** (1987) waits for the
 seventeenth game and then hands out 248 lives. **P-47** (1988, made by NMK) sums its whole program at switch-on and refuses to start a game if the
@@ -223,6 +225,10 @@ alternate frames, takes your lives, or prints an accusation.
 **Exidy (1984–89).** Exidy's lock reacts to Exidy's own older boards: a game stops if the settings chip was signed by an earlier Exidy game, or if the
 board is wired for one. From Combat (1985) on, the year in the copyright notice is turned into the jump that starts the wiring check. Interpretation: the aim was to sell
 conversions, or whole boards, rather than let an old board be turned into a new game with a set of copied ROMs.
+
+**NMK (1988–89).** NMK made games that others sold: **P-47** (1988) for Jaleco and **Task Force Harrier** (1989) for UPL. Both check their own program at switch-on and stop at a black
+screen, and both have a later check on one small part of it. P-47 then refuses to start a game; Task Force Harrier waits for 1,000,000 points and then lets nothing hurt the player.
+Neither bootleg trips a check.
 
 ## Terms used
 
@@ -245,7 +251,7 @@ conversions, or whole boards, rather than let an old board be turned into a new 
 - **Label colours (Defender):** Williams' Defender ROM sets are named by the colour of their chip labels: Red, Blue,
   Green and White. MAME has one set for each, plus "T.T Defender" (`defenderj`), 36 bytes from Red.
 - **CPUs:** the **8080** (Taito and Midway Space Invaders hardware, Space Attack II included), the **TMS9980A** (Universal's Cosmic Guerilla), the **6502** (Atari, and Data East's Astro Fighter; 18 Holes Pro Golf and Minky Monkey use versions with scrambled opcodes), the **6809** (Konami, Williams'
-  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part), the **68000** (P-47) and the **Z80** (Check Man, Exerion, Exerizer, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, the twelve Z80 games added in December 2026, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
+  Defender and Stargate, Hoei's Mayday, and Taito America's Space Dungeon) the **8751** (Sega's Choplifter microcontroller, an 8051-family part), the **68000** (P-47 and Task Force Harrier) and the **Z80** (Check Man, Exerion, Exerizer, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action, Return of the Invaders, Tiger Heli, Arkanoid, Mandinga, Choplifter, the twelve Z80 games added in December 2026, and Gyruss's main CPU; its sub CPU is Konami-1, a 6809 with
   encrypted opcodes).
 
 ---
@@ -1358,6 +1364,23 @@ and Start on both sides, nothing poked. The copy keeps the credit and stays on i
 
 Full details: [docs/jaleco-p-47.md](docs/jaleco-p-47.md).
 
+## Task Force Harrier (NMK / UPL, 1989)
+
+MAME's driver already describes the protection chip and its exchange with the game. **★ New (limited search):** the game also searches its own program for a NOP, the "do nothing"
+instruction a copier would use to cut out a check. If it finds one at switch-on, the screen stays black. A second check covers the first talk with the protection chip. If that was altered,
+nothing seems wrong until the score passes 1,000,000 points. From then on, **hits on the player stop counting**. Interpretation: it is aimed at copiers, since a player who can't be
+hit costs the operator money. A faulty ROM could also trip it by chance.
+
+The bootleg `tharrierb` answers the chip with a replacement of its own, leaves all three checks in place (the NOP search runs again at name entry) and trips none. The demonstrations are patched copies.
+
+<img src="docs/img/tharrier-hits-pair.gif" width="720" alt="Task Force Harrier just past 1,000,000 points, genuine on the left and a patched copy on the right: the genuine plane blows up and its lives go from 3 to 2, while the copy's plane flies on with 3">
+
+*Left: genuine `tharrier`. Right: a copy we patched, with one byte changed (`$0417`: `0C` to `10`). The same recorded inputs on both sides. **The score was set once by us (poked)
+to 999,000, at frame 3000 on both sides, because our scripted games only reached about 23,000.** Everything after that is the game's own: the award that passed
+1,000,000, the flag it set and the hits. The genuine player is hit at frame 3933 and loses a life; the copy's player flies on. In MAME.*
+
+Full details: [docs/nmk-task-force-harrier.md](docs/nmk-task-force-harrier.md).
+
 ## Hidden credits and messages
 
 Hidden credits, greetings and jokes that are not anti-copy checks belong in [arcade-hidden-eggs](https://github.com/MarkHawk/arcade-hidden-eggs). Ownership marks remain here, with player-triggered examples listed in its [eggs table](https://github.com/MarkHawk/arcade-hidden-eggs/blob/main/README.md#eggs-table).
@@ -1478,6 +1501,7 @@ The other makers' bootlegs, and Taito's Elevator Action bootleg, each run in MAM
 | `irion` (Irion) | Exerion | patched every check out (from the code) | protection removed |
 | `exerizerb` | Exerizer | kept both checks and the bytes they sum (from the code) | nothing tripped |
 | `p47bl` | P-47 | kept the main program byte for byte | nothing tripped |
+| `tharrierb` | Task Force Harrier | its own 68705 answers the protection chip's part; all three checks left in place; two bytes of the program changed, both coin tests | nothing tripped |
 | `arkatayt`, `arktayt2` (Tayto) | Arkanoid | first copy blanked, six branches of the second edited, the comparison loop kept but its mismatch branch NOPped | **dodged** |
 
 So three bootlegs outside Taito's family tripped a check in MAME with something to show for it: Mr. Du!, which pays out, Atlant Olimpic, which freezes, and
@@ -1562,6 +1586,8 @@ free play, on an edited copy (see Konami below).
 - **Zilec-Zenitone:** one game. Check Man (1982) takes the player's credit, as Nichibutsu's Moon Shuttle did the year before.
 - **Jaleco:** no single method. Exerion (1983) mostly resets, but gives 255 credits to a good player; Exerizer (1987) gives 248 lives after sixteen games; P-47
   (1988) simply stops. Interpretation: the two gifts cost the operator, as Taito's did, and both wait until a board is in use.
+- **NMK:** P-47 (1988, sold by Jaleco) stops openly. Task Force Harrier (1989, sold by UPL) does that for one kind of change, and for another makes the player safe from hits after 1,000,000 points.
+  Interpretation: the second costs the operator, as the gifts in Exerion and Exerizer do.
 - **Nichibutsu:** name checks that touch the credits. Crazy Climber (1980) gives them away; Moon Shuttle and Gomoku Narabe Renju (1981) take them. Soldier Girl
   Amazon (1986) moves to a chip and spoils the picture. Interpretation: the first costs the operator and the next two the player, so the aim may have changed.
 - **Bootleggers:** Spanish copiers of Moon Cresta and Amidar, and the makers of Tiger Heli's `tigerhb1`, added checks of their own. The Moon Cresta ones guard the copier's
@@ -1787,6 +1813,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
 - Exerion: MAME 0.285. A patched copy we made, with the top score poked to 80,000. The other checks and all the bootlegs are code only.
 - Exerizer / Sky Fox: MAME 0.285. A patched copy we made. The lives poke nothing. The second check was shown with the bonus page and its counters poked. `skyfox` and `exerizerb` are code only.
 - P-47: MAME 0.285. Patched copies of `p47` we made, nothing poked. The other sets are code only.
+- Task Force Harrier: MAME 0.285. Patched copies of `tharrier` and `tharrierb` we made. The black screen pokes nothing. For the hits, the score was poked once to 999,000 on both sides; scripted games only reached about 23,000. The count at name entry was seen with the check at switch-on bypassed, and its effect on hits is code only. `tharrieru` is code only; player 2's side was read, not run. The original protection chip's program isn't dumped.
 - Crazy Climber: MAME 0.285. A patched copy of `cclimberj` we made, nothing poked. `cclimber` and `cclimbera` are code only. The Operamatic and Rodmar penalty is code only: 20 scripted games did not reach the score it needs.
 - Moon Cresta copies: MAME 0.285. `mooncreg` was run untouched, with nothing poked. The `mooncptc` and `mooncreg2` results are on patched copies we made; the low input line was simulated. `mooncrsl` was armed by poke, and passes. `mutacion` is code only.
 - Moon Shuttle and Gomoku Narabe Renju: MAME 0.285. Patched copies we made, nothing poked. Moon Shuttle's other four sets were run as they are, not patched.
@@ -1826,7 +1853,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   monitor was not tested.
 - TCRF: The Cutting Room Floor doesn't permit automated access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla, Space Panic or the sixteen games added in December 2026, so "not found in the sources
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla, Space Panic the sixteen games added in December 2026 or Task Force Harrier, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The
@@ -1837,7 +1864,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   MAME Testers, Arcade Museum forum threads, jammarcade.net, Arcade History, Arcade Database and others. For Galaxy
   Wars and Space Panic: MAME's driver sources and a short web search (23 December 2026); not found in the sources
   checked. For the eleven games added in December 2026: the same two, a short web search (23 December 2026) and the comments in
-  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For the Exidy 440 games: a limited search in December 2026 and the notes in MAME's driver source. For Check Man, Exerizer and P-47: a limited search on 26 December 2026 (the web and MAME's driver source). For Exerion: MAME's driver notes. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
+  each game's MAME driver source. For Congo Bongo / Tip Top: a limited search in December 2026 and the same driver comments. For Astro Fighter, 18 Holes Pro Golf, Minky Monkey and Mouser: a limited search in December 2026. For the Nichibutsu games and the Moon Cresta copies: the same. For the Exidy 440 games: a limited search in December 2026 and the notes in MAME's driver source. For Check Man, Exerizer and P-47: a limited search on 26 December 2026 (the web and MAME's driver source). For Task Force Harrier: a limited search on 29 December 2026, in English and Japanese, with MAME's driver source and its 2003 log. For Exerion: MAME's driver notes. For Cosmic Guerilla: MAME's driver source and MAME Testers 05237 only. If you know otherwise, open an issue;
   I'd love to hear it.
 
 ## Prior art
@@ -2062,6 +2089,8 @@ penalties, and what each Astro Fighter bootleg did with them.
 For Check Man, Exerizer / Sky Fox and P-47 (limited search: 26 December 2026, the web and MAME's driver source): Check Man's letter check and the lost credit; Exerizer's two checks, the 248 lives and
 the stop after the bonus page; P-47's two sums, the black screen and the dead Start. For Exerion: only what `exerionb2`, `exerionba` and `irion` did; the checks themselves are in
 Stephh's notes in MAME's driver source.
+For Task Force Harrier (limited search: 29 December 2026, in English and Japanese): the search for NOPs and its black screen, the check of the first chip talk, and the hits that stop counting. The
+protection chip and its exchange with the game are described in MAME's driver source, and MAME's 2003 log mentions in-game resets from protection; neither effect was found described.
 For Moon Shuttle, Gomoku Narabe Renju, Soldier Girl Amazon and the Spanish Moon Cresta copies (limited search: December 2026): the checks, their penalties, and how
 Electrogame's is armed. For Crazy Climber: only what the bootlegs did with its known check.
 For the Exidy 440 games (limited search: December 2026, and the notes in MAME's driver source): that the bytes behind the settings chip error are an earlier game's signature, which game signs and which
@@ -2107,6 +2136,7 @@ Sources checked for Bagman (December 2026, web search): Wikipedia, the Killer Li
   [`exerion.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/exerion.cpp),
   [`skyfox.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/skyfox.cpp),
   [`megasys1.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/jaleco/megasys1.cpp),
+  [`nmk16.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nmk/nmk16.cpp),
   [`cclimber.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/cclimber.cpp),
   [`gomoku.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/gomoku.cpp),
   [`terracre.cpp`](https://github.com/mamedev/mame/blob/mame0285/src/mame/nichibutsu/terracre.cpp),
