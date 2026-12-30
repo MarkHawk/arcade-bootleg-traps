@@ -1,6 +1,6 @@
 # Bootleg boards that gave away free games: hidden anti-piracy traps and ownership marks in 1979–89 arcade code
 
-Some 1979–89 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams, Sega, Data East, UPL and Nichibutsu, by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega, from 1984 to 1989 Exidy boards that refuse another game's settings chip, and in 1989 an NMK game whose player can no longer be hit. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
+Some 1979–89 arcade games hid code that punished copied boards: free credits on Taito and Atari copies, locked or quietly spoiled games from Konami, Nintendo, Williams, Sega, Data East, UPL and Nichibutsu, by 1985–86 free lives, drifting memory and a bootleg's own copy check from Taito, Toaplan and Sega, from 1984 to 1989 Exidy boards that refuse another game's settings chip, and in 1989 an NMK game whose player can't be hit past 1,000,000 points. This repo traces those checks in the original ROMs and runs them in MAME, against the real bootlegs that survive. The standout: in MAME, the ROMs of a real Mr. Do! bootleg give 41 credits for the diamond instead of 1.
 
 It covers sixty-eight arcade games from 1979 to 1989 (plus Hoei's Mayday, a reworked Defender, the Spanish Mandinga bootlegs of Konami's Amidar, and the Spanish bootlegs of Nichibutsu's Moon Cresta): what each does when its anti-copy checks fail, or what its ownership mark shows, and what the bootlegs did about them. Everything here comes from disassembly and emulation, not real hardware.
 
@@ -1853,7 +1853,7 @@ How new games are added: [docs/STYLE.md](docs/STYLE.md).
   monitor was not tested.
 - TCRF: The Cutting Room Floor doesn't permit automated access. Its Time Pilot, Track & Field, Tempest, Millipede and Space
   Invaders pages were consulted before that was known; it was not checked for Time Pilot '84, Gyruss, the eight later games
-  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla, Space Panic the sixteen games added in December 2026 or Task Force Harrier, so "not found in the sources
+  (Battlezone, Defender with Mayday, Space Dungeon, Stargate, Mr. Do!, Donkey Kong Jr., Popeye, Elevator Action) or the 1985–86 pages, Mandinga, Galaxy Wars, Cosmic Guerilla, Space Panic, the sixteen games added in December 2026 or Task Force Harrier, so "not found in the sources
   checked" for those rests on other sources only. The Donkey Kong Jr. YouTube video is covered under [Prior art](#prior-art). TCRF links in these docs are not checked by the link checker, by request.
 - "Right" means bit 6 of input port 1, the standard Space Invaders wiring.
 - Bagman: in MAME 0.285 only, not on a board. The chord was held by script in a MAME recording; nothing was poked. The

@@ -1,4 +1,4 @@
-# Task Force Harrier (NMK / UPL, 1989) – an altered copy whose player can't be hit
+# Task Force Harrier (NMK / UPL, 1989) – an altered copy whose player can't be hit past 1,000,000 points
 
 [Back to the README](../README.md)
 
